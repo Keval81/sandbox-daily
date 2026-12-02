@@ -2,8 +2,6 @@ import { getAllArticles } from "@/lib/articles";
 import { selectHomepage } from "@/lib/homepage/select";
 import { getTickerHeadlines } from "@/lib/radar/ticker";
 import { VerticalStrip } from "@/components/vertical-strip";
-import { TrendingBar } from "@/components/trending-bar";
-import { SubscribeStrip } from "@/components/subscribe-strip";
 import { getPulseSnapshot } from "@/lib/pulse/snapshot";
 import { getLondonWeather } from "@/lib/folio/weather";
 import { NightHero, type HeroArticle } from "@/components/night-hero";
@@ -12,14 +10,6 @@ import { GlobeTexturePreload } from "@/components/pulse/globe-texture-preload";
 /** Must match REVALIDATE_SECONDS in @/lib/pulse/freshness — Next statically
  *  analyses this segment export, so it has to be a literal, not an import. */
 export const revalidate = 600;
-
-const trendingTopics = [
-  { label: "Fury vs Joshua", score: 94 },
-  { label: "Iran Strait", score: 87 },
-  { label: "AI Governance", score: 82 },
-  { label: "EU Regulation", score: 76 },
-  { label: "Usyk Defence", score: 71 },
-];
 
 export default async function Home() {
   // One pass decides the whole page. Nothing below may reach for an article on
@@ -67,8 +57,6 @@ export default async function Home() {
          should be previous stories by section, so the grid moved out (it still
          serves /news, /tech, /sport and /features). */}
       <VerticalStrip sections={sections} />
-      <TrendingBar topics={trendingTopics} />
-      <SubscribeStrip />
     </>
   );
 }

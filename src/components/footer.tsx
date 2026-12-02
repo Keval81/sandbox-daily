@@ -11,13 +11,13 @@ export async function Footer() {
 
   return (
     <footer className="sd-chrome bg-ink py-16">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 md:grid-cols-3">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 md:grid-cols-2">
         <div>
           <p className="font-display text-xl font-black uppercase tracking-tight text-cream">
             Sandbox Daily
           </p>
           <p className="font-mono text-meta uppercase tracking-mono text-grey mt-2">
-            News · Tech · Sport
+            News · Tech · Sport · Features
           </p>
           {status.indexChips.length > 0 && (
             <p className="font-mono text-meta uppercase tracking-mono mt-2">
@@ -41,13 +41,9 @@ export async function Footer() {
             <Link href="/news" className="font-mono text-meta uppercase tracking-mono text-cream hover:text-orange transition-colors cursor-pointer">News</Link>
             <Link href="/tech" className="font-mono text-meta uppercase tracking-mono text-cream hover:text-cream/70 transition-colors cursor-pointer">Tech</Link>
             <Link href="/sport" className="font-mono text-meta uppercase tracking-mono text-cream hover:text-accent transition-colors cursor-pointer">Sport</Link>
+            <Link href="/features" className="font-mono text-meta uppercase tracking-mono text-cream hover:text-orange transition-colors cursor-pointer">Features</Link>
+            <Link href="/pulse" className="font-mono text-meta uppercase tracking-mono text-cream hover:text-accent transition-colors cursor-pointer">Planet Pulse</Link>
           </div>
-        </div>
-        <div>
-          <p className="font-mono text-meta uppercase tracking-mono-wide text-grey mb-4">Subscribe</p>
-          <p className="font-body text-sm text-cream/80 leading-reading">
-            The sharpest analysis across News, Tech and Sport — direct to your inbox.
-          </p>
         </div>
       </div>
       <div className="mx-auto max-w-[1440px] px-6 mt-12 pt-8 border-t border-grey/20">

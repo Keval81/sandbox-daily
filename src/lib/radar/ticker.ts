@@ -27,15 +27,26 @@ export function reachesTicker(event: {
   return event.volume >= CROSSOVER_VOLUME && event.authoritative === true;
 }
 
+/** Past this the wire is history, not news. Two days covers a weekend's gap
+ *  between snapshot refreshes without letting August run under a LIVE badge. */
+const MAX_FEED_AGE_MS = 48 * 60 * 60 * 1000;
+
+const isFresh = (file: EventsFile, now: Date): boolean => {
+  const generated = Date.parse(file.generated_at);
+  return Number.isFinite(generated) && now.getTime() - generated <= MAX_FEED_AGE_MS;
+};
+
 export async function getTickerHeadlines(
   limit = 3,
   read: () => Promise<EventsFile> = readEvents,
-  readSnapshot: () => EventsFile = readBundledSnapshot
+  readSnapshot: () => EventsFile = readBundledSnapshot,
+  now: Date = new Date()
 ): Promise<string[]> {
   const live = await read();
-  const all = live.events.length > 0 ? live.events : readSnapshot().events;
-  const events = all.filter(reachesTicker);
-  return events
+  const source = live.events.length > 0 ? live : readSnapshot();
+  if (!isFresh(source, now)) return [];
+  return source.events
+    .filter(reachesTicker)
     .slice(0, limit)
     .map((e) => e.title.trim())
     .filter((t) => t !== "");

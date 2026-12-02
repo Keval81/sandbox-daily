@@ -3,7 +3,6 @@ import { Hero } from "@/components/hero";
 import { BreakingTicker } from "@/components/breaking-ticker";
 import { getTickerHeadlines } from "@/lib/radar/ticker";
 import { ArticleGrid } from "@/components/article-grid";
-import { SubscribeStrip } from "@/components/subscribe-strip";
 
 /** Must match REVALIDATE_SECONDS in @/lib/pulse/freshness — Next statically
  *  analyses this segment export, so it has to be a literal, not an import.
@@ -28,7 +27,6 @@ export default async function NewsPage() {
       />
       <BreakingTicker headlines={breakingHeadlines} />
       <ArticleGrid articles={articles} titleColor="text-orange" />
-      <SubscribeStrip vertical="news" headline="Never Miss a Story" />
     </>
   );
 }
