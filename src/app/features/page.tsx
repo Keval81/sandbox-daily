@@ -1,6 +1,7 @@
 import { getArticlesByVertical } from "@/lib/articles";
 import { Hero } from "@/components/hero";
 import { ArticleGrid } from "@/components/article-grid";
+import { SubscribeStrip } from "@/components/subscribe-strip";
 
 /** Must match REVALIDATE_SECONDS in @/lib/pulse/freshness — Next statically
  *  analyses this segment export, so it has to be a literal, not an import.
@@ -30,6 +31,11 @@ export default function FeaturesPage() {
       {spotlights.length > 0 && (
         <ArticleGrid articles={spotlights} title="Brilliant Minds" titleColor="text-ink" />
       )}
+      <SubscribeStrip
+        vertical="features"
+        headline="Ideas Worth Sitting With"
+        subtext="Long-form explorations of science, evolution, psychology, and culture."
+      />
     </>
   );
 }

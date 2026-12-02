@@ -2,6 +2,7 @@ import { getAllArticles } from "@/lib/articles";
 import { selectHomepage } from "@/lib/homepage/select";
 import { getTickerHeadlines } from "@/lib/radar/ticker";
 import { VerticalStrip } from "@/components/vertical-strip";
+import { SubscribeStrip } from "@/components/subscribe-strip";
 import { getPulseSnapshot } from "@/lib/pulse/snapshot";
 import { getLondonWeather } from "@/lib/folio/weather";
 import { NightHero, type HeroArticle } from "@/components/night-hero";
@@ -57,6 +58,7 @@ export default async function Home() {
          should be previous stories by section, so the grid moved out (it still
          serves /news, /tech, /sport and /features). */}
       <VerticalStrip sections={sections} />
+      <SubscribeStrip />
     </>
   );
 }
