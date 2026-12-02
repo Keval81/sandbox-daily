@@ -35,6 +35,9 @@ export const metadata: Metadata = {
   title: "Sandbox Daily — News · Tech · Sport",
   description:
     "The intelligence of a broadsheet, the urgency of a live broadcast, the data depth of a financial terminal.",
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
+  openGraph: { siteName: "Sandbox Daily", type: "website", locale: "en_GB" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
