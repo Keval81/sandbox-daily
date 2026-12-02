@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 
@@ -29,20 +29,31 @@ export interface PublishResult {
  * snapshot, half-finished components). Staging everything would publish that
  * alongside the story, from a button whose entire promise is "publish THIS".
  *
- * Image matching is `slug.ext` or `slug-inline-N.ext` only. A prefix match
- * would sweep in `a-story-longer-slug.png`, which belongs to a different piece.
+ * Image matching is `slug.ext` or `slug-inline-N.ext`, plus whatever the
+ * article itself references. A prefix match would sweep in
+ * `a-story-longer-slug.png`, which belongs to a different piece, and the
+ * rejected `slug-<hash>.png` regenerations the image agent leaves on disk.
  */
 export function stagedPathsFor(
   vertical: string,
   markdownFilename: string,
   slug: string,
-  imageFilenames: string[]
+  imageFilenames: string[],
+  referenced: string[] = []
 ): string[] {
   const owned = new RegExp(`^${slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(-inline-\\d+)?\\.[a-z0-9]+$`, "i");
   return [
     `src/content/${vertical}/${markdownFilename}`,
-    ...imageFilenames.filter((name) => owned.test(name)).map((name) => `public/images/articles/${name}`),
+    ...imageFilenames
+      .filter((name) => owned.test(name) || referenced.includes(name))
+      .map((name) => `public/images/articles/${name}`),
   ];
+}
+
+/** Filenames under /images/articles/ that the article's frontmatter or body points at. */
+export function referencedImages(markdown: string): string[] {
+  const names = [...markdown.matchAll(/\/images\/articles\/([\w.-]+\.[a-z0-9]+)/gi)].map((m) => m[1]);
+  return [...new Set(names)];
 }
 
 /** Headline first, because `git log --oneline` is how this history gets read. */
@@ -84,7 +95,8 @@ export async function publishArticle(
 ): Promise<PublishResult> {
   try {
     const images = await readdir(path.join(repo, "public/images/articles")).catch(() => [] as string[]);
-    const paths = stagedPathsFor(vertical, markdownFilename, slug, images);
+    const markdown = await readFile(path.join(repo, "src/content", vertical, markdownFilename), "utf-8");
+    const paths = stagedPathsFor(vertical, markdownFilename, slug, images, referencedImages(markdown));
 
     await git(repo, ["add", "--", ...paths]);
 

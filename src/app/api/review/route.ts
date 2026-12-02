@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { operatorSurfaceEnabled } from "@/lib/admin/surface";
-import { publishArticle } from "@/lib/review/publish";
+import { publishArticle, referencedImages } from "@/lib/review/publish";
 import { approveArticle, withApprovalLock, normaliseApprovalFields } from "@/lib/review/approve";
 
 const VALID_VERTICALS = ["news", "sport", "tech", "features"] as const;
@@ -141,6 +141,10 @@ async function rejectArticle(
   const discardDir = path.join(DISCARD_ROOT, `${stamp}-${slug}`);
   await fs.mkdir(discardDir, { recursive: true });
 
+  // Read before the move: hashed heroes (`{slug}-{hash}.png`) are only
+  // identifiable through the article's own references.
+  const referenced = referencedImages(await fs.readFile(articlePath, "utf-8")).map((name) => name.toLowerCase());
+
   // Move the markdown file.
   const articleDest = path.join(discardDir, path.basename(articlePath));
   await fs.rename(articlePath, articleDest);
@@ -156,7 +160,7 @@ async function rejectArticle(
   const slugPrefix = slug.toLowerCase();
   for (const file of images) {
     const stem = file.replace(/\.(png|jpe?g|webp)$/i, "").toLowerCase();
-    if (stem === slugPrefix || stem.startsWith(`${slugPrefix}-inline-`)) {
+    if (stem === slugPrefix || stem.startsWith(`${slugPrefix}-inline-`) || referenced.includes(file.toLowerCase())) {
       const src = path.join(PUBLIC_IMAGES_ROOT, file);
       const dst = path.join(discardDir, file);
       try {

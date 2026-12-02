@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { commitMessage, needsRebaseRetry, stagedPathsFor } from "./publish";
+import { commitMessage, needsRebaseRetry, referencedImages, stagedPathsFor } from "./publish";
 
 test("stagedPathsFor names the markdown and every image that belongs to the slug", () => {
   const paths = stagedPathsFor("news", "2026-08-02-a-story.md", "a-story", [
@@ -27,6 +27,34 @@ test("stagedPathsFor does not claim another article whose slug merely starts the
 
 test("stagedPathsFor returns just the markdown when the piece has no images", () => {
   assert.deepEqual(stagedPathsFor("tech", "2026-08-02-x.md", "x", []), ["src/content/tech/2026-08-02-x.md"]);
+});
+
+test("referencedImages finds the hero and inline images an article points at", () => {
+  const markdown = [
+    "---",
+    "hero_image: /images/articles/a-story-c3b12454.png",
+    "---",
+    "Body ![chart](/images/articles/a-story-inline-1.webp) and a link to /images/sections/news.webp.",
+  ].join("\n");
+  assert.deepEqual(referencedImages(markdown), ["a-story-c3b12454.png", "a-story-inline-1.webp"]);
+});
+
+test("stagedPathsFor stages the hashed hero the article references, not superseded regenerations", () => {
+  // The image agent names heroes `slug-<hash>.png` and leaves rejected
+  // regenerations beside the chosen one; only the referenced file ships.
+  const paths = stagedPathsFor(
+    "news",
+    "2026-08-27-a-story.md",
+    "a-story",
+    ["a-story-c3b12454.png", "a-story-0989c48c.png", "another-story-11112222.png"],
+    ["a-story-c3b12454.png"]
+  );
+  assert.deepEqual(paths, ["src/content/news/2026-08-27-a-story.md", "public/images/articles/a-story-c3b12454.png"]);
+});
+
+test("stagedPathsFor ignores a referenced image that is not on disk", () => {
+  const paths = stagedPathsFor("news", "2026-08-27-a-story.md", "a-story", [], ["a-story-c3b12454.png"]);
+  assert.deepEqual(paths, ["src/content/news/2026-08-27-a-story.md"]);
 });
 
 test("commitMessage leads with the headline and records how it was published", () => {
