@@ -15,11 +15,19 @@ export const distanceKm = (aLat: number, aLon: number, bLat: number, bLon: numbe
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)));
 };
 
-/** USGS wins a collapse: it is the authoritative record with a real magnitude. */
-const preferred = (a: LayerEvent, b: LayerEvent): LayerEvent =>
-  b.source === "USGS" && a.source !== "USGS" ? b : a;
+/**
+ * The more severe record survives, so a collapse never hides the bigger event.
+ * On a tie USGS wins (a real magnitude), then the first-listed record.
+ */
+const preferred = (a: LayerEvent, b: LayerEvent): LayerEvent => {
+  if (b.severity !== a.severity) return b.severity > a.severity ? b : a;
+  return b.source === "USGS" && a.source !== "USGS" ? b : a;
+};
 
+/** Same-source neighbours are distinct events (a mainshock and its
+ *  aftershocks), so only a second source reporting the event is a duplicate. */
 const isDuplicate = (a: LayerEvent, b: LayerEvent): boolean => {
+  if (a.source === b.source) return false;
   if (a.category !== b.category) return false;
   const hours = Math.abs(Date.parse(a.date) - Date.parse(b.date)) / 3_600_000;
   if (hours > DEDUPE_HOURS) return false;

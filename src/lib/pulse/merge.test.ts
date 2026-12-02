@@ -36,6 +36,34 @@ test("keeps the USGS record, because it carries a precise magnitude", () => {
   assert.equal(merged[0].magnitude, "6.1 M");
 });
 
+test("keeps two quakes from the same source 10 km and 30 min apart", () => {
+  // A mainshock and its aftershock are distinct events; only a second SOURCE
+  // reporting the same quake is a duplicate.
+  const merged = mergeLayers([[
+    quake({ id: "usgs:main", source: "USGS", severity: 0.95, magnitude: "7.4 M" }),
+    quake({
+      id: "usgs:after", source: "USGS", severity: 0.6, magnitude: "5.1 M",
+      lat: -6.79, date: "2026-07-30T10:30:00.000Z",
+    }),
+  ]]);
+  assert.deepEqual(merged.map((e) => e.id).sort(), ["usgs:after", "usgs:main"]);
+});
+
+test("collapses a USGS and a GDACS quake 10 km and 30 min apart into one", () => {
+  const merged = mergeLayers([
+    [quake({ id: "usgs:a", source: "USGS", severity: 0.8 })],
+    [quake({ id: "gdacs:b", source: "GDACS", severity: 0.8, lat: -6.79, date: "2026-07-30T10:30:00.000Z" })],
+  ]);
+  assert.equal(merged.length, 1);
+});
+
+test("keeps the higher-severity record of a cross-source pair, whichever is listed first", () => {
+  const usgsLow = quake({ id: "usgs:a", source: "USGS", severity: 0.6 });
+  const gdacsHigh = quake({ id: "gdacs:b", source: "GDACS", severity: 0.9, lat: -6.75 });
+  assert.equal(mergeLayers([[usgsLow], [gdacsHigh]])[0].id, "gdacs:b");
+  assert.equal(mergeLayers([[gdacsHigh], [usgsLow]])[0].id, "gdacs:b");
+});
+
 test("keeps two events of different categories at the same spot and time", () => {
   const merged = mergeLayers([
     [quake({})],

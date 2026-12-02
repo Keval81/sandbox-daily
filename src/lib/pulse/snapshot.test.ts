@@ -87,6 +87,13 @@ test("marks a layer live when one of its sources reported live", () => {
   assert.equal(snap.layers[0].id, "hazards");
 });
 
+test("carries a layer's hide-when-dead flag into its summary", () => {
+  const optional = { ...layer, id: "news", hideWhenDead: true };
+  const snap = buildSnapshot([layer, optional], [dead(), dead()], NOW);
+  assert.equal(snap.layers[0].hideWhenDead, undefined);
+  assert.equal(snap.layers[1].hideWhenDead, true);
+});
+
 test("marks a layer not live when its fetch rejected, without throwing", () => {
   const snap = buildSnapshot([layer], [dead()], NOW);
   assert.equal(snap.layers[0].live, false);

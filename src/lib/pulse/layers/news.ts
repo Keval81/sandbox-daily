@@ -47,6 +47,7 @@ export const createNewsLayer = (
   label: "News radar",
   categories: NEWS_CATEGORIES,
   categoryOrder: ["headline"],
+  hideWhenDead: true,
 
   async fetch(): Promise<LayerFetchResult> {
     let feed: EventsFile;

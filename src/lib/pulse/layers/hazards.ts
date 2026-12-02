@@ -41,7 +41,7 @@ const FIRMS_URL =
 // the UI has to know how old the data behind a snapshot can be.
 
 export const HAZARD_CATEGORIES: Record<string, CategoryMeta> = {
-  wildfire:   { label: "Wildfire",      color: "#E75D31", weight: 1.0 },
+  wildfire:   { label: "Fires & heat",  color: "#E75D31", weight: 1.0 },
   volcano:    { label: "Volcano",       color: "#FF2D55", weight: 1.05 },
   earthquake: { label: "Earthquake",    color: "#FFD60A", weight: 1.15 },
   severeStorm:{ label: "Severe Storm",  color: "#5AC8FA", weight: 1.15 },

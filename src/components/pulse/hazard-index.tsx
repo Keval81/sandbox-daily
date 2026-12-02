@@ -6,7 +6,7 @@ import type { LayerIndex } from "@/lib/pulse/types";
 interface HazardIndexProps {
   index: LayerIndex;
   eventCount: number;
-  wildfires: number;
+  fireDetections: number;
 }
 
 /**
@@ -16,16 +16,16 @@ interface HazardIndexProps {
  * a CSS animation over the registered --pulse-pct property, which reduced motion
  * switches off without the number ever changing.
  */
-export function HazardIndex({ index, eventCount, wildfires }: HazardIndexProps) {
+export function HazardIndex({ index, eventCount, fireDetections }: HazardIndexProps) {
   return (
     <div className="pulse-index">
       <div
         className="pulse-gauge"
         role="img"
-        aria-label={`Global hazard index ${index.score} out of 100 — ${index.band}`}
+        aria-label={`Activity index ${index.score} out of 100`}
         // Custom properties are not in CSSProperties; the cast is the standard
-        // escape hatch and keeps the values typed as a number/string.
-        style={{ "--pulse-pct": index.score, "--pulse-band": index.color } as CSSProperties}
+        // escape hatch and keeps the value typed as a number.
+        style={{ "--pulse-pct": index.score } as CSSProperties}
       >
         <span className="pulse-gauge-num">
           <b className="font-mono">{index.score}</b>
@@ -34,14 +34,15 @@ export function HazardIndex({ index, eventCount, wildfires }: HazardIndexProps) 
       </div>
 
       <div className="pulse-index-meta">
-        <span className="pulse-label">Global hazard index</span>
-        <strong className="pulse-band" style={{ color: index.color }}>
-          {index.band}
-        </strong>
+        <span className="pulse-label">Activity index</span>
         <span className="pulse-index-sub">
           <span className="font-mono">{eventCount}</span> events ·{" "}
-          <span className="font-mono">{wildfires}</span> wildfires
+          <span className="font-mono">{fireDetections}</span>{" "}
+          fire &amp; heat detections
         </span>
+        <p className="pulse-index-note">
+          A rough count-and-size measure of what the feeds report. Not a risk rating.
+        </p>
       </div>
     </div>
   );

@@ -37,6 +37,7 @@ export const buildSnapshot = (
         categoryOrder: layer.categoryOrder,
         sources,
         live,
+        hideWhenDead: layer.hideWhenDead,
         // hazardIndex scores an empty list 0, which bands as a green "Calm" — a
         // fabricated reading over a dead feed. A dead layer publishes no index.
         index: live && layer.index ? layer.index(events) : null,
@@ -74,11 +75,10 @@ const getPulseSnapshotUncached = async (
 };
 
 /**
- * Wrapped in React's cache() so one render pass = one snapshot: the hero and
- * the footer each call this independently, and without request-scoped
- * memoization a cold-start feed flap between the two calls could show a
- * LIVE hero over a SNAPSHOT footer on the same page. cache() dedupes by
- * argument identity within a single Next.js request/render; it does not
+ * Wrapped in React's cache() so one render pass = one snapshot: without
+ * request-scoped memoization a cold-start feed flap between two calls in the
+ * same render could show a LIVE section beside a SNAPSHOT one. cache() dedupes
+ * by argument identity within a single Next.js request/render; it does not
  * replace `lastGood` above, which is the cross-request fallback.
  */
 export const getPulseSnapshot = cache(getPulseSnapshotUncached);

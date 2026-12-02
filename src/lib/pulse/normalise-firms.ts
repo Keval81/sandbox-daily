@@ -141,7 +141,7 @@ export const normaliseFirms = (
     id: `firms:${c.key}`,
     layer: "hazards",
     category: "wildfire",
-    title: "Active fire front",
+    title: "Satellite heat detections",
     lat: c.lat,
     lon: c.lon,
     date: new Date(c.latest).toISOString(),
@@ -151,6 +151,8 @@ export const normaliseFirms = (
     severity: Math.min(1, Math.max(0.3, 0.33 + 0.19 * Math.log10(Math.max(1, c.totalFrp)))),
     severityFrom: "magnitude" as const,
     magnitude: `${c.points} hotspots · ${Math.round(c.totalFrp)} MW`,
+    detections: c.points,
+    frpMw: Math.round(c.totalFrp),
     source: "FIRMS",
     url: "https://firms.modaps.eosdis.nasa.gov/map/",
   }));

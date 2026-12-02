@@ -25,6 +25,19 @@ test("clusters nearby detections into one wildfire event at the FRP-weighted cen
   assert.ok(e.magnitude?.includes("3 hotspots"));
 });
 
+test("titles a cluster as heat detections, not a confirmed fire", () => {
+  const { events } = normaliseFirms(csv(row(38.1, 23.2), row(38.15, 23.25), row(38.2, 23.3)));
+  assert.equal(events[0].title, "Satellite heat detections");
+});
+
+test("carries the detection count and total fire radiative power as numbers", () => {
+  const { events } = normaliseFirms(
+    csv(row(38.1, 23.2, 80, 10), row(38.3, 23.4, 90, 30), row(38.2, 23.3, 85, 20))
+  );
+  assert.equal(events[0].detections, 3);
+  assert.equal(events[0].frpMw, 60);
+});
+
 test("severity is a measured reading and grows with total fire power", () => {
   const small = normaliseFirms(
     csv(row(10, 10, 80, 5), row(10.1, 10.1, 80, 5), row(10.2, 10.2, 80, 5))

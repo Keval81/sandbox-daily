@@ -1,6 +1,7 @@
 import { freshnessOf } from "./freshness";
 import { markerKindOf } from "./marker-kind";
 import { describeLocation } from "./region";
+import { hasSeverityReading } from "./severity";
 import type { Marker, PulseSnapshot } from "./types";
 
 export interface IndexChip { layerId: string; label: string; score: number; band: string; color: string }
@@ -119,7 +120,7 @@ export interface EventCard {
   title: string;            // event.title verbatim
   magnitude: string | null;
   severity: number;         // 0..1
-  /** Band word ONLY when severity is a real reading (severityFrom === "magnitude"); a
+  /** Band word ONLY when severity is a real reading (see hasSeverityReading); a
    *  category baseline is not a measurement, so the hero must not print a band for it. */
   severityWord: string | null;
   segments: number;         // 0..5 — Math.round(severity * 5), clamped
@@ -127,7 +128,7 @@ export interface EventCard {
   url: string | null;
   /** Where on Earth this pin is, in words — "near Athens · Southern Europe",
    *  or the region alone over open water. Derived from the coordinates, never
-   *  from the title: a FIRMS cluster is called "Active fire front" and a quake
+   *  from the title: a FIRMS cluster is called "Satellite heat detections" and a quake
    *  names a sea, so without this a reader has only a spinning globe to work
    *  out what they clicked. */
   where: string;
@@ -165,7 +166,7 @@ export const eventCardsById = (snapshot: PulseSnapshot, now: number): Map<string
       title: e.title,
       magnitude: e.magnitude ?? null,
       severity: e.severity,
-      severityWord: e.severityFrom === "magnitude" ? severityWordFor(e.severity) : null,
+      severityWord: hasSeverityReading(e) ? severityWordFor(e.severity) : null,
       segments: clampSegments(Math.round(e.severity * 5)),
       color: meta?.color ?? FALLBACK_COLOR,
       url: e.url ?? null,

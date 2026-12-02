@@ -492,7 +492,7 @@ body:has(.night-hero) > main#main-content {
   color: var(--pulse-meta);
 }
 
-/* ---- hazard index gauge ---- */
+/* ---- activity index gauge ---- */
 
 .pulse-index {
   display: flex;
@@ -551,12 +551,30 @@ body:has(.night-hero) > main#main-content {
   color: var(--pulse-meta);
 }
 .pulse-index-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.pulse-band {
-  font-family: var(--font-family-display);
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 1;
-  letter-spacing: var(--tracking-display);
+/* Literal colours: this sits outside .pulse-root, and the night edition swaps
+   the ink and cream tokens, which would repaint it as paper. */
+.pulse-attribution {
+  background: #111111;
+  border-top: 1px solid rgba(245, 238, 216, 0.14);
+  padding: 28px 24px;
+}
+.pulse-attribution-text {
+  margin: 0 auto;
+  max-width: 1440px;
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: #a39d8c;
+}
+.pulse-attribution-text a { color: #F5EED8; text-decoration: underline; text-underline-offset: 2px; }
+.pulse-index-note {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--pulse-meta);
 }
 .pulse-index-sub,
 .pulse-tally,
@@ -832,6 +850,14 @@ body:has(.night-hero) > main#main-content {
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--pulse-meta);
+}
+.pulse-detail-caveat {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
   color: var(--pulse-meta);
 }
 .pulse-mini-grid {

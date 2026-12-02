@@ -13,10 +13,22 @@ export const REVALIDATE_SECONDS = 600;
  * sources at all failed as a whole, so it is named by its own label instead.
  */
 export const deadSourceLabels = (layers: PulseLayerSummary[]): string[] =>
-  layers.flatMap((layer) => {
+  visibleLayers(layers).flatMap((layer) => {
     if (layer.sources.length === 0) return layer.live ? [] : [layer.label];
     return layer.sources.filter((s) => !s.live).map((s) => s.label);
   });
+
+/** Layers worth drawing a group or an outage line for: an optional layer that
+ *  is not live has nothing honest to show, so it disappears entirely. */
+export const visibleLayers = (layers: PulseLayerSummary[]): PulseLayerSummary[] =>
+  layers.filter((layer) => layer.live || !layer.hideWhenDead);
+
+/** What to say over a snapshot with no events: "nothing reported" is only true
+ *  when at least one feed actually answered. */
+export const emptySnapshotMessage = (layers: PulseLayerSummary[]): string =>
+  layers.some((layer) => layer.live)
+    ? "No events reported in the last seven days."
+    : "Data feeds are unavailable right now.";
 
 /** True only when nothing answered. An empty registry is not an outage. */
 export const everySourceDead = (layers: PulseLayerSummary[]): boolean =>

@@ -324,7 +324,7 @@ export function HeroFrontPage({
         <div className="night-hero-plate-col">
           <div className="plate-frame">
             <span className="plate-frame-caption">
-              PLATE 1 — THE WORLD, LIVE &amp; UNRETOUCHED
+              PLATE 1 — THE WORLD THIS WEEK
             </span>
 
             <div className="night-hero-planet" ref={globeRef} onPointerDown={trackPointerOnDown}>
@@ -368,13 +368,14 @@ export function HeroFrontPage({
                       <p className="night-hero-card-magnitude">{activeCard.magnitude}</p>
                     )}
                     <div className="night-hero-card-meter" aria-hidden="true">
-                      {Array.from({ length: 5 }, (_, i) => (
-                        <span
-                          key={i}
-                          className="night-hero-card-seg"
-                          style={i < activeCard.segments ? { background: activeCard.color } : undefined}
-                        />
-                      ))}
+                      {activeCard.severityWord &&
+                        Array.from({ length: 5 }, (_, i) => (
+                          <span
+                            key={i}
+                            className="night-hero-card-seg"
+                            style={i < activeCard.segments ? { background: activeCard.color } : undefined}
+                          />
+                        ))}
                       {activeCard.severityWord && (
                         <span className="night-hero-card-severity">
                           {activeCard.severityWord} {activeCard.severity.toFixed(1)}
@@ -410,8 +411,8 @@ export function HeroFrontPage({
               events on the globe, colour-keyed to its markers. Same snapshot
               the globe draws, so the two can never disagree. Each row opens
               /pulse, where the full console lives. */}
-          <nav className="night-hero-index" aria-label="On the globe right now">
-            <span className="night-hero-index-caption font-mono">ON THE GLOBE RIGHT NOW</span>
+          <nav className="night-hero-index" aria-label="On the globe this week">
+            <span className="night-hero-index-caption font-mono">ON THE GLOBE THIS WEEK</span>
             {plateSummary.map((row) => (
               <Link key={row.key} href="/pulse" className="night-hero-index-row">
                 <span className="night-hero-index-dot" style={{ background: row.color }} aria-hidden />

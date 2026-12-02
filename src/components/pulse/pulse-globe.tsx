@@ -90,7 +90,7 @@ export function PulseGlobe({
       aria-label={
         compact || ambient
           ? undefined
-          : "Interactive globe of current natural hazards. Use arrow keys to rotate. Every event is also listed in the events panel."
+          : "Interactive globe of recent earthquakes and satellite heat detections. Use arrow keys to rotate. Every event is also listed in the events panel."
       }
     />
   );

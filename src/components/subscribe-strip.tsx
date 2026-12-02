@@ -107,7 +107,7 @@ export function SubscribeStrip({
           </p>
         )}
 
-        <p className="mt-6 font-mono text-meta uppercase tracking-mono-wide opacity-70">
+        <p className="mt-6 font-mono text-meta uppercase tracking-mono-wide">
           One email list. No sharing. Unsubscribe any time.
         </p>
       </div>

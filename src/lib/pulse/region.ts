@@ -5,7 +5,7 @@ import { distanceKm } from "./merge";
  * Reverse geography: coordinates -> a region of the world, and where possible
  * the nearest place a reader would recognise. Two jobs:
  *
- *  1. Event cards say WHERE. "Active fire front" over a spinning globe is not
+ *  1. Event cards say WHERE. "Satellite heat detections" over a spinning globe is not
  *     a location; "near Athens · Southern Europe" is.
  *  2. FIRMS slot allocation buckets its clusters by region, so one continent's
  *     fire season cannot take every pin on the globe (normalise-firms.ts).

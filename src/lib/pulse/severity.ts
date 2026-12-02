@@ -1,3 +1,5 @@
+import type { LayerEvent } from "./types";
+
 export const clamp = (v: number, lo: number, hi: number): number =>
   Math.max(lo, Math.min(hi, v));
 
@@ -129,3 +131,13 @@ export const severityFor = (
   }
   return { severity: severityFromWeight(categoryWeight), severityFrom: "category" };
 };
+
+/**
+ * Whether the UI may print a severity word for this event. Positive test:
+ * undeclared provenance reads as unmeasured. FIRMS is excluded even though its
+ * severity is derived from a measured FRP — a satellite heat detection is not
+ * a graded incident, so "Extreme" would assert more than the data says; the UI
+ * shows the detection count and FRP instead.
+ */
+export const hasSeverityReading = (event: Pick<LayerEvent, "source" | "severityFrom">): boolean =>
+  event.severityFrom === "magnitude" && event.source !== "FIRMS";

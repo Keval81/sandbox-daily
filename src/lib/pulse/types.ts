@@ -16,6 +16,10 @@ export interface LayerEvent {
    */
   severityFrom?: "magnitude" | "category";
   magnitude?: string;  // display only: "5.3 M", "35 kts"
+  /** FIRMS only: satellite detections clustered into this event. */
+  detections?: number;
+  /** FIRMS only: summed fire radiative power of those detections, in MW. */
+  frpMw?: number;
   source: string;      // "EONET" | "USGS" | "GDACS"
   url?: string;        // authoritative source page
 }
@@ -77,6 +81,9 @@ export interface LayerSource {
    * imported one layer's ordering would render every other layer as empty.
    */
   categoryOrder: string[];
+  /** Optional layer: when none of its feeds are live it is left out of the UI
+   *  altogether instead of showing an empty group and an outage line. */
+  hideWhenDead?: boolean;
   fetch(): Promise<LayerFetchResult>;
   index?(events: LayerEvent[]): LayerIndex;
 }
@@ -95,6 +102,8 @@ export interface PulseLayerSummary {
    * total outage.
    */
   live: boolean;
+  /** Copied from the layer: see LayerSource.hideWhenDead. */
+  hideWhenDead?: boolean;
   index: LayerIndex | null;
 }
 

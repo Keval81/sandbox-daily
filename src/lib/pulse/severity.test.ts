@@ -7,6 +7,7 @@ import {
   severityFromStormKts,
   severityFromAlertLevel,
   severityFor,
+  hasSeverityReading,
 } from "./severity";
 
 test("maps the bottom of the USGS feed's range to 0.3", () => {
@@ -141,4 +142,23 @@ test("severityFor falls back to the category weight for a category with no curve
   const result = severityFor("earthquake", 6.2, "kts", 1.15);
   assert.equal(result.severityFrom, "category");
   assert.equal(result.severity, 1); // severityFromWeight clamps 1.15 into 0..1
+});
+
+// --- when may the UI print a severity word? --------------------------------
+
+const reading = (over: { source?: string; severityFrom?: "magnitude" | "category" }) => ({
+  source: "USGS", ...over,
+});
+
+test("a measured severity may be printed as a word", () => {
+  assert.equal(hasSeverityReading(reading({ severityFrom: "magnitude" })), true);
+});
+
+test("a category baseline or undeclared provenance is not a reading", () => {
+  assert.equal(hasSeverityReading(reading({ severityFrom: "category" })), false);
+  assert.equal(hasSeverityReading(reading({})), false);
+});
+
+test("a FIRMS heat detection is never given a severity word, even with a measured FRP", () => {
+  assert.equal(hasSeverityReading(reading({ source: "FIRMS", severityFrom: "magnitude" })), false);
 });

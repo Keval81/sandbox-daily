@@ -7,7 +7,7 @@ import { LayerPanel } from "./layer-panel";
 import { EventConsole, type SortMode } from "./event-console";
 import { DetailPanel, DETAIL_TITLE_ID } from "./detail-panel";
 import { formatStamp } from "./format";
-import { deadSourceLabels, freshnessOf, REVALIDATE_SECONDS } from "@/lib/pulse/freshness";
+import { deadSourceLabels, emptySnapshotMessage, freshnessOf, REVALIDATE_SECONDS } from "@/lib/pulse/freshness";
 import { markerKindOf } from "@/lib/pulse/marker-kind";
 import { categoryKey, eventKey } from "@/lib/pulse/category-key";
 import { useReducedMotion } from "./use-reduced-motion";
@@ -147,8 +147,9 @@ export function PulseClient({ snapshot }: PulseClientProps) {
   const indexLayer = snapshot.layers.find((l) => l.live && l.index !== null) ?? null;
   const hazard = indexLayer?.index ?? null;
   // The gauge's sub-stat is read off the layer that published the gauge — counts
-  // are keyed by layer, so a bare "wildfire" would tally nothing.
-  const wildfires = indexLayer ? counts[categoryKey(indexLayer.id, "wildfire")] ?? 0 : 0;
+  // are keyed by layer, so a bare "wildfire" would tally nothing. "wildfire" is
+  // the internal id of the Fires & heat category.
+  const fireDetections = indexLayer ? counts[categoryKey(indexLayer.id, "wildfire")] ?? 0 : 0;
 
   // Deep link from a shared URL, and the origin the share button needs.
   //
@@ -296,21 +297,22 @@ export function PulseClient({ snapshot }: PulseClientProps) {
             <time className="pulse-status-time font-mono" dateTime={snapshot.generatedAt}>
               as of {stamp}
             </time>
-            <span className="pulse-status-note">· refreshed every {REFRESH_MINUTES} min</span>
+            <span className="pulse-status-note">· updated on visit, at most every {REFRESH_MINUTES} min</span>
           </p>
 
           <h1 className="pulse-wordmark">
             Planet<span>·</span>Pulse
           </h1>
           <p className="pulse-sub">
-            Wildfires, earthquakes and storms open worldwide right now.
+            Earthquakes from the past 7 days and satellite fire and heat detections from the
+            past 24 hours.
           </p>
 
           {hazard && (
             <HazardIndex
               index={hazard}
               eventCount={snapshot.events.length}
-              wildfires={wildfires}
+              fireDetections={fireDetections}
             />
           )}
 
@@ -337,7 +339,7 @@ export function PulseClient({ snapshot }: PulseClientProps) {
 
           {snapshot.events.length === 0 && (
             <p className="pulse-empty">
-              No open hazards reported in the last seven days.
+              {emptySnapshotMessage(snapshot.layers)}
               {deadSources.length > 0 && ` ${deadSources.join(" and ")} unavailable.`}
             </p>
           )}
@@ -386,7 +388,7 @@ export function PulseClient({ snapshot }: PulseClientProps) {
             text={
               selected
                 ? undefined
-                : "A live globe of what is burning, shaking and flooding right now."
+                : "A globe of this week's earthquakes and today's satellite fire detections."
             }
           />
         )}
@@ -407,7 +409,7 @@ export function PulseClient({ snapshot }: PulseClientProps) {
         footer={`${visible.length} of ${snapshot.events.length} shown · ${freshness.label.toLowerCase()} as of ${stamp}`}
         emptyLabel={
           snapshot.events.length === 0
-            ? "No hazards in this snapshot."
+            ? "No events in this snapshot."
             : "No events match your filters."
         }
       />

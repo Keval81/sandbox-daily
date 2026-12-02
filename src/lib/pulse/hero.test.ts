@@ -190,6 +190,15 @@ test("eventCardsById: a category-baseline event has severityWord null but still 
   assert.equal(noProvenance?.severityWord, null);
 });
 
+test("eventCardsById: a FIRMS heat detection never carries a severity word", () => {
+  const s = snap([hazards()], [
+    event({ id: "f", source: "FIRMS", category: "flood", severity: 0.9, severityFrom: "magnitude", magnitude: "9 hotspots · 400 MW" }),
+  ]);
+  const card = eventCardsById(s, NOW).get("f");
+  assert.equal(card?.severityWord, null);
+  assert.equal(card?.magnitude, "9 hotspots · 400 MW");
+});
+
 test("eventCardsById: events from both layers present in the map keyed by id", () => {
   const s = snap([hazards(), unrest()], [
     event({ id: "a" }),

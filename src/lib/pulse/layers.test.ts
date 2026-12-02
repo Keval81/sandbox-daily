@@ -71,6 +71,10 @@ test("wildfire uses Cortex Orange, the site's brand token", () => {
   assert.equal(HAZARD_CATEGORIES.wildfire.color, "#E75D31");
 });
 
+test("the fire category is labelled as heat detections, not wildfires", () => {
+  assert.equal(HAZARD_CATEGORIES.wildfire.label, "Fires & heat");
+});
+
 test("fetches all four sources and merges them into one event list", async () => {
   const layer = createHazardsLayer(stubFetch({
     eonet: eonetTraps,

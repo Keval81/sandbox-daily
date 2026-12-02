@@ -1,6 +1,7 @@
 "use client";
 
 import { categoryKey } from "@/lib/pulse/category-key";
+import { visibleLayers } from "@/lib/pulse/freshness";
 import type { PulseLayerSummary } from "@/lib/pulse/types";
 
 interface LayerPanelProps {
@@ -15,9 +16,9 @@ interface LayerPanelProps {
 
 export function LayerPanel({ layers, counts, active, onToggle, onReset }: LayerPanelProps) {
   return (
-    <section className="pulse-panel pulse-layers" aria-label="Hazard filters">
+    <section className="pulse-panel pulse-layers" aria-label="Event filters">
       <div className="pulse-layers-head">
-        <span className="pulse-label">Filter by hazard</span>
+        <span className="pulse-label">Filter by type</span>
         {active.size > 0 && (
           <button type="button" className="pulse-reset" onClick={onReset}>
             Reset
@@ -25,7 +26,7 @@ export function LayerPanel({ layers, counts, active, onToggle, onReset }: LayerP
         )}
       </div>
 
-      {layers.map((layer) => {
+      {visibleLayers(layers).map((layer) => {
         // The ordering comes off the layer. A panel that imported one specific
         // layer's ordering would match nothing for every other layer and render
         // it as "Nothing reported" while it had plenty to report.

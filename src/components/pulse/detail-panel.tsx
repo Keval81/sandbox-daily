@@ -2,6 +2,7 @@
 
 import type { CategoryMeta, LayerEvent } from "@/lib/pulse/types";
 import { describeLocation } from "@/lib/pulse/region";
+import { hasSeverityReading } from "@/lib/pulse/severity";
 import { severityLabel, timeAgo } from "./format";
 
 /** Focus target when a selection arrives from the console — see PulseClient. */
@@ -21,11 +22,10 @@ export function DetailPanel({ event, meta, now, onClose }: DetailPanelProps) {
   // above "Magnitude: 500 acres". A constant is not a reading, and the panel
   // says so rather than asserting a word it cannot support.
   //
-  // Positive test, deliberately: severityFrom is optional, so `!== "category"`
-  // would treat an unset field as a measurement and let a future layer that
-  // forgot to declare provenance silently re-assert "Extreme" over a constant —
-  // the exact defect this exists to prevent. Undeclared reads as unmeasured.
-  const measured = event.severityFrom === "magnitude";
+  // Positive test, deliberately (see hasSeverityReading): undeclared provenance
+  // reads as unmeasured, and FIRMS heat detections never get a severity word.
+  const measured = hasSeverityReading(event);
+  const isHeatDetection = event.source === "FIRMS";
 
   return (
     <aside
@@ -47,28 +47,45 @@ export function DetailPanel({ event, meta, now, onClose }: DetailPanelProps) {
       </h2>
 
       {/* Where on Earth, in words. Several sources title an event without ever
-          naming a place ("Active fire front"), so the coordinates in the foot
+          naming a place ("Satellite heat detections"), so the coordinates in the foot
           were the only answer — and a reader should not have to parse
           decimal degrees to know which continent they clicked. */}
       <p className="pulse-detail-where">{describeLocation(event.lat, event.lon)}</p>
 
       <dl className="pulse-mini-grid">
-        <div className="pulse-mini">
-          <dt className="pulse-label">Severity</dt>
-          <dd className="pulse-mini-v">
-            {measured ? (
-              severityLabel(event.severity)
-            ) : (
-              <>
-                — <small className="pulse-mini-note">category baseline</small>
-              </>
-            )}
-          </dd>
-        </div>
-        <div className="pulse-mini">
-          <dt className="pulse-label">Magnitude</dt>
-          <dd className="pulse-mini-v font-mono">{event.magnitude ?? "—"}</dd>
-        </div>
+        {isHeatDetection ? (
+          <>
+            <div className="pulse-mini">
+              <dt className="pulse-label">Detections</dt>
+              <dd className="pulse-mini-v font-mono">{event.detections ?? "—"}</dd>
+            </div>
+            <div className="pulse-mini">
+              <dt className="pulse-label">Total FRP</dt>
+              <dd className="pulse-mini-v font-mono">
+                {event.frpMw === undefined ? "—" : `${event.frpMw} MW`}
+              </dd>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="pulse-mini">
+              <dt className="pulse-label">Severity</dt>
+              <dd className="pulse-mini-v">
+                {measured ? (
+                  severityLabel(event.severity)
+                ) : (
+                  <>
+                    — <small className="pulse-mini-note">category baseline</small>
+                  </>
+                )}
+              </dd>
+            </div>
+            <div className="pulse-mini">
+              <dt className="pulse-label">Magnitude</dt>
+              <dd className="pulse-mini-v font-mono">{event.magnitude ?? "—"}</dd>
+            </div>
+          </>
+        )}
         <div className="pulse-mini">
           <dt className="pulse-label">Observed</dt>
           <dd className="pulse-mini-v">{timeAgo(event.date, now)}</dd>
@@ -78,6 +95,12 @@ export function DetailPanel({ event, meta, now, onClose }: DetailPanelProps) {
           <dd className="pulse-mini-v">{event.source}</dd>
         </div>
       </dl>
+
+      {isHeatDetection && (
+        <p className="pulse-detail-caveat">
+          Satellite heat detection. Can include gas flares, volcanoes and farm burning.
+        </p>
+      )}
 
       {/* The severity number is already stated as a word above — this is
           decoration, and it only decorates a real reading. Over a category

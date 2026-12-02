@@ -116,3 +116,7 @@ test("a feed that cannot be read reports a dead source and no events", async () 
   assert.equal(result.events.length, 0);
   assert.equal(result.sources[0].live, false);
 });
+
+test("the news layer asks to be hidden when its radar snapshot is not live", () => {
+  assert.equal(createNewsLayer(async () => feed([]), () => NOW).hideWhenDead, true);
+});

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  deadSourceLabels, everySourceDead, freshnessOf, STALE_AFTER_MS,
+  deadSourceLabels, everySourceDead, freshnessOf, visibleLayers, emptySnapshotMessage, STALE_AFTER_MS,
 } from "./freshness";
 import type { PulseLayerSummary, PulseSnapshot } from "./types";
 
@@ -43,6 +43,53 @@ test("names each dead feed, not the layer that wraps them", () => {
 
 test("falls back to the layer's own label when it reported no sources at all", () => {
   assert.deepEqual(deadSourceLabels([layer({ sources: [], live: false })]), ["Natural hazards"]);
+});
+
+const news = (over: Partial<PulseLayerSummary> = {}): PulseLayerSummary =>
+  layer({
+    id: "news", label: "News radar",
+    sources: [{ id: "radar", label: "Radar", live: false }],
+    live: false, hideWhenDead: true, ...over,
+  });
+
+test("a dead hide-when-dead layer is neither shown nor named as unavailable", () => {
+  const layers = [layer(), news()];
+  assert.deepEqual(visibleLayers(layers).map((l) => l.id), ["hazards"]);
+  assert.deepEqual(deadSourceLabels(layers), []);
+});
+
+test("a live hide-when-dead layer is shown as before", () => {
+  const live = news({ sources: [{ id: "radar", label: "Radar", live: true }], live: true });
+  assert.deepEqual(visibleLayers([layer(), live]).map((l) => l.id), ["hazards", "news"]);
+});
+
+test("a dead layer that is not hide-when-dead stays visible and named", () => {
+  const dead = layer({ sources: [], live: false });
+  assert.deepEqual(visibleLayers([dead]).map((l) => l.id), ["hazards"]);
+  assert.deepEqual(deadSourceLabels([dead]), ["Natural hazards"]);
+});
+
+test("an empty snapshot over live feeds says nothing was reported", () => {
+  assert.equal(emptySnapshotMessage([layer()]), "No events reported in the last seven days.");
+});
+
+test("an empty snapshot is not called quiet when one feed is still up", () => {
+  const partial = layer({
+    sources: [
+      { id: "eonet", label: "EONET", live: false },
+      { id: "usgs", label: "USGS", live: true },
+    ],
+  });
+  assert.equal(emptySnapshotMessage([partial]), "No events reported in the last seven days.");
+});
+
+test("an empty snapshot over dead feeds says the feeds are unavailable", () => {
+  const dead = layer({
+    sources: [{ id: "eonet", label: "EONET", live: false }],
+    live: false,
+  });
+  assert.equal(emptySnapshotMessage([dead]), "Data feeds are unavailable right now.");
+  assert.equal(emptySnapshotMessage([dead, news()]), "Data feeds are unavailable right now.");
 });
 
 test("names nothing when every feed answered", () => {

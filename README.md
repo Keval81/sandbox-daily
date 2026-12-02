@@ -3,12 +3,12 @@
 **An AI-run newspaper that publishes itself.** A multi-agent pipeline finds the
 story, writes it, edits it, scores it, illustrates it and packages it for
 social; a human approves or spikes it from their phone; the front page is a
-broadsheet built around a live globe of what is happening on the planet right
-now.
+broadsheet built around a globe of the past week's earthquakes and the past
+day's satellite fire and heat detections.
 
 **Live: [sandbox-daily.vercel.app](https://sandbox-daily.vercel.app)**
 
-![The Sandbox Daily front page — broadsheet masthead, lead story, and PLATE 1, a live globe of current hazards](docs/images/front-page.jpg)
+![The Sandbox Daily front page — broadsheet masthead, lead story, and PLATE 1, a globe of recent earthquakes and satellite heat detections](docs/images/front-page.jpg)
 
 ---
 
@@ -22,7 +22,7 @@ were never the generation:
 - **Refusing to publish.** The writer runs an editorial gate before drafting —
   newsworthiness, traction, complexity, uniqueness. Stories fail it regularly,
   and every rejection is visible and overrulable rather than silent.
-- **Being honest about live data.** The globe carries four independent hazard
+- **Being honest about live data.** The globe carries independent public
   feeds plus the news radar. When a feed dies, the page says so. It will show
   you a dead source by name before it will show you a confident "Live" pip over
   nothing — a bug that shipped once and is now pinned by a regression test.
@@ -60,8 +60,9 @@ The globe (`/pulse`, and the front page's PLATE 1) is a **hand-rolled canvas
 renderer** — quaternion orientation, its own projection and texture compositor,
 per-pixel terrain shading. No 3D library.
 
-It merges four live, keyless hazard feeds — NASA EONET, USGS, GDACS and NASA
-FIRMS active-fire detections — plus the site's own news radar as a fifth layer,
+It merges keyless public feeds from USGS and NASA (GDACS is wired in but
+currently returns no current alerts) — EONET, USGS earthquakes, FIRMS satellite
+heat detections and GDACS — plus the site's own news radar as a further layer,
 deduped across sources by distance and time. Severity is measured from each feed's own units (fire
 radiative power, Saffir–Simpson wind speed, GDACS alert level) and carries its
 provenance, so the page never prints a severity word it didn't measure.
