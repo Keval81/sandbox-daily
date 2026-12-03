@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test:lib": "node --import tsx --test \"src/lib/**/*.test.ts\"",
     "test:operator-server": "node --import tsx --test scripts/operator-server.test.ts",
+    "desk": "node --import tsx scripts/desk.ts",
     "radar:snapshot": "node scripts/radar-snapshot.mjs"
   },
   "dependencies": {
