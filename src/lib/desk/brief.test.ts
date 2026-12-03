@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { briefId, createBrief, validateBriefInput } from "./brief";
 import type { Brief } from "./brief";
+import { briefFromForm } from "./form";
 import { deskRoots } from "./paths";
 
 const tempRoot = () => fs.mkdtemp(path.join(os.tmpdir(), "desk-brief-"));
@@ -16,7 +17,7 @@ test("rejects a story with no source", () => {
 });
 
 test("accepts a spotlight with only a subject", () => {
-  const r = validateBriefInput({ kind: "spotlight", subject: "Federico Faggin" }, []);
+  const r = validateBriefInput({ kind: "spotlight", subject: "Federico Faggin", created_by: "sansan" }, []);
   assert.ok(!("error" in r));
 });
 
@@ -52,6 +53,7 @@ test("returns a trimmed brief and drops empty links and texts", () => {
   const r = validateBriefInput(
     {
       kind: "story",
+      created_by: " sansan ",
       working_title: "  A title ",
       urls: ["  https://a.com ", "   "],
       texts: [{ value: " pasted " }, { value: "  " }],
@@ -60,6 +62,7 @@ test("returns a trimmed brief and drops empty links and texts", () => {
   );
   assert.ok(!("error" in r));
   assert.equal(r.working_title, "A title");
+  assert.equal(r.created_by, "sansan");
   assert.deepEqual(r.urls, ["https://a.com"]);
   assert.deepEqual(r.texts, [{ value: "pasted" }]);
 });
@@ -68,7 +71,7 @@ test("forces a spotlight into features", async () => {
   const root = await tempRoot();
   const brief = await createBrief(
     root,
-    { kind: "spotlight", vertical: "news", subject: "Federico Faggin" },
+    { kind: "spotlight", vertical: "news", subject: "Federico Faggin", created_by: "sansan" },
     [],
     new Date("2026-12-02T14:03:11Z"),
     "a1b2"
@@ -93,7 +96,7 @@ test("writes brief.json and files into inbox, leaving no temp folder", async () 
   const data = new Uint8Array([1, 2, 3]);
   const brief = await createBrief(
     root,
-    { kind: "story", urls: ["https://a.com"], context: "my view", position_by: "sansan" },
+    { kind: "story", urls: ["https://a.com"], context: "my view", created_by: "sansan", position_by: "sansan" },
     [{ name: "p.pdf", data }],
     new Date("2026-12-02T14:03:11Z"),
     "a1b2"
@@ -140,7 +143,7 @@ test("orders sources urls, then files, then texts", async () => {
   const root = await tempRoot();
   const brief = await createBrief(
     root,
-    { kind: "story", urls: ["https://a.com"], texts: [{ value: "note", label: "n" }] },
+    { kind: "story", urls: ["https://a.com"], texts: [{ value: "note", label: "n" }], created_by: "sansan" },
     [{ name: "p.txt", data: new Uint8Array(1) }],
     new Date("2026-12-02T14:03:11Z"),
     "a1b2"
@@ -179,7 +182,7 @@ test("rejects a hidden upload name", () => {
 
 test("accepts an upload of exactly 25 MB", () => {
   const data = new Uint8Array(25 * 1024 * 1024);
-  const r = validateBriefInput({ kind: "story" }, [{ name: "edge.pdf", data }]);
+  const r = validateBriefInput({ kind: "story", created_by: "sansan" }, [{ name: "edge.pdf", data }]);
   assert.ok(!("error" in r));
 });
 
@@ -193,7 +196,7 @@ test("createBrief removes its temp folder and explains when the final rename fai
   await assert.rejects(
     createBrief(
       deskRoots(root).commissions,
-      { kind: "story", working_title: "clash", urls: ["https://a.com"] },
+      { kind: "story", working_title: "clash", urls: ["https://a.com"], created_by: "sansan" },
       [],
       now,
       "abcd"
@@ -202,4 +205,54 @@ test("createBrief removes its temp folder and explains when the final rename fai
   );
   const leftovers = (await fs.readdir(deskRoots(root).commissions)).filter((n) => n.startsWith(".tmp-"));
   assert.deepEqual(leftovers, []);
+});
+
+test("rejects a brief with no author or a blank one", () => {
+  const message = "created_by is required: who is filing this brief";
+  for (const created_by of [undefined, "", "   ", 5]) {
+    assert.deepEqual(validateBriefInput({ kind: "story", urls: ["https://a.com"], created_by }, []), { error: message });
+  }
+});
+
+test("rejects a blank or non-string position_by instead of treating it as null", () => {
+  for (const position_by of ["", "  ", 5]) {
+    assert.deepEqual(
+      validateBriefInput({ kind: "story", urls: ["https://a.com"], created_by: "agent:x", position_by }, []),
+      { error: "position_by must be a name or null" }
+    );
+  }
+  const r = validateBriefInput({ kind: "story", urls: ["https://a.com"], created_by: "agent:x", position_by: null }, []);
+  assert.ok(!("error" in r));
+  assert.equal(r.position_by, null);
+});
+
+test("createBrief refuses a blank author rather than defaulting one", async () => {
+  const root = await tempRoot();
+  for (const created_by of [undefined, "", "  "]) {
+    await assert.rejects(
+      createBrief(root, { kind: "story", urls: ["https://a.com"], created_by }, []),
+      /created_by is required: who is filing this brief/
+    );
+  }
+  assert.deepEqual(await fs.readdir(root), []);
+});
+
+test("a phone form flows through validation and creation with his name on his own words", async () => {
+  const root = await tempRoot();
+  const filed = async (context: string): Promise<Brief> => {
+    const form = new FormData();
+    form.append("kind", "story");
+    form.append("links", "https://a.com");
+    form.append("context", context);
+    const { input, files } = await briefFromForm(form);
+    const valid = validateBriefInput(input, files);
+    assert.ok(!("error" in valid));
+    return createBrief(root, valid, files);
+  };
+  const withContext = await filed("my view");
+  assert.equal(withContext.created_by, "sansan");
+  assert.equal(withContext.position_by, "sansan");
+  const without = await filed("");
+  assert.equal(without.created_by, "sansan");
+  assert.equal(without.position_by, null);
 });

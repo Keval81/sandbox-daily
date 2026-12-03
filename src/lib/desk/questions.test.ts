@@ -227,3 +227,13 @@ test("a question file with the wrong shape rejects with what was expected and re
     /could not read question file .*bad\.md\.json: expected headline to be a string, received number/
   );
 });
+
+test("answering or skipping with a blank by is rejected and resolves nothing", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  for (const by of ["", "   "]) {
+    await assert.rejects(answerQuestions(roots, "story.md", ["a"], by, NOW), /by is required: who gave these answers/);
+    await assert.rejects(skipQuestions(roots, "story.md", by, NOW), /by is required: who gave these answers/);
+  }
+  assert.equal((await listPendingQuestions(roots.questions)).length, 1);
+});

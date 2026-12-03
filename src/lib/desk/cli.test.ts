@@ -99,6 +99,35 @@ test("brief without --by is rejected", async () => {
   assert.deepEqual(await fs.readdir(root), []);
 });
 
+test("a blank --by is rejected on brief, answer and skip like a missing one", async () => {
+  const root = await tempRoot();
+  const brief = await runDesk(["brief", "--kind", "story", "--url", "https://example.com/a", "--by", " "], depsFor(root));
+  assert.equal(brief.code, 1);
+  assert.equal(brief.stderr, "--by is required: who is filing this brief (sansan, or agent:<name>)");
+  assert.deepEqual(await inboxIds(root).catch(() => []), []);
+  for (const argv of [["answer", "story.md", "--answers-file", "/x.json", "--by", ""], ["skip", "story.md", "--by", "  "]]) {
+    const result = await runDesk(argv, depsFor(root));
+    assert.equal(result.code, 1);
+    assert.equal(result.stderr, "--by is required: who gave these answers");
+  }
+});
+
+test("--by is stored trimmed", async () => {
+  const root = await tempRoot();
+  const result = await runDesk(["brief", "--kind", "story", "--url", "https://example.com/a", "--by", " agent:x "], depsFor(root));
+  assert.equal((JSON.parse(result.stdout) as Brief).created_by, "agent:x");
+});
+
+test("a blank --position-by is an error, not null", async () => {
+  const root = await tempRoot();
+  const result = await runDesk(
+    ["brief", "--kind", "story", "--url", "https://example.com/a", "--by", "agent:x", "--position-by", " "],
+    depsFor(root)
+  );
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, "position_by must be a name or null");
+});
+
 test("position_by is null without --position-by, even for --by sansan with context", async () => {
   const root = await tempRoot();
   const result = await runDesk(

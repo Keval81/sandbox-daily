@@ -64,8 +64,8 @@ const runBrief = async (args: string[], deps: DeskDeps): Promise<string> => {
   if (single.has("--context") && single.has("--context-file")) {
     throw new UsageError("use --context or --context-file, not both");
   }
-  const by = single.get("--by");
-  if (by === undefined) throw new UsageError("--by is required: who is filing this brief (sansan, or agent:<name>)");
+  const by = single.get("--by")?.trim();
+  if (!by) throw new UsageError("--by is required: who is filing this brief (sansan, or agent:<name>)");
 
   const files: UploadedFile[] = [];
   for (const file of repeated.get("--file") ?? []) {
@@ -132,8 +132,8 @@ const runQuestionCommand = async (command: string, rest: string[], deps: DeskDep
   if (!hasDoc) throw new UsageError(`${command} needs a document name`);
   const allowed = command === "answer" ? new Set(["--answers-file", "--by"]) : new Set(["--by"]);
   const { single } = parseFlags(flags, allowed, new Set());
-  const by = single.get("--by");
-  if (by === undefined) throw new UsageError(BY_REQUIRED);
+  const by = single.get("--by")?.trim();
+  if (!by) throw new UsageError(BY_REQUIRED);
 
   if (command === "skip") {
     await skipQuestions(roots, doc, by, deps.now());

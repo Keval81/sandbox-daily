@@ -179,7 +179,11 @@ const resolve = async (
   await removePending(roots.questions, set.doc);
 };
 
-export async function skipQuestions(roots: QuestionRoots, doc: string, by: string, now: Date): Promise<void> {
+const BY_REQUIRED = "by is required: who gave these answers";
+
+export async function skipQuestions(roots: QuestionRoots, doc: string, rawBy: string, now: Date): Promise<void> {
+  const by = rawBy.trim();
+  if (by === "") throw new Error(BY_REQUIRED);
   const set = await loadPending(roots, doc, now);
   await resolve(roots, { ...set, doc }, "skipped", by, now);
 }
@@ -188,9 +192,11 @@ export async function answerQuestions(
   roots: QuestionRoots,
   doc: string,
   answers: string[],
-  by: string,
+  rawBy: string,
   now: Date
 ): Promise<void> {
+  const by = rawBy.trim();
+  if (by === "") throw new Error(BY_REQUIRED);
   const set = await loadPending(roots, doc, now);
   if (set.questions === null) throw new Error(`questions for ${doc} are not ready yet`);
   if (answers.length > set.questions.length) {

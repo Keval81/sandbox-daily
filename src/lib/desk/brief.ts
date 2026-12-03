@@ -43,7 +43,8 @@ const VERTICALS: readonly BriefVertical[] = ["news", "tech", "sport", "features"
 const ACCEPTED_EXTENSIONS = [".pdf", ".txt", ".md", ".docx"];
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const FILE_NAME = /^[\w][\w .-]*$/;
-const DEFAULT_AUTHOR = "sansan";
+const AUTHOR_REQUIRED = "created_by is required: who is filing this brief";
+const POSITION_BY_INVALID = "position_by must be a name or null";
 
 const trimmed = (value: unknown): string | undefined => {
   if (typeof value !== "string") return undefined;
@@ -122,9 +123,14 @@ export function validateBriefInput(
   if (subject) result.subject = subject;
   result.context = trimmed(raw.context) ?? "";
   const createdBy = trimmed(raw.created_by);
-  if (createdBy) result.created_by = createdBy;
+  if (!createdBy) return { error: AUTHOR_REQUIRED };
+  result.created_by = createdBy;
   if (raw.position_by === null) result.position_by = null;
-  else if (trimmed(raw.position_by)) result.position_by = trimmed(raw.position_by);
+  else if (raw.position_by !== undefined) {
+    const positionBy = trimmed(raw.position_by);
+    if (!positionBy) return { error: POSITION_BY_INVALID };
+    result.position_by = positionBy;
+  }
   return result;
 }
 
@@ -156,7 +162,9 @@ export async function createBrief(
 ): Promise<Brief> {
   const title = input.working_title ?? input.subject ?? firstHost(input.urls) ?? "brief";
   const id = briefId(title, now, suffix);
-  const createdBy = input.created_by ?? DEFAULT_AUTHOR;
+  const createdBy = input.created_by?.trim();
+  if (!createdBy) throw new Error(AUTHOR_REQUIRED);
+  if (typeof input.position_by === "string" && input.position_by.trim() === "") throw new Error(POSITION_BY_INVALID);
   const context = input.context ?? "";
 
   const sources: BriefSource[] = [
