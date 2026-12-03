@@ -3,7 +3,7 @@ import path from "node:path";
 import { createBrief, validateBriefInput, type UploadedFile } from "./brief";
 import { listBriefs, retryBrief } from "./briefs";
 import { deskRoots } from "./paths";
-import { answerQuestions, getPendingQuestions, listPendingQuestions, skipQuestions } from "./questions";
+import { answerQuestions, assertDocName, getPendingQuestions, listPendingQuestions, skipQuestions } from "./questions";
 
 export interface DeskDeps {
   outputsRoot: string;
@@ -117,6 +117,10 @@ const runQuestionCommand = async (command: string, rest: string[], deps: DeskDep
   const roots = deskRoots(deps.outputsRoot);
   const [doc, ...flags] = rest;
   const hasDoc = doc !== undefined && !doc.startsWith("--");
+  if (command === "questions" && doc !== undefined && doc.startsWith("--")) {
+    throw new UsageError(`unknown option: ${doc}`);
+  }
+  if (hasDoc) assertDocName(doc);
 
   if (command === "questions") {
     if (rest.length > 1) throw new UsageError(`questions takes at most one document, received ${rest.length} arguments`);

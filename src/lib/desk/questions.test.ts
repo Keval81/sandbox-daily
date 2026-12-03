@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   answerQuestions,
+  claimResolution,
   listPendingQuestions,
   skipQuestions,
   type QuestionSet,
@@ -144,4 +145,85 @@ test("a set still being generated cannot be answered but can be skipped", async 
   );
   await skipQuestions(roots, "story.md", "sansan", NOW);
   assert.equal(await exists(path.join(roots.questions, "done", "story.md.json")), true);
+});
+
+const readBytes = (p: string) => fs.readFile(p, "utf8");
+const sidecarPath = (roots: { researchDocs: string }) => path.join(roots.researchDocs, "story.position.json");
+const donePathFor = (roots: { questions: string }) => path.join(roots.questions, "done", "story.md.json");
+const pendingPathFor = (roots: { questions: string }) => path.join(roots.questions, "pending", "story.md.json");
+
+test("a set in both folders rejects answer and skip, writes no sidecar and leaves done untouched", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  await put(roots, "done", makeSet("story.md", { resolution: "timed-out", resolved_at: NOW.toISOString() }));
+  const before = await readBytes(donePathFor(roots));
+  await assert.rejects(answerQuestions(roots, "story.md", ["a", "b"], "sansan", NOW), /already written without your view: story\.md/);
+  await assert.rejects(skipQuestions(roots, "story.md", "sansan", NOW), /already written without your view: story\.md/);
+  assert.equal(await exists(sidecarPath(roots)), false);
+  assert.equal(await readBytes(donePathFor(roots)), before);
+  assert.equal(await exists(pendingPathFor(roots)), true);
+});
+
+test("a stale done record (older than 60s) next to pending removes the leftover pending file", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  await put(roots, "done", makeSet("story.md", { resolution: "timed-out", resolved_at: "2026-12-02T11:58:00.000Z" }));
+  await assert.rejects(answerQuestions(roots, "story.md", ["a"], "sansan", NOW), /already written without your view/);
+  assert.equal(await exists(pendingPathFor(roots)), false);
+});
+
+test("a fresh done record next to pending leaves pending alone", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  await put(roots, "done", makeSet("story.md", { resolution: "timed-out", resolved_at: "2026-12-02T11:59:30.000Z" }));
+  await assert.rejects(skipQuestions(roots, "story.md", "sansan", NOW), /already written without your view/);
+  assert.equal(await exists(pendingPathFor(roots)), true);
+});
+
+test("a second answer after a first rejects and the first sidecar is unchanged", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  await answerQuestions(roots, "story.md", ["first", ""], "sansan", NOW);
+  const before = await readBytes(sidecarPath(roots));
+  await assert.rejects(
+    answerQuestions(roots, "story.md", ["second", ""], "sansan", new Date("2026-12-02T12:05:00.000Z")),
+    /already written without your view: story\.md/
+  );
+  assert.equal(await readBytes(sidecarPath(roots)), before);
+});
+
+test("claimResolution refuses to replace an existing done record", async () => {
+  const roots = await setup();
+  await claimResolution(roots.questions, "story.md", makeSet("story.md", { resolution: "skipped" }));
+  await assert.rejects(
+    claimResolution(roots.questions, "story.md", makeSet("story.md", { resolution: "timed-out" })),
+    /already written without your view: story\.md/
+  );
+  const kept = JSON.parse(await readBytes(donePathFor(roots)));
+  assert.equal(kept.resolution, "skipped");
+});
+
+test("a failed sidecar write releases the claim and leaves pending in place", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  await fs.writeFile(roots.researchDocs, "not a folder");
+  await assert.rejects(
+    answerQuestions(roots, "story.md", ["a", "b"], "sansan", NOW),
+    /answers for story\.md were not saved/
+  );
+  assert.equal(await exists(donePathFor(roots)), false);
+  assert.equal(await exists(pendingPathFor(roots)), true);
+});
+
+test("a question file with the wrong shape rejects with what was expected and received", async () => {
+  const roots = await setup();
+  await fs.mkdir(path.join(roots.questions, "pending"), { recursive: true });
+  await fs.writeFile(
+    path.join(roots.questions, "pending", "bad.md.json"),
+    JSON.stringify({ doc: "bad.md", headline: 3, asked_at: "x", deadline_at: "y", questions: null })
+  );
+  await assert.rejects(
+    listPendingQuestions(roots.questions),
+    /could not read question file .*bad\.md\.json: expected headline to be a string, received number/
+  );
 });

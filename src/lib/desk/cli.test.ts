@@ -316,3 +316,41 @@ test("status lists pending question sets", async () => {
   const parsed = JSON.parse(result.stdout) as { questions: { doc: string }[] };
   assert.deepEqual(parsed.questions.map((s) => s.doc), ["a.md"]);
 });
+
+test("answer without --answers-file fails naming the missing option", async () => {
+  const root = await tempRoot();
+  await seedQuestions(root, "story.md");
+  const result = await runDesk(["answer", "story.md", "--by", "sansan"], depsFor(root));
+  assert.equal(result.code, 1);
+  assert.match(result.stderr, /--answers-file is required/);
+});
+
+test("answer on an already-done set fails with the already-written message", async () => {
+  const root = await tempRoot();
+  await seedQuestions(root, "story.md");
+  assert.equal((await runDesk(["skip", "story.md", "--by", "sansan"], depsFor(root))).code, 0);
+  const file = path.join(await tempRoot(), "answers.json");
+  await fs.writeFile(file, JSON.stringify(["yes"]));
+  const result = await runDesk(["answer", "story.md", "--answers-file", file, "--by", "sansan"], depsFor(root));
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, "already written without your view: story.md");
+});
+
+test("answer validates the document name before reading the answers file", async () => {
+  const root = await tempRoot();
+  let reads = 0;
+  const result = await runDesk(
+    ["answer", "../x.md", "--answers-file", "/nonexistent.json", "--by", "sansan"],
+    depsFor(root, { readFile: async () => { reads++; return new Uint8Array(); } })
+  );
+  assert.equal(result.code, 1);
+  assert.match(result.stderr, /bad document name/);
+  assert.equal(reads, 0);
+});
+
+test("questions rejects an unknown option", async () => {
+  const root = await tempRoot();
+  const result = await runDesk(["questions", "--foo"], depsFor(root));
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, "unknown option: --foo");
+});
