@@ -199,6 +199,15 @@ export function DeskClient({
           </div>
         )}
 
+        {kind === "story" && (
+          <div>
+            <label htmlFor="topic" className={label}>
+              Topic (needed when there is no link)
+            </label>
+            <input id="topic" name="topic" type="text" className={field} />
+          </div>
+        )}
+
         <div>
           <label htmlFor="links" className={label}>
             Links, one per line

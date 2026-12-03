@@ -230,7 +230,7 @@ test("a single-value flag given twice is rejected", async () => {
 test("an invalid brief returns the validation message in stderr and stdout.error", async () => {
   const root = await tempRoot();
   const result = await runDesk(["brief", "--by", "agent:test", "--kind", "story"], depsFor(root));
-  const message = "a brief needs at least one link, file or pasted text";
+  const message = "a story with no link, file or pasted text needs a topic: say what the story is about";
   assert.equal(result.code, 1);
   assert.equal(result.stderr, message);
   assert.deepEqual(JSON.parse(result.stdout), { error: message });

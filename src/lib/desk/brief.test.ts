@@ -10,10 +10,27 @@ import { deskRoots } from "./paths";
 
 const tempRoot = () => fs.mkdtemp(path.join(os.tmpdir(), "desk-brief-"));
 
-test("rejects a story with no source", () => {
+test("rejects a story with no source and no topic", () => {
   assert.deepEqual(validateBriefInput({ kind: "story", context: "x" }, []), {
-    error: "a brief needs at least one link, file or pasted text",
+    error: "a story with no link, file or pasted text needs a topic: say what the story is about",
   });
+});
+
+test("accepts a story with a topic and no source", () => {
+  const r = validateBriefInput({ kind: "story", working_title: "Why the rail strike matters", created_by: "sansan" }, []);
+  assert.ok(!("error" in r));
+  assert.deepEqual(r.urls, []);
+  assert.equal(r.working_title, "Why the rail strike matters");
+});
+
+test("the phone form's topic box becomes the working title", async () => {
+  const form = new FormData();
+  form.set("kind", "story");
+  form.set("topic", "  Why the rail strike matters ");
+  const { input, files } = await briefFromForm(form);
+  const valid = validateBriefInput(input, files);
+  assert.ok(!("error" in valid));
+  assert.equal(valid.working_title, "Why the rail strike matters");
 });
 
 test("accepts a spotlight with only a subject", () => {

@@ -14,6 +14,7 @@ export async function briefFromForm(
     .filter((line) => line !== "");
   const pasted = text(form, "pasted");
   const subject = text(form, "subject");
+  const topic = text(form, "topic");
   const context = text(form, "context");
   const vertical = text(form, "vertical");
 
@@ -28,6 +29,7 @@ export async function briefFromForm(
     input: {
       kind: form.get("kind"),
       subject: subject === "" ? undefined : subject,
+      working_title: topic === "" ? undefined : topic,
       context: context === "" ? undefined : context,
       created_by: "sansan",
       position_by: context === "" ? null : "sansan",

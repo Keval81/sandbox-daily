@@ -117,13 +117,13 @@ export function validateBriefInput(
     seenNames.add(key);
   }
 
-  if (kind === "story" && urls.length + texts.length + files.length === 0) {
-    return { error: "a brief needs at least one link, file or pasted text" };
+  const workingTitle = oneLine(raw.working_title);
+  if (kind === "story" && !workingTitle && urls.length + texts.length + files.length === 0) {
+    return { error: "a story with no link, file or pasted text needs a topic: say what the story is about" };
   }
 
   const result: BriefInput = { kind, urls, texts };
   if (vertical !== undefined) result.vertical = vertical as BriefVertical;
-  const workingTitle = oneLine(raw.working_title);
   if (workingTitle) result.working_title = workingTitle;
   if (subject) result.subject = subject;
   result.context = trimmed(raw.context) ?? "";
