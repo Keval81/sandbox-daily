@@ -3,6 +3,10 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { BriefSummary } from "@/lib/desk/briefs";
+import type { QuestionSet } from "@/lib/desk/questions";
+import { QuestionCard } from "./QuestionCard";
+
+export type DeskTab = "brief" | "questions";
 
 type Kind = "story" | "spotlight";
 
@@ -32,8 +36,21 @@ const errorMessage = async (res: Response): Promise<string> => {
   }
 };
 
-export function DeskClient({ briefs }: { briefs: BriefSummary[] }) {
+export function DeskClient({
+  briefs,
+  questionSets,
+  nowIso,
+  initialTab,
+}: {
+  briefs: BriefSummary[];
+  questionSets: QuestionSet[];
+  nowIso: string;
+  initialTab: DeskTab;
+}) {
   const router = useRouter();
+  const [tab, setTab] = useState<DeskTab>(initialTab);
+  const [resolved, setResolved] = useState<string[]>([]);
+  const waiting = questionSets.filter((set) => !resolved.includes(set.doc)).length;
   const formRef = useRef<HTMLFormElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [kind, setKind] = useState<Kind>("story");
@@ -110,6 +127,49 @@ export function DeskClient({ briefs }: { briefs: BriefSummary[] }) {
   }
 
   return (
+    <div className="space-y-6">
+      <div role="tablist" aria-label="Desk" className="grid grid-cols-2 gap-2">
+        {(
+          [
+            { value: "brief", text: "New brief" },
+            { value: "questions", text: waiting > 0 ? `Questions ${waiting}` : "Questions" },
+          ] as const
+        ).map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            role="tab"
+            aria-selected={tab === option.value}
+            onClick={() => setTab(option.value)}
+            className={`min-h-11 rounded-full px-3 font-mono text-[11px] uppercase tracking-[0.14em] ${
+              tab === option.value
+                ? "bg-slate-100 text-slate-950"
+                : "border border-slate-700 text-slate-400"
+            }`}
+          >
+            {option.text}
+          </button>
+        ))}
+      </div>
+
+      {tab === "questions" ? (
+        <section aria-label="Questions">
+          {questionSets.length === 0 ? (
+            <p className="text-sm text-slate-500">No questions waiting.</p>
+          ) : (
+            <ul className="space-y-4">
+              {questionSets.map((set) => (
+                <QuestionCard
+                  key={set.doc}
+                  set={set}
+                  nowIso={nowIso}
+                  onResolved={(doc) => setResolved((current) => [...current, doc])}
+                />
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : (
     <div className="space-y-8">
       <form ref={formRef} onSubmit={submit} className="space-y-4">
         <div role="group" aria-label="Brief type" className="grid grid-cols-2 gap-2">
@@ -280,6 +340,8 @@ export function DeskClient({ briefs }: { briefs: BriefSummary[] }) {
           </ul>
         )}
       </section>
+    </div>
+      )}
     </div>
   );
 }
