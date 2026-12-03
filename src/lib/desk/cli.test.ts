@@ -207,7 +207,7 @@ test("an unknown command lists the valid ones", async () => {
   const root = await tempRoot();
   const result = await runDesk(["frobnicate"], depsFor(root));
   assert.equal(result.code, 1);
-  const message = "unknown command: frobnicate (commands: brief, status, retry)";
+  const message = "unknown command: frobnicate (commands: brief, status, retry, questions, answer, skip)";
   assert.equal(result.stderr, message);
   assert.deepEqual(JSON.parse(result.stdout), { error: message });
 });
@@ -219,4 +219,100 @@ test("a missing pipeline folder is reported for every command", async () => {
     assert.equal(result.code, 1);
     assert.equal(result.stderr, `pipeline folder not found: ${missing}`);
   }
+});
+
+const seedQuestions = async (root: string, doc: string, questions: string[] | null = ["Q1?", "Q2?"]) => {
+  const pending = path.join(deskRoots(root).questions, "pending");
+  await fs.mkdir(pending, { recursive: true });
+  await fs.writeFile(
+    path.join(pending, `${doc}.json`),
+    JSON.stringify({
+      doc,
+      headline: "H",
+      summary: "S",
+      asked_at: "2026-12-02T09:00:00.000Z",
+      deadline_at: "2026-12-02T15:00:00.000Z",
+      questions,
+      assessment: null,
+    })
+  );
+};
+
+test("answer with a valid answers file returns ok and records the position", async () => {
+  const root = await tempRoot();
+  await seedQuestions(root, "story.md");
+  const file = path.join(await tempRoot(), "answers.json");
+  await fs.writeFile(file, JSON.stringify(["yes", ""]));
+  const result = await runDesk(
+    ["answer", "story.md", "--answers-file", file, "--by", "sansan"],
+    depsFor(root)
+  );
+  assert.equal(result.code, 0);
+  assert.deepEqual(JSON.parse(result.stdout), { ok: true });
+  const sidecar = JSON.parse(
+    await fs.readFile(path.join(deskRoots(root).researchDocs, "story.position.json"), "utf8")
+  );
+  assert.deepEqual(sidecar.answers, [{ q: "Q1?", a: "yes" }]);
+});
+
+test("answer without --by fails saying who is needed", async () => {
+  const root = await tempRoot();
+  await seedQuestions(root, "story.md");
+  const file = path.join(await tempRoot(), "answers.json");
+  await fs.writeFile(file, JSON.stringify(["yes"]));
+  const result = await runDesk(["answer", "story.md", "--answers-file", file], depsFor(root));
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, "--by is required: who gave these answers");
+});
+
+test("answer rejects an answers file that is not a JSON array of strings", async () => {
+  const root = await tempRoot();
+  await seedQuestions(root, "story.md");
+  const file = path.join(await tempRoot(), "answers.json");
+  await fs.writeFile(file, JSON.stringify({ a: 1 }));
+  const result = await runDesk(
+    ["answer", "story.md", "--answers-file", file, "--by", "sansan"],
+    depsFor(root)
+  );
+  assert.equal(result.code, 1);
+  assert.match(result.stderr, /answers file must be a JSON array of strings/);
+});
+
+test("skip moves the set to done and returns ok", async () => {
+  const root = await tempRoot();
+  await seedQuestions(root, "story.md");
+  const result = await runDesk(["skip", "story.md", "--by", "sansan"], depsFor(root));
+  assert.equal(result.code, 0);
+  assert.deepEqual(JSON.parse(result.stdout), { ok: true });
+  await fs.access(path.join(deskRoots(root).questions, "done", "story.md.json"));
+});
+
+test("skip without --by fails", async () => {
+  const root = await tempRoot();
+  await seedQuestions(root, "story.md");
+  const result = await runDesk(["skip", "story.md"], depsFor(root));
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, "--by is required: who gave these answers");
+});
+
+test("questions prints pending ready sets, one set by doc, and fails for an unknown doc", async () => {
+  const root = await tempRoot();
+  await seedQuestions(root, "a.md");
+  await seedQuestions(root, "b.md", null);
+  const all = await runDesk(["questions"], depsFor(root));
+  assert.equal(all.code, 0);
+  assert.deepEqual((JSON.parse(all.stdout) as { doc: string }[]).map((s) => s.doc), ["a.md"]);
+  const one = await runDesk(["questions", "a.md"], depsFor(root));
+  assert.equal((JSON.parse(one.stdout) as { doc: string }).doc, "a.md");
+  const missing = await runDesk(["questions", "b.md"], depsFor(root));
+  assert.equal(missing.code, 1);
+  assert.equal(missing.stderr, "no questions waiting for b.md");
+});
+
+test("status lists pending question sets", async () => {
+  const root = await tempRoot();
+  await seedQuestions(root, "a.md");
+  const result = await runDesk(["status"], depsFor(root));
+  const parsed = JSON.parse(result.stdout) as { questions: { doc: string }[] };
+  assert.deepEqual(parsed.questions.map((s) => s.doc), ["a.md"]);
 });

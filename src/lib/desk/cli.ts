@@ -3,6 +3,7 @@ import path from "node:path";
 import { createBrief, validateBriefInput, type UploadedFile } from "./brief";
 import { listBriefs, retryBrief } from "./briefs";
 import { deskRoots } from "./paths";
+import { answerQuestions, getPendingQuestions, listPendingQuestions, skipQuestions } from "./questions";
 
 export interface DeskDeps {
   outputsRoot: string;
@@ -16,7 +17,7 @@ export interface DeskResult {
   stderr: string;
 }
 
-const COMMANDS = ["brief", "status", "retry"];
+const COMMANDS = ["brief", "status", "retry", "questions", "answer", "skip"];
 const REPEATABLE = new Set(["--url", "--file", "--text-file"]);
 const SINGLE = new Set([
   "--kind",
@@ -36,23 +37,25 @@ interface BriefFlags {
   repeated: Map<string, string[]>;
 }
 
-const parseBriefFlags = (args: string[]): BriefFlags => {
-  const single = new Map<string, string>();
+const parseFlags = (args: string[], single: ReadonlySet<string>, repeatable: ReadonlySet<string>): BriefFlags => {
+  const singles = new Map<string, string>();
   const repeated = new Map<string, string[]>();
   for (let i = 0; i < args.length; i++) {
     const flag = args[i];
-    if (!REPEATABLE.has(flag) && !SINGLE.has(flag)) throw new UsageError(`unknown option: ${flag}`);
+    if (!repeatable.has(flag) && !single.has(flag)) throw new UsageError(`unknown option: ${flag}`);
     const value = args[i + 1];
     if (value === undefined || value.startsWith("--")) throw new UsageError(`missing value for ${flag}`);
     i++;
-    if (REPEATABLE.has(flag)) repeated.set(flag, [...(repeated.get(flag) ?? []), value]);
+    if (repeatable.has(flag)) repeated.set(flag, [...(repeated.get(flag) ?? []), value]);
     else {
-      if (single.has(flag)) throw new UsageError(`option given twice: ${flag}`);
-      single.set(flag, value);
+      if (singles.has(flag)) throw new UsageError(`option given twice: ${flag}`);
+      singles.set(flag, value);
     }
   }
-  return { single, repeated };
+  return { single: singles, repeated };
 };
+
+const parseBriefFlags = (args: string[]): BriefFlags => parseFlags(args, SINGLE, REPEATABLE);
 
 const decode = (bytes: Uint8Array): string => new TextDecoder("utf-8").decode(bytes);
 
@@ -92,6 +95,51 @@ const runBrief = async (args: string[], deps: DeskDeps): Promise<string> => {
   return JSON.stringify(brief);
 };
 
+const BY_REQUIRED = "--by is required: who gave these answers";
+
+const parseAnswers = (text: string, file: string): string[] => {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new UsageError(`answers file must be a JSON array of strings: ${file} is not valid JSON (${message})`);
+  }
+  if (!Array.isArray(parsed) || !parsed.every((item) => typeof item === "string")) {
+    throw new UsageError(
+      `answers file must be a JSON array of strings: ${file} held ${Array.isArray(parsed) ? "a non-string item" : typeof parsed}`
+    );
+  }
+  return parsed as string[];
+};
+
+const runQuestionCommand = async (command: string, rest: string[], deps: DeskDeps): Promise<string> => {
+  const roots = deskRoots(deps.outputsRoot);
+  const [doc, ...flags] = rest;
+  const hasDoc = doc !== undefined && !doc.startsWith("--");
+
+  if (command === "questions") {
+    if (rest.length > 1) throw new UsageError(`questions takes at most one document, received ${rest.length} arguments`);
+    return JSON.stringify(hasDoc ? await getPendingQuestions(roots.questions, doc) : await listPendingQuestions(roots.questions));
+  }
+
+  if (!hasDoc) throw new UsageError(`${command} needs a document name`);
+  const allowed = command === "answer" ? new Set(["--answers-file", "--by"]) : new Set(["--by"]);
+  const { single } = parseFlags(flags, allowed, new Set());
+  const by = single.get("--by");
+  if (by === undefined) throw new UsageError(BY_REQUIRED);
+
+  if (command === "skip") {
+    await skipQuestions(roots, doc, by, deps.now());
+    return JSON.stringify({ ok: true });
+  }
+  const answersFile = single.get("--answers-file");
+  if (answersFile === undefined) throw new UsageError("--answers-file is required: a JSON array of answers");
+  const answers = parseAnswers(decode(await deps.readFile(answersFile)), answersFile);
+  await answerQuestions(roots, doc, answers, by, deps.now());
+  return JSON.stringify({ ok: true });
+};
+
 const dispatch = async (argv: string[], deps: DeskDeps): Promise<string> => {
   const [command, ...rest] = argv;
   if (command === undefined || !COMMANDS.includes(command)) {
@@ -105,7 +153,13 @@ const dispatch = async (argv: string[], deps: DeskDeps): Promise<string> => {
   }
 
   const commissions = deskRoots(deps.outputsRoot).commissions;
-  if (command === "status") return JSON.stringify({ briefs: await listBriefs(commissions), questions: [] });
+  if (command === "questions" || command === "answer" || command === "skip") {
+    return runQuestionCommand(command, rest, deps);
+  }
+  if (command === "status") {
+    const questions = await listPendingQuestions(deskRoots(deps.outputsRoot).questions);
+    return JSON.stringify({ briefs: await listBriefs(commissions), questions });
+  }
   if (command === "retry") {
     const id = rest[0];
     if (id === undefined) throw new UsageError("retry needs a brief id");
