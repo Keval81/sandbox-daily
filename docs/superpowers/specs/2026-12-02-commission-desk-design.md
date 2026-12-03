@@ -105,7 +105,7 @@ Rules:
 
 Command line: `npm run desk -- <command>` (a `tsx` script, like the existing lib tests use), all output JSON on stdout, non-zero exit with a readable message on failure:
 
-- `desk brief --kind story --context-file notes.txt --url … --url … --file paper.pdf [--vertical tech] [--title …] [--subject …] [--by agent:intake] [--position-by sansan]`
+- `desk brief --kind story --context-file notes.txt --url … --url … --file paper.pdf [--vertical tech] [--title …] [--subject …] --by agent:intake [--position-by sansan]`
 - `desk status` — briefs in inbox/done/errors, question sets waiting, with ids.
 - `desk questions <id>` — the questions for one story.
 - `desk answer <id> --answers-file answers.json --by sansan`

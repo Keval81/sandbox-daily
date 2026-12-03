@@ -22,7 +22,7 @@ const inboxIds = async (root: string) =>
 test("brief with a url and context creates an inbox folder and prints the brief", async () => {
   const root = await tempRoot();
   const result = await runDesk(
-    ["brief", "--kind", "story", "--url", "https://example.com/a", "--context", "angle: why now"],
+    ["brief", "--by", "agent:test", "--kind", "story", "--url", "https://example.com/a", "--context", "angle: why now"],
     depsFor(root)
   );
   assert.equal(result.code, 0);
@@ -37,7 +37,7 @@ test("--file copies the bytes into files/ under the basename", async () => {
   const root = await tempRoot();
   const src = path.join(await tempRoot(), "notes.txt");
   await fs.writeFile(src, "raw bytes");
-  const result = await runDesk(["brief", "--kind", "story", "--file", src], depsFor(root));
+  const result = await runDesk(["brief", "--by", "agent:test", "--kind", "story", "--file", src], depsFor(root));
   assert.equal(result.code, 0);
   const brief = JSON.parse(result.stdout) as Brief;
   const copied = path.join(deskRoots(root).commissions, "inbox", brief.id, "files", "notes.txt");
@@ -49,7 +49,7 @@ test("--text-file becomes a text source labelled with the basename", async () =>
   const root = await tempRoot();
   const src = path.join(await tempRoot(), "quote.md");
   await fs.writeFile(src, "a pasted quote");
-  const result = await runDesk(["brief", "--kind", "story", "--text-file", src], depsFor(root));
+  const result = await runDesk(["brief", "--by", "agent:test", "--kind", "story", "--text-file", src], depsFor(root));
   assert.equal(result.code, 0);
   const brief = JSON.parse(result.stdout) as Brief;
   assert.deepEqual(brief.sources, [{ type: "text", value: "a pasted quote", label: "quote.md" }]);
@@ -60,7 +60,7 @@ test("--context-file reads the file as the context", async () => {
   const src = path.join(await tempRoot(), "ctx.txt");
   await fs.writeFile(src, "context from file");
   const result = await runDesk(
-    ["brief", "--kind", "story", "--url", "https://example.com", "--context-file", src],
+    ["brief", "--by", "agent:test", "--kind", "story", "--url", "https://example.com", "--context-file", src],
     depsFor(root)
   );
   assert.equal(result.code, 0);
@@ -89,10 +89,31 @@ test("--by sets created_by and --position-by none means null", async () => {
   assert.equal(brief.position_by, null);
 });
 
+test("brief without --by is rejected", async () => {
+  const root = await tempRoot();
+  const result = await runDesk(["brief", "--kind", "story", "--url", "https://example.com", "--context", "x"], depsFor(root));
+  const message = "--by is required: who is filing this brief (sansan, or agent:<name>)";
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, message);
+  assert.deepEqual(JSON.parse(result.stdout), { error: message });
+  assert.deepEqual(await fs.readdir(root), []);
+});
+
+test("position_by is null without --position-by, even for --by sansan with context", async () => {
+  const root = await tempRoot();
+  const result = await runDesk(
+    ["brief", "--kind", "story", "--url", "https://example.com", "--context", "his words", "--by", "sansan"],
+    depsFor(root)
+  );
+  const brief = JSON.parse(result.stdout) as Brief;
+  assert.equal(brief.created_by, "sansan");
+  assert.equal(brief.position_by, null);
+});
+
 test("--position-by sets a named position owner", async () => {
   const root = await tempRoot();
   const result = await runDesk(
-    ["brief", "--kind", "story", "--url", "https://example.com", "--position-by", "sansan"],
+    ["brief", "--by", "agent:test", "--kind", "story", "--url", "https://example.com", "--position-by", "sansan"],
     depsFor(root)
   );
   assert.equal((JSON.parse(result.stdout) as Brief).position_by, "sansan");
@@ -101,7 +122,7 @@ test("--position-by sets a named position owner", async () => {
 test("spotlight flags map to subject, title and vertical", async () => {
   const root = await tempRoot();
   const result = await runDesk(
-    ["brief", "--kind", "spotlight", "--subject", "Ada Lovelace", "--title", "Ada", "--vertical", "tech"],
+    ["brief", "--by", "agent:test", "--kind", "spotlight", "--subject", "Ada Lovelace", "--title", "Ada", "--vertical", "tech"],
     depsFor(root)
   );
   assert.equal(result.code, 0);
@@ -130,7 +151,7 @@ test("a single-value flag given twice is rejected", async () => {
 
 test("an invalid brief returns the validation message in stderr and stdout.error", async () => {
   const root = await tempRoot();
-  const result = await runDesk(["brief", "--kind", "story"], depsFor(root));
+  const result = await runDesk(["brief", "--by", "agent:test", "--kind", "story"], depsFor(root));
   const message = "a brief needs at least one link, file or pasted text";
   assert.equal(result.code, 1);
   assert.equal(result.stderr, message);
@@ -139,7 +160,7 @@ test("an invalid brief returns the validation message in stderr and stdout.error
 
 test("an unreadable file returns code 1 with the error and never throws", async () => {
   const root = await tempRoot();
-  const result = await runDesk(["brief", "--kind", "story", "--file", "/nope/missing.txt"], depsFor(root));
+  const result = await runDesk(["brief", "--by", "agent:test", "--kind", "story", "--file", "/nope/missing.txt"], depsFor(root));
   assert.equal(result.code, 1);
   assert.match(result.stderr, /missing\.txt/);
   assert.equal((JSON.parse(result.stdout) as { error: string }).error, result.stderr);
@@ -169,7 +190,7 @@ test("status on an empty pipeline folder returns empty lists", async () => {
 test("status lists created briefs", async () => {
   const root = await tempRoot();
   const created = JSON.parse(
-    (await runDesk(["brief", "--kind", "story", "--url", "https://example.com"], depsFor(root))).stdout
+    (await runDesk(["brief", "--by", "agent:test", "--kind", "story", "--url", "https://example.com"], depsFor(root))).stdout
   ) as Brief;
   const status = JSON.parse((await runDesk(["status"], depsFor(root))).stdout) as {
     briefs: { id: string; state: string }[];
@@ -214,7 +235,7 @@ test("an unknown command lists the valid ones", async () => {
 
 test("a missing pipeline folder is reported for every command", async () => {
   const missing = path.join(await tempRoot(), "gone");
-  for (const argv of [["status"], ["retry", "x"], ["brief", "--kind", "story", "--url", "https://example.com"]]) {
+  for (const argv of [["status"], ["retry", "x"], ["brief", "--kind", "story", "--url", "https://example.com", "--by", "sansan"]]) {
     const result = await runDesk(argv, depsFor(missing));
     assert.equal(result.code, 1);
     assert.equal(result.stderr, `pipeline folder not found: ${missing}`);

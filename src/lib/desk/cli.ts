@@ -64,6 +64,8 @@ const runBrief = async (args: string[], deps: DeskDeps): Promise<string> => {
   if (single.has("--context") && single.has("--context-file")) {
     throw new UsageError("use --context or --context-file, not both");
   }
+  const by = single.get("--by");
+  if (by === undefined) throw new UsageError("--by is required: who is filing this brief (sansan, or agent:<name>)");
 
   const files: UploadedFile[] = [];
   for (const file of repeated.get("--file") ?? []) {
@@ -83,8 +85,8 @@ const runBrief = async (args: string[], deps: DeskDeps): Promise<string> => {
     working_title: single.get("--title"),
     subject: single.get("--subject"),
     context,
-    created_by: single.get("--by"),
-    position_by: positionBy === "none" ? null : positionBy,
+    created_by: by,
+    position_by: positionBy === undefined || positionBy === "none" ? null : positionBy,
     urls: repeated.get("--url") ?? [],
     texts,
   };

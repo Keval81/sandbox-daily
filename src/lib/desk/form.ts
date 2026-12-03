@@ -29,6 +29,8 @@ export async function briefFromForm(
       kind: form.get("kind"),
       subject: subject === "" ? undefined : subject,
       context: context === "" ? undefined : context,
+      created_by: "sansan",
+      position_by: context === "" ? null : "sansan",
       vertical: vertical === "" ? undefined : vertical,
       urls: links,
       texts: pasted === "" ? [] : [{ value: pasted, label: "Pasted text" }],

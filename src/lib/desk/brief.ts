@@ -178,12 +178,8 @@ export async function createBrief(
     working_title: input.working_title ?? null,
     subject: input.subject ?? null,
     context,
-    position_by:
-      input.position_by !== undefined
-        ? input.position_by
-        : context !== "" && createdBy === DEFAULT_AUTHOR
-          ? DEFAULT_AUTHOR
-          : null,
+    // Never inferred: a stance is only his when the caller says so explicitly.
+    position_by: input.position_by ?? null,
     sources,
   };
 

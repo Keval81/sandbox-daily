@@ -72,3 +72,17 @@ test("ignores non-file values under the files field", async () => {
   const { files } = await briefFromForm(form);
   assert.deepEqual(files, []);
 });
+
+test("a form with context is filed by sansan and carries his position", async () => {
+  const { input } = await briefFromForm(formWith({ kind: "story", context: "my view" }));
+  const filed = input as { created_by?: string; position_by?: string | null };
+  assert.equal(filed.created_by, "sansan");
+  assert.equal(filed.position_by, "sansan");
+});
+
+test("a form without context carries no position", async () => {
+  const { input } = await briefFromForm(formWith({ kind: "story", context: "  " }));
+  const filed = input as { created_by?: string; position_by?: string | null };
+  assert.equal(filed.created_by, "sansan");
+  assert.equal(filed.position_by, null);
+});

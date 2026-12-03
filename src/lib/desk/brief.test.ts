@@ -93,7 +93,7 @@ test("writes brief.json and files into inbox, leaving no temp folder", async () 
   const data = new Uint8Array([1, 2, 3]);
   const brief = await createBrief(
     root,
-    { kind: "story", urls: ["https://a.com"], context: "my view" },
+    { kind: "story", urls: ["https://a.com"], context: "my view", position_by: "sansan" },
     [{ name: "p.pdf", data }],
     new Date("2026-12-02T14:03:11Z"),
     "a1b2"
@@ -117,6 +117,18 @@ test("sets position_by to null when an agent sends no words of his", async () =>
   const brief = await createBrief(
     root,
     { kind: "story", urls: ["https://a.com"], created_by: "agent:intake", context: "" },
+    [],
+    new Date("2026-12-02T14:03:11Z"),
+    "a1b2"
+  );
+  assert.equal(brief.position_by, null);
+});
+
+test("leaves position_by null when the caller does not set it, even with context", async () => {
+  const root = await tempRoot();
+  const brief = await createBrief(
+    root,
+    { kind: "story", urls: ["https://a.com"], created_by: "sansan", context: "some context" },
     [],
     new Date("2026-12-02T14:03:11Z"),
     "a1b2"
