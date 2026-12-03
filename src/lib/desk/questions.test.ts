@@ -6,7 +6,9 @@ import path from "node:path";
 import {
   answerQuestions,
   claimResolution,
+  getPendingQuestions,
   listPendingQuestions,
+  listUnreadableQuestions,
   skipQuestions,
   type QuestionSet,
 } from "./questions";
@@ -223,7 +225,7 @@ test("a question file with the wrong shape rejects with what was expected and re
     JSON.stringify({ doc: "bad.md", headline: 3, asked_at: "x", deadline_at: "y", questions: null })
   );
   await assert.rejects(
-    listPendingQuestions(roots.questions),
+    getPendingQuestions(roots.questions, "bad.md"),
     /could not read question file .*bad\.md\.json: expected headline to be a string, received number/
   );
 });
@@ -236,4 +238,47 @@ test("answering or skipping with a blank by is rejected and resolves nothing", a
     await assert.rejects(skipQuestions(roots, "story.md", by, NOW), /by is required: who gave these answers/);
   }
   assert.equal((await listPendingQuestions(roots.questions)).length, 1);
+});
+
+test("one unreadable pending file is skipped by the listing and reported separately", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("good.md"));
+  const bad = path.join(roots.questions, "pending", "bad.md.json");
+  await fs.writeFile(bad, "{not json");
+  await fs.writeFile(path.join(roots.questions, "pending", "shape.md.json"), JSON.stringify({ doc: 1 }));
+  assert.deepEqual((await listPendingQuestions(roots.questions)).map((s) => s.doc), ["good.md"]);
+  assert.deepEqual(await listUnreadableQuestions(roots.questions), [
+    bad,
+    path.join(roots.questions, "pending", "shape.md.json"),
+  ]);
+});
+
+test("listUnreadableQuestions treats a missing pending folder as empty", async () => {
+  const roots = await setup();
+  assert.deepEqual(await listUnreadableQuestions(roots.questions), []);
+});
+
+test("an agent cannot give answers, and nothing is resolved", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  await assert.rejects(
+    answerQuestions(roots, "story.md", ["yes", ""], " Agent:relay ", NOW),
+    /^Error: answers must be the editor's own words: --by cannot be an agent$/
+  );
+  assert.equal(await exists(path.join(roots.questions, "pending", "story.md.json")), true);
+  assert.equal(await exists(path.join(roots.questions, "done", "story.md.json")), false);
+  assert.equal(await exists(path.join(roots.researchDocs, "story.position.json")), false);
+});
+
+test("an agent may relay a skip, through skipQuestions or all-blank answers", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("a.md"));
+  await put(roots, "pending", makeSet("b.md"));
+  await skipQuestions(roots, "a.md", "agent:relay", NOW);
+  await answerQuestions(roots, "b.md", ["", " "], "agent:relay", NOW);
+  for (const doc of ["a.md", "b.md"]) {
+    const done = JSON.parse(await fs.readFile(path.join(roots.questions, "done", `${doc}.json`), "utf8"));
+    assert.equal(done.resolution, "skipped");
+    assert.equal(done.resolved_by, "agent:relay");
+  }
 });

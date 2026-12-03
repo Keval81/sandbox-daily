@@ -22,7 +22,7 @@ const inboxIds = async (root: string) =>
 test("brief with a url and context creates an inbox folder and prints the brief", async () => {
   const root = await tempRoot();
   const result = await runDesk(
-    ["brief", "--by", "agent:test", "--kind", "story", "--url", "https://example.com/a", "--context", "angle: why now"],
+    ["brief", "--by", "agent:test", "--kind", "story", "--url", "https://example.com/a", "--context", "angle: why now", "--position-by", "none"],
     depsFor(root)
   );
   assert.equal(result.code, 0);
@@ -60,7 +60,7 @@ test("--context-file reads the file as the context", async () => {
   const src = path.join(await tempRoot(), "ctx.txt");
   await fs.writeFile(src, "context from file");
   const result = await runDesk(
-    ["brief", "--by", "agent:test", "--kind", "story", "--url", "https://example.com", "--context-file", src],
+    ["brief", "--by", "agent:test", "--kind", "story", "--url", "https://example.com", "--context-file", src, "--position-by", "none"],
     depsFor(root)
   );
   assert.equal(result.code, 0);
@@ -128,15 +128,64 @@ test("a blank --position-by is an error, not null", async () => {
   assert.equal(result.stderr, "position_by must be a name or null");
 });
 
-test("position_by is null without --position-by, even for --by sansan with context", async () => {
+const POSITION_BY_NEEDED =
+  '--position-by is required when a brief has context: name whose words they are, or "none" if they are only instructions';
+
+test("a brief with context and no --position-by is rejected and files nothing", async () => {
   const root = await tempRoot();
   const result = await runDesk(
     ["brief", "--kind", "story", "--url", "https://example.com", "--context", "his words", "--by", "sansan"],
     depsFor(root)
   );
-  const brief = JSON.parse(result.stdout) as Brief;
-  assert.equal(brief.created_by, "sansan");
-  assert.equal(brief.position_by, null);
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, POSITION_BY_NEEDED);
+  assert.deepEqual(await inboxIds(root).catch(() => []), []);
+});
+
+test("a --context-file with text and no --position-by is rejected", async () => {
+  const root = await tempRoot();
+  const src = path.join(await tempRoot(), "ctx.txt");
+  await fs.writeFile(src, "his words");
+  const result = await runDesk(
+    ["brief", "--kind", "story", "--url", "https://example.com", "--context-file", src, "--by", "sansan"],
+    depsFor(root)
+  );
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, POSITION_BY_NEEDED);
+});
+
+test("without context --position-by stays optional and position_by is null", async () => {
+  const root = await tempRoot();
+  for (const context of [[], ["--context", "   "]]) {
+    const result = await runDesk(
+      ["brief", "--kind", "story", "--url", "https://example.com", "--by", "sansan", ...context],
+      depsFor(root)
+    );
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal((JSON.parse(result.stdout) as Brief).position_by, null);
+  }
+});
+
+test("an agent name is refused as --position-by", async () => {
+  const root = await tempRoot();
+  const result = await runDesk(
+    ["brief", "--kind", "story", "--url", "https://example.com", "--context", "x", "--by", "agent:a", "--position-by", "Agent:a"],
+    depsFor(root)
+  );
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, "position_by cannot be an agent: a position is the editor's own words or null");
+});
+
+test("status reports unreadable question files without failing", async () => {
+  const root = await tempRoot();
+  await seedQuestions(root, "a.md");
+  const bad = path.join(deskRoots(root).questions, "pending", "b.md.json");
+  await fs.writeFile(bad, "{not json");
+  const result = await runDesk(["status"], depsFor(root));
+  assert.equal(result.code, 0, result.stderr);
+  const parsed = JSON.parse(result.stdout) as { questions: { doc: string }[]; unreadable_questions: string[] };
+  assert.deepEqual(parsed.questions.map((s) => s.doc), ["a.md"]);
+  assert.deepEqual(parsed.unreadable_questions, [bad]);
 });
 
 test("--position-by sets a named position owner", async () => {
@@ -213,7 +262,7 @@ test("status on an empty pipeline folder returns empty lists", async () => {
   const root = await tempRoot();
   const result = await runDesk(["status"], depsFor(root));
   assert.equal(result.code, 0);
-  assert.equal(result.stdout, '{"briefs":[],"questions":[]}');
+  assert.equal(result.stdout, '{"briefs":[],"questions":[],"unreadable_questions":[]}');
 });
 
 test("status lists created briefs", async () => {

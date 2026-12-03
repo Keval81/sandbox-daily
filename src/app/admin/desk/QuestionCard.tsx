@@ -37,6 +37,9 @@ export function QuestionCard({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<Action | null>(null);
+  // A 409 means the story was already resolved elsewhere: nothing left to send here.
+  const [closed, setClosed] = useState(false);
+  const allBlank = answers.every((a) => a.trim() === "");
 
   async function send(action: Action) {
     setBusy(true);
@@ -49,6 +52,10 @@ export function QuestionCard({
       });
       if (!res.ok) {
         setError(await errorMessage(res));
+        if (res.status === 409) {
+          setClosed(true);
+          onResolved(set.doc);
+        }
         return;
       }
       setDone(action);
@@ -92,6 +99,7 @@ export function QuestionCard({
                 id={id}
                 rows={3}
                 value={answers[index] ?? ""}
+                disabled={closed}
                 onChange={(e) =>
                   setAnswers((current) => current.map((a, i) => (i === index ? e.target.value : a)))
                 }
@@ -111,7 +119,7 @@ export function QuestionCard({
       <div className="grid gap-2">
         <button
           type="button"
-          disabled={busy || set.questions === null}
+          disabled={busy || closed || set.questions === null || allBlank}
           onClick={() => send("answer")}
           className="min-h-11 w-full rounded-lg bg-slate-100 px-4 text-base font-medium text-slate-950 disabled:opacity-40"
         >
@@ -119,7 +127,7 @@ export function QuestionCard({
         </button>
         <button
           type="button"
-          disabled={busy}
+          disabled={busy || closed}
           onClick={() => send("skip")}
           className="min-h-11 w-full rounded-lg border border-slate-600 px-4 text-base text-slate-100 disabled:opacity-40"
         >

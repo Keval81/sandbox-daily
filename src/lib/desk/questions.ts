@@ -93,21 +93,44 @@ export async function getPendingQuestions(questionsRoot: string, doc: string): P
   return set;
 }
 
-export async function listPendingQuestions(questionsRoot: string): Promise<QuestionSet[]> {
+interface PendingScan {
+  sets: QuestionSet[];
+  unreadable: string[];
+}
+
+// One bad file must not take down the whole desk: it is set aside and reported instead.
+const scanPending = async (questionsRoot: string): Promise<PendingScan> => {
   const dir = path.join(questionsRoot, "pending");
   let names: string[];
   try {
     names = await fs.readdir(dir);
   } catch (error) {
-    if (isMissing(error)) return [];
+    if (isMissing(error)) return { sets: [], unreadable: [] };
     throw error;
   }
   const sets: QuestionSet[] = [];
-  for (const name of names.filter((n) => n.endsWith(".json") && !n.startsWith("."))) {
-    const set = await readSet(path.join(dir, name));
-    if (set !== null && set.questions !== null) sets.push(set);
+  const unreadable: string[] = [];
+  for (const name of names.filter((n) => n.endsWith(".json") && !n.startsWith(".")).sort()) {
+    const file = path.join(dir, name);
+    try {
+      const set = await readSet(file);
+      if (set !== null) sets.push(set);
+    } catch {
+      unreadable.push(file);
+    }
   }
-  return sets.sort((a, b) => Date.parse(a.deadline_at) - Date.parse(b.deadline_at));
+  return { sets, unreadable };
+};
+
+export async function listPendingQuestions(questionsRoot: string): Promise<QuestionSet[]> {
+  const { sets } = await scanPending(questionsRoot);
+  return sets
+    .filter((set) => set.questions !== null)
+    .sort((a, b) => Date.parse(a.deadline_at) - Date.parse(b.deadline_at));
+}
+
+export async function listUnreadableQuestions(questionsRoot: string): Promise<string[]> {
+  return (await scanPending(questionsRoot)).unreadable;
 }
 
 const STALE_CLAIM_MS = 60_000;
@@ -180,6 +203,7 @@ const resolve = async (
 };
 
 const BY_REQUIRED = "by is required: who gave these answers";
+const AGENT_ANSWERS = "answers must be the editor's own words: --by cannot be an agent";
 
 export async function skipQuestions(roots: QuestionRoots, doc: string, rawBy: string, now: Date): Promise<void> {
   const by = rawBy.trim();
@@ -207,6 +231,8 @@ export async function answerQuestions(
     .map((q, i) => ({ q, a: (answers[i] ?? "").trim() }))
     .filter((pair) => pair.a !== "");
   if (pairs.length === 0) return skipQuestions(roots, doc, by, now);
+  // An agent may relay a skip, never answers: answers become the piece's position.
+  if (by.toLowerCase().startsWith("agent:")) throw new Error(AGENT_ANSWERS);
 
   const sidecar = path.join(roots.researchDocs, `${doc.replace(/\.md$/, "")}.position.json`);
   await resolve(roots, { ...set, doc }, "answered", by, now, () =>

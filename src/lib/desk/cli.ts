@@ -3,7 +3,14 @@ import path from "node:path";
 import { createBrief, validateBriefInput, type UploadedFile } from "./brief";
 import { listBriefs, retryBrief } from "./briefs";
 import { deskRoots } from "./paths";
-import { answerQuestions, assertDocName, getPendingQuestions, listPendingQuestions, skipQuestions } from "./questions";
+import {
+  answerQuestions,
+  assertDocName,
+  getPendingQuestions,
+  listPendingQuestions,
+  listUnreadableQuestions,
+  skipQuestions,
+} from "./questions";
 
 export interface DeskDeps {
   outputsRoot: string;
@@ -78,6 +85,12 @@ const runBrief = async (args: string[], deps: DeskDeps): Promise<string> => {
   const contextFile = single.get("--context-file");
   const context = contextFile !== undefined ? decode(await deps.readFile(contextFile)) : single.get("--context");
   const positionBy = single.get("--position-by");
+  // Context with no owner would be stored and then used by nothing.
+  if ((context ?? "").trim() !== "" && positionBy === undefined) {
+    throw new UsageError(
+      '--position-by is required when a brief has context: name whose words they are, or "none" if they are only instructions'
+    );
+  }
 
   const input = {
     kind: single.get("--kind"),
@@ -163,8 +176,10 @@ const dispatch = async (argv: string[], deps: DeskDeps): Promise<string> => {
     return runQuestionCommand(command, rest, deps);
   }
   if (command === "status") {
-    const questions = await listPendingQuestions(deskRoots(deps.outputsRoot).questions);
-    return JSON.stringify({ briefs: await listBriefs(commissions), questions });
+    const questionsRoot = deskRoots(deps.outputsRoot).questions;
+    const questions = await listPendingQuestions(questionsRoot);
+    const unreadable = await listUnreadableQuestions(questionsRoot);
+    return JSON.stringify({ briefs: await listBriefs(commissions), questions, unreadable_questions: unreadable });
   }
   if (command === "retry") {
     const id = rest[0];

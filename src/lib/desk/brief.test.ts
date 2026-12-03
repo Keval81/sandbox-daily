@@ -256,3 +256,36 @@ test("a phone form flows through validation and creation with his name on his ow
   assert.equal(without.created_by, "sansan");
   assert.equal(without.position_by, null);
 });
+
+test("rejects an agent as position_by, whatever its case or padding", () => {
+  for (const position_by of ["agent:claude", "  AGENT:x "]) {
+    assert.deepEqual(
+      validateBriefInput({ kind: "story", urls: ["https://a.com"], created_by: "agent:x", position_by }, []),
+      { error: "position_by cannot be an agent: a position is the editor's own words or null" }
+    );
+  }
+});
+
+test("createBrief refuses an agent as position_by even past validation", async () => {
+  const root = await tempRoot();
+  await assert.rejects(
+    createBrief(root, { kind: "story", urls: ["https://a.com"], created_by: "agent:x", position_by: "agent:x" }, []),
+    /position_by cannot be an agent: a position is the editor's own words or null/
+  );
+});
+
+test("an agent may file a brief", () => {
+  const r = validateBriefInput({ kind: "story", urls: ["https://a.com"], created_by: "agent:x" }, []);
+  assert.ok(!("error" in r));
+});
+
+test("collapses whitespace runs, newlines included, in working_title and subject", () => {
+  const r = validateBriefInput(
+    { kind: "spotlight", subject: " Ada \n  Lovelace ", working_title: "A\ttitle\n\nover  lines", created_by: "sansan" },
+    []
+  );
+  assert.ok(!("error" in r));
+  if ("error" in r) return;
+  assert.equal(r.subject, "Ada Lovelace");
+  assert.equal(r.working_title, "A title over lines");
+});

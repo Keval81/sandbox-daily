@@ -56,6 +56,7 @@ test("maps known caller mistakes to 400", () => {
     "expected at most 3 answers, received 4",
     'bad document name: expected a file name like story.md, received "../x"',
     "answers for story.md were not saved, nothing was resolved: disk full",
+    "answers must be the editor's own words: --by cannot be an agent",
   ]) {
     assert.equal(statusForQuestionError(message), 400, message);
   }

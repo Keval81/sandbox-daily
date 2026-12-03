@@ -33,6 +33,7 @@ const CALLER_MISTAKES = [
   "expected at most ",
   "bad document name",
   "answers for ",
+  "answers must be the editor's own words",
 ];
 
 export const statusForQuestionError = (message: string): 400 | 409 | 500 => {

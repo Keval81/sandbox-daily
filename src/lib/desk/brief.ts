@@ -45,12 +45,17 @@ const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const FILE_NAME = /^[\w][\w .-]*$/;
 const AUTHOR_REQUIRED = "created_by is required: who is filing this brief";
 const POSITION_BY_INVALID = "position_by must be a name or null";
+const POSITION_BY_AGENT = "position_by cannot be an agent: a position is the editor's own words or null";
+
+export const isAgentName = (name: string): boolean => name.trim().toLowerCase().startsWith("agent:");
 
 const trimmed = (value: unknown): string | undefined => {
   if (typeof value !== "string") return undefined;
   const text = value.trim();
   return text === "" ? undefined : text;
 };
+
+const oneLine = (value: unknown): string | undefined => trimmed(value)?.replace(/\s+/g, " ");
 
 const isWebLink = (value: string): boolean => {
   try {
@@ -75,7 +80,7 @@ export function validateBriefInput(
     return { error: `unknown vertical: ${String(vertical)}` };
   }
 
-  const subject = trimmed(raw.subject);
+  const subject = oneLine(raw.subject);
   if (kind === "spotlight" && !subject) return { error: "a spotlight needs the person's name" };
 
   const urls: string[] = [];
@@ -118,7 +123,7 @@ export function validateBriefInput(
 
   const result: BriefInput = { kind, urls, texts };
   if (vertical !== undefined) result.vertical = vertical as BriefVertical;
-  const workingTitle = trimmed(raw.working_title);
+  const workingTitle = oneLine(raw.working_title);
   if (workingTitle) result.working_title = workingTitle;
   if (subject) result.subject = subject;
   result.context = trimmed(raw.context) ?? "";
@@ -129,6 +134,7 @@ export function validateBriefInput(
   else if (raw.position_by !== undefined) {
     const positionBy = trimmed(raw.position_by);
     if (!positionBy) return { error: POSITION_BY_INVALID };
+    if (isAgentName(positionBy)) return { error: POSITION_BY_AGENT };
     result.position_by = positionBy;
   }
   return result;
@@ -165,6 +171,7 @@ export async function createBrief(
   const createdBy = input.created_by?.trim();
   if (!createdBy) throw new Error(AUTHOR_REQUIRED);
   if (typeof input.position_by === "string" && input.position_by.trim() === "") throw new Error(POSITION_BY_INVALID);
+  if (typeof input.position_by === "string" && isAgentName(input.position_by)) throw new Error(POSITION_BY_AGENT);
   const context = input.context ?? "";
 
   const sources: BriefSource[] = [
