@@ -122,3 +122,24 @@ test("retryBrief rejects an id that could leave the commissions folder", async (
   await assert.rejects(retryBrief(root, "a/b"), { message: "bad brief id" });
   await assert.rejects(retryBrief(root, ".."), { message: "bad brief id" });
 });
+
+test("retryBrief refuses when the inbox already has that id and keeps the error", async () => {
+  const root = await tempRoot();
+  await place(root, "errors", makeBrief("d", "2026-01-01T00:00:00.000Z"));
+  await writeJson(path.join(root, "errors", "d", "error.json"), { message: "boom" });
+  await place(root, "inbox", makeBrief("d", "2026-01-01T00:00:00.000Z"));
+
+  await assert.rejects(retryBrief(root, "d"), {
+    message: "cannot retry d: a brief with this id is already waiting",
+  });
+  await fs.stat(path.join(root, "errors", "d", "error.json"));
+});
+
+test("listBriefs skips a folder whose brief.json is a directory", async () => {
+  const root = await tempRoot();
+  await place(root, "inbox", makeBrief("ok", "2026-01-01T00:00:00.000Z"));
+  await fs.mkdir(path.join(root, "inbox", "weird", "brief.json"), { recursive: true });
+
+  const list = await listBriefs(root);
+  assert.deepEqual(list.map((b) => b.id), ["ok"]);
+});

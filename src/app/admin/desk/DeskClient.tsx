@@ -45,7 +45,20 @@ export function DeskClient({ briefs }: { briefs: BriefSummary[] }) {
 
   function addFiles(chosen: FileList | null) {
     if (!chosen) return;
-    setFiles((current) => [...current, ...Array.from(chosen)]);
+    const known = new Set(files.map((f) => f.name.toLowerCase()));
+    const added: File[] = [];
+    let skipped: string | null = null;
+    for (const file of Array.from(chosen)) {
+      const key = file.name.toLowerCase();
+      if (known.has(key)) {
+        skipped = file.name;
+        continue;
+      }
+      known.add(key);
+      added.push(file);
+    }
+    if (added.length > 0) setFiles((current) => [...current, ...added]);
+    setError(skipped === null ? null : `already added: ${skipped}`);
     // Reset so choosing the same file again still fires onChange.
     if (fileInput.current) fileInput.current.value = "";
   }

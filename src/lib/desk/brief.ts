@@ -94,6 +94,7 @@ export function validateBriefInput(
     texts.push(label ? { value, label } : { value });
   }
 
+  const seenNames = new Set<string>();
   for (const file of files) {
     if (!FILE_NAME.test(file.name)) return { error: `bad file name: ${file.name}` };
     if (!ACCEPTED_EXTENSIONS.includes(path.extname(file.name).toLowerCase())) {
@@ -104,6 +105,10 @@ export function validateBriefInput(
     if (file.data.byteLength > MAX_FILE_BYTES) {
       return { error: `file too large: ${file.name} (limit 25 MB)` };
     }
+    // Case-insensitive because the folder may live on a case-insensitive filesystem.
+    const key = file.name.toLowerCase();
+    if (seenNames.has(key)) return { error: `duplicate file name: ${file.name}` };
+    seenNames.add(key);
   }
 
   if (kind === "story" && urls.length + texts.length + files.length === 0) {
@@ -184,14 +189,20 @@ export async function createBrief(
 
   // Write in a hidden folder and rename so a reader never sees a half-written brief.
   const tmpDir = path.join(commissionsRoot, `.tmp-${id}`);
-  await fs.mkdir(path.join(tmpDir, "files"), { recursive: true });
-  for (const file of files) {
-    await fs.writeFile(path.join(tmpDir, "files", file.name), file.data);
-  }
-  await fs.writeFile(path.join(tmpDir, "brief.json"), `${JSON.stringify(brief, null, 2)}\n`);
+  try {
+    await fs.mkdir(path.join(tmpDir, "files"), { recursive: true });
+    for (const file of files) {
+      await fs.writeFile(path.join(tmpDir, "files", file.name), file.data);
+    }
+    await fs.writeFile(path.join(tmpDir, "brief.json"), `${JSON.stringify(brief, null, 2)}\n`);
 
-  const inbox = path.join(commissionsRoot, "inbox");
-  await fs.mkdir(inbox, { recursive: true });
-  await fs.rename(tmpDir, path.join(inbox, id));
+    const inbox = path.join(commissionsRoot, "inbox");
+    await fs.mkdir(inbox, { recursive: true });
+    await fs.rename(tmpDir, path.join(inbox, id));
+  } catch (error) {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`could not save brief ${id}: ${message}`);
+  }
   return brief;
 }

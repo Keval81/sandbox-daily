@@ -108,6 +108,24 @@ test("spotlight flags map to subject, title and vertical", async () => {
   const brief = JSON.parse(result.stdout) as Brief;
   assert.equal(brief.subject, "Ada Lovelace");
   assert.equal(brief.working_title, "Ada");
+  assert.equal(brief.vertical, "features");
+});
+
+test("a flag value that looks like another flag counts as missing", async () => {
+  const root = await tempRoot();
+  const result = await runDesk(["brief", "--kind", "--url", "https://a.com"], depsFor(root));
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, "missing value for --kind");
+});
+
+test("a single-value flag given twice is rejected", async () => {
+  const root = await tempRoot();
+  const result = await runDesk(
+    ["brief", "--kind", "story", "--title", "A", "--title", "B", "--url", "https://a.com"],
+    depsFor(root)
+  );
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, "option given twice: --title");
 });
 
 test("an invalid brief returns the validation message in stderr and stdout.error", async () => {

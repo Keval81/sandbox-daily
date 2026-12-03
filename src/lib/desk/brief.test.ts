@@ -146,3 +146,48 @@ test("deskRoots hangs the three folders off the outputs root", () => {
     researchDocs: "/x/research-docs",
   });
 });
+
+test("rejects two uploads whose names differ only by case", () => {
+  const r = validateBriefInput({ kind: "story" }, [
+    { name: "p.pdf", data: new Uint8Array(1) },
+    { name: "P.PDF", data: new Uint8Array(1) },
+  ]);
+  assert.deepEqual(r, { error: "duplicate file name: P.PDF" });
+});
+
+test("rejects an upload named with an absolute path", () => {
+  const r = validateBriefInput({ kind: "story" }, [{ name: "/etc/x.pdf", data: new Uint8Array(1) }]);
+  assert.deepEqual(r, { error: "bad file name: /etc/x.pdf" });
+});
+
+test("rejects a hidden upload name", () => {
+  const r = validateBriefInput({ kind: "story" }, [{ name: ".hidden.pdf", data: new Uint8Array(1) }]);
+  assert.deepEqual(r, { error: "bad file name: .hidden.pdf" });
+});
+
+test("accepts an upload of exactly 25 MB", () => {
+  const data = new Uint8Array(25 * 1024 * 1024);
+  const r = validateBriefInput({ kind: "story" }, [{ name: "edge.pdf", data }]);
+  assert.ok(!("error" in r));
+});
+
+test("createBrief removes its temp folder and explains when the final rename fails", async () => {
+  const root = await tempRoot();
+  const now = new Date("2026-12-02T10:00:00.000Z");
+  const id = briefId("clash", now, "abcd");
+  await fs.mkdir(path.join(deskRoots(root).commissions, "inbox", id), { recursive: true });
+  await fs.writeFile(path.join(deskRoots(root).commissions, "inbox", id, "keep.txt"), "x");
+
+  await assert.rejects(
+    createBrief(
+      deskRoots(root).commissions,
+      { kind: "story", working_title: "clash", urls: ["https://a.com"] },
+      [],
+      now,
+      "abcd"
+    ),
+    (error: Error) => error.message.startsWith(`could not save brief ${id}:`)
+  );
+  const leftovers = (await fs.readdir(deskRoots(root).commissions)).filter((n) => n.startsWith(".tmp-"));
+  assert.deepEqual(leftovers, []);
+});

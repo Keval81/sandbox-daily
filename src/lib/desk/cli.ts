@@ -43,10 +43,13 @@ const parseBriefFlags = (args: string[]): BriefFlags => {
     const flag = args[i];
     if (!REPEATABLE.has(flag) && !SINGLE.has(flag)) throw new UsageError(`unknown option: ${flag}`);
     const value = args[i + 1];
-    if (value === undefined) throw new UsageError(`missing value for ${flag}`);
+    if (value === undefined || value.startsWith("--")) throw new UsageError(`missing value for ${flag}`);
     i++;
     if (REPEATABLE.has(flag)) repeated.set(flag, [...(repeated.get(flag) ?? []), value]);
-    else single.set(flag, value);
+    else {
+      if (single.has(flag)) throw new UsageError(`option given twice: ${flag}`);
+      single.set(flag, value);
+    }
   }
   return { single, repeated };
 };

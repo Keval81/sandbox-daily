@@ -23,7 +23,8 @@ const readJson = async (file: string): Promise<Record<string, unknown> | null> =
   try {
     return JSON.parse(await fs.readFile(file, "utf8")) as Record<string, unknown>;
   } catch (error) {
-    if (isMissing(error) || error instanceof SyntaxError) return null;
+    const code = (error as NodeJS.ErrnoException | undefined)?.code;
+    if (isMissing(error) || error instanceof SyntaxError || code === "EISDIR" || code === "EACCES") return null;
     throw error;
   }
 };
@@ -98,7 +99,15 @@ export async function retryBrief(commissionsRoot: string, id: string): Promise<v
     throw error;
   }
 
-  await fs.rm(path.join(failed, "error.json"), { force: true });
+  const waiting = path.join(commissionsRoot, "inbox", id);
+  try {
+    await fs.stat(waiting);
+    throw new Error(`cannot retry ${id}: a brief with this id is already waiting`);
+  } catch (error) {
+    if (!isMissing(error)) throw error;
+  }
+
   await fs.mkdir(path.join(commissionsRoot, "inbox"), { recursive: true });
-  await fs.rename(failed, path.join(commissionsRoot, "inbox", id));
+  await fs.rename(failed, waiting);
+  await fs.rm(path.join(waiting, "error.json"), { force: true });
 }
