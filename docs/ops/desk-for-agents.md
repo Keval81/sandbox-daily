@@ -51,7 +51,7 @@ Spotlight: `brief --kind spotlight --subject "Jane Example" --by agent:example` 
 
 Errors:
 - `--by is required: who is filing this brief (sansan, or agent:<name>)`
-- `a brief needs at least one link, file or pasted text` (story with no sources)
+- `a story with no link, file or pasted text needs a topic: say what the story is about` (story with no sources and no `--title`; a story with only `--title` is researched on the web)
 - `a spotlight needs the person's name`
 - `not a web link: ftp://x`
 - `unknown vertical: <v>`

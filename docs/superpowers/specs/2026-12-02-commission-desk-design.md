@@ -94,7 +94,7 @@ Rules:
 - `kind`: `story` or `spotlight`. `spotlight` requires `subject` (the person's name).
 - `vertical`: `news | tech | sport | features`, optional for `story` (the source reader picks when absent). `spotlight` is always `features`.
 - `created_by`: `sansan` or `agent:<name>`. `position_by`: who the words in `context` belong to; an agent relaying his dictated words sets `sansan`. If an agent submits a brief with no words from him, `context` holds only neutral instructions and `position_by` is `null`; the writer then gets no editor's position.
-- At least one of: a source, or (for spotlight) a subject. `context` is strongly encouraged, not required.
+- At least one of: a source, a working title (story, researched on the web), or (for spotlight) a subject. `context` is strongly encouraged, not required.
 - `working_title` optional; generated from the material when absent.
 - A brief is written to a temporary folder and renamed into `inbox/`, so the pipeline never sees a half-written one.
 - After processing the folder moves to `commissions/done/<id>/` or `commissions/errors/<id>/` (with `error.json`: what failed, per source).
