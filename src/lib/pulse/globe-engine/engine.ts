@@ -1,6 +1,6 @@
 import type { Marker } from "../types";
 import {
-  llToVec, qaxis, qFromUnit, qmat, qmul, qnorm, qslerp, projectVec,
+  llToVec, qmat, projectVec, turntable, aimAt, clampPitch, yawDelta,
   type Mat3, type Quat, type Vec3,
   terrainFade,
 } from "./math";
@@ -68,9 +68,11 @@ export class GlobeEngine {
   private destroyed = false;
   private frameErrorLogged = false;
 
-  private orient: Quat = qFromUnit(llToVec(8, 22), [0, 0, 1]);  // open on Africa
+  private yaw = aimAt(8, 22).yaw;      // open on Africa
+  private pitch = aimAt(8, 22).pitch;
+  private orient: Quat = turntable(this.yaw, this.pitch);
   private curM: Mat3 = qmat(this.orient);
-  private target: Quat | null = null;
+  private target: { yaw: number; pitch: number } | null = null;
   private focusing = false;
   /** What the host asked for. What actually happens is `spinning`, below. */
   private spinRequested = true;
@@ -213,8 +215,7 @@ export class GlobeEngine {
   setSelected(id: string | null): void { this.selected = id; }
 
   focus(lat: number, lon: number): void {
-    const face: Vec3 = [0, 0.18, 0.983];   // slight tilt so north reads up
-    this.target = qFromUnit(llToVec(lat, lon), face);
+    this.target = aimAt(lat, lon);
     this.focusing = true;
     this.velX = 0;
     this.velY = 0;
@@ -290,9 +291,9 @@ export class GlobeEngine {
         lastX = e.clientX;
         lastY = e.clientY;
         if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
-        // Touch is gentler than mouse so a flick doesn't send the globe spinning.
-        const base = e.pointerType === "touch" ? 0.0034 : 0.006;
-        const k = base / Math.max(0.6, this.zoom);
+        // One radius of travel turns the globe one radian, so the place under
+        // the pointer stays under the pointer.
+        const k = 1 / Math.max(60, this.R);
         this.velX = dy * k;
         this.velY = dx * k;
         this.applySpin(this.velX, this.velY);
@@ -398,10 +399,11 @@ export class GlobeEngine {
     return best;
   }
 
-  /** ax about view-X, ay about view-Y (screen-relative). */
+  /** ax tips the globe toward the reader, ay turns it round its own axis.
+   *  No roll, and the tilt is clamped, so north always reads up. */
   private applySpin(ax: number, ay: number): void {
-    const dq = qmul(qaxis(1, 0, 0, ax), qaxis(0, 1, 0, ay));
-    this.orient = qnorm(qmul(dq, this.orient));
+    this.yaw += ay;
+    this.pitch = clampPitch(this.pitch + ax);
   }
 
   // The whole body is wrapped: a single throw anywhere in here would skip the
@@ -424,22 +426,23 @@ export class GlobeEngine {
 
   private step(): void {
     if (this.focusing && this.target) {
-      this.orient = qslerp(this.orient, this.target, 0.12);
-      const d = this.orient[0] * this.target[0] + this.orient[1] * this.target[1]
-        + this.orient[2] * this.target[2] + this.orient[3] * this.target[3];
-      if (Math.abs(d) > 0.99995) { this.focusing = false; this.target = null; }
+      const dYaw = yawDelta(this.yaw, this.target.yaw);
+      const dPitch = this.target.pitch - this.pitch;
+      this.yaw += dYaw * 0.12;
+      this.pitch += dPitch * 0.12;
+      if (Math.abs(dYaw) + Math.abs(dPitch) < 0.002) { this.focusing = false; this.target = null; }
     } else if (!this.dragging) {
       if (Math.abs(this.velX) > 0.00004 || Math.abs(this.velY) > 0.00004) {
         this.applySpin(this.velX, this.velY);
         this.velX *= 0.94;
         this.velY *= 0.94;
       } else if (this.spin) {
-        // spin about the planet's own axis (local Y), so it reads as Earth turning.
         // −0.0032/frame ≈ one revolution per ~33s at 60fps — the old −0.0018
         // (~1 rev/min) read as a still image on the front page.
-        this.orient = qnorm(qmul(this.orient, qaxis(0, 1, 0, -0.0032)));
+        this.yaw -= 0.0032;
       }
     }
+    this.orient = turntable(this.yaw, this.pitch);
     this.frameNo++;
     const moving = this.dragging || this.focusing || this.spin
       || Math.abs(this.velX) > 0.00004 || Math.abs(this.velY) > 0.00004;
