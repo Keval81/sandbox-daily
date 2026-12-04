@@ -102,7 +102,7 @@ export const projectVec = (
   return [cx + vx * r, cy - vy * r, vz];
 };
 
-/** How long the photographic terrain takes to fade in over the flat stand-in. */
+/** How long the inked terrain takes to fade in over the flat stand-in. */
 export const TERRAIN_FADE_MS = 400;
 
 /**

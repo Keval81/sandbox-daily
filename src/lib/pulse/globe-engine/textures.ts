@@ -1,5 +1,7 @@
+import { INK, classifyTexel, inkTone, type Rgb } from "./palette";
+
 export interface EarthTextures {
-  earthData: Uint8ClampedArray;   // 2048×1024 RGBA, hillshade baked in
+  earthData: Uint8ClampedArray;   // 2048×1024 RGBA, flattened to the illustration inks
   /** 1024×512 RGBA, density in the alpha channel. Starts as a transparent
    *  stand-in and is replaced when the cloud sheet lands — see
    *  `loadEarthTextures`. */
@@ -80,10 +82,12 @@ const loadClouds = (url: string): Promise<Uint8ClampedArray> => {
 };
 
 /**
- * Bake hillshade relief from the topography into the day colour, so the
- * surface reads as terrain rather than a flat plain. ~2M pixels — expensive
- * enough that the result is cached for the process, not per engine instance.
+ * Bake the photograph down to the illustration inks: each texel is classed
+ * (sea, ice, forest, desert), given a lit or shadow tone from the topography,
+ * and coastlines get a black keyline. ~2M pixels, so cached for the process.
  */
+const COAST_REACH = 2;
+
 const build = async (urls: TextureUrls): Promise<EarthTextures> => {
   const [dayImg, topoImg] = await Promise.all([
     loadImage(urls.day), loadImage(urls.topo),
@@ -95,6 +99,12 @@ const build = async (urls: TextureUrls): Promise<EarthTextures> => {
   const topo = grab(topoImg, HW, HH);
   const cloudData = cloudCache ?? emptyClouds();
 
+  const isSea = new Uint8Array(TEX_W * TEX_H);
+  for (let p = 0; p < isSea.length; p++) {
+    const i = p << 2;
+    isSea[p] = classifyTexel(day[i], day[i + 1], day[i + 2]) === "sea" ? 1 : 0;
+  }
+
   const earthData = new Uint8ClampedArray(day.length);
   const hAt = (hx: number, hy: number) => topo[((hy * HW) + hx) << 2];
   const lx = -0.55, ly = -0.55, lz = 1.5;
@@ -104,19 +114,34 @@ const build = async (urls: TextureUrls): Promise<EarthTextures> => {
     const hy = ty >> 1;
     const hy0 = hy > 0 ? hy - 1 : hy;
     const hy1 = hy < HH - 1 ? hy + 1 : hy;
+    const up = Math.max(0, ty - COAST_REACH) * TEX_W;
+    const down = Math.min(TEX_H - 1, ty + COAST_REACH) * TEX_W;
     for (let tx = 0; tx < TEX_W; tx++) {
-      const i = (ty * TEX_W + tx) << 2;
-      const hx = tx >> 1;
-      const hx0 = hx > 0 ? hx - 1 : hx;
-      const hx1 = hx < HW - 1 ? hx + 1 : hx;
-      const sx = (hAt(hx0, hy) - hAt(hx1, hy)) * 0.05;
-      const sy = (hAt(hx, hy0) - hAt(hx, hy1)) * 0.05;
-      const nl = Math.hypot(sx, sy, 1);
-      const sh = (sx * lx + sy * ly + lz) / (nl * ll);
-      const f = 0.78 + 0.42 * Math.max(0, sh);
-      earthData[i] = day[i] * f;
-      earthData[i + 1] = day[i + 1] * f;
-      earthData[i + 2] = day[i + 2] * f;
+      const p = ty * TEX_W + tx;
+      const i = p << 2;
+      const sea = isSea[p];
+      const left = ty * TEX_W + ((tx - COAST_REACH + TEX_W) % TEX_W);
+      const right = ty * TEX_W + ((tx + COAST_REACH) % TEX_W);
+      const coast = isSea[left] !== sea || isSea[right] !== sea
+        || isSea[up + tx] !== sea || isSea[down + tx] !== sea;
+
+      let tone: Rgb;
+      if (coast) {
+        tone = INK.keyline;
+      } else if (sea) {
+        tone = inkTone("sea", day[i + 2] < 22);
+      } else {
+        const hx = tx >> 1;
+        const hx0 = hx > 0 ? hx - 1 : hx;
+        const hx1 = hx < HW - 1 ? hx + 1 : hx;
+        const sx = (hAt(hx0, hy) - hAt(hx1, hy)) * 0.05;
+        const sy = (hAt(hx, hy0) - hAt(hx, hy1)) * 0.05;
+        const sh = (sx * lx + sy * ly + lz) / (Math.hypot(sx, sy, 1) * ll);
+        tone = inkTone(classifyTexel(day[i], day[i + 1], day[i + 2]), sh < 0.72);
+      }
+      earthData[i] = tone[0];
+      earthData[i + 1] = tone[1];
+      earthData[i + 2] = tone[2];
       earthData[i + 3] = 255;
     }
   }

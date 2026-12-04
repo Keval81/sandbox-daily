@@ -8,6 +8,7 @@ import {
   loadEarthTextures, TEX_W, TEX_H, CLOUD_W, CLOUD_H,
   type EarthTextures, type TextureUrls,
 } from "./textures";
+import { INK, type Rgb } from "./palette";
 
 export interface GlobeEngineOptions {
   /** Compact mode: auto-spin, no picking, no hover, no keyboard rotation. */
@@ -40,14 +41,10 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 /** Sun direction in view space — fixed, so the terminator stays put as the globe turns. */
 const LX = -0.42, LY = 0.44, LZ = 0.79;
-
-/**
- * Marker colours are `#rrggbb`; the marker gradient appends an alpha byte to
- * them. Anything else would make addColorStop throw and kill the frame, so a
- * non-hex colour degrades to itself rather than taking the renderer down.
- */
-const withAlpha = (col: string, hex: string): string =>
-  /^#[0-9a-f]{6}$/i.test(col) ? col + hex : col;
+const PAPER = "#EDE4CD";
+const SHADE = 0.5;
+const CLOUD_CUT = 215;
+const rgb = (c: Rgb): string => `rgb(${c[0]},${c[1]},${c[2]})`;
 
 const dist2 = (t: TouchList): number =>
   Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
@@ -464,31 +461,17 @@ export class GlobeEngine {
   private draw(): void {
     const { ctx, CX, CY, R } = this;
     ctx.clearRect(0, 0, this.W, this.H);
+    ctx.fillStyle = PAPER;
     for (const s of this.stars) {
-      ctx.globalAlpha = 0.35 + s[3] * 0.5;
-      ctx.fillStyle = "#aab7d6";
+      ctx.globalAlpha = 0.12 + s[3] * 0.3;
       ctx.fillRect(s[0], s[1], s[2], s[2]);
     }
     ctx.globalAlpha = 1;
 
-    const halo = ctx.createRadialGradient(CX, CY, R * 0.92, CX, CY, R * 1.34);
-    halo.addColorStop(0, "rgba(74,144,255,0.33)");
-    halo.addColorStop(0.5, "rgba(58,110,200,0.12)");
-    halo.addColorStop(1, "rgba(58,110,200,0)");
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(CX, CY, R * 1.34, 0, 7);
-    ctx.fill();
-
-    // A flat-shaded planet, always. The terrain is 440KB and can take fifteen
-    // seconds on a phone; the markers need none of it, so the globe reads as a
-    // globe immediately and the photography ramps in on top when it lands.
-    // Lit from the upper left, matching the terrain's own shading.
-    const lit = ctx.createRadialGradient(CX - R * 0.35, CY - R * 0.35, R * 0.1, CX, CY, R);
-    lit.addColorStop(0, "#2b3f63");
-    lit.addColorStop(0.65, "#1b2942");
-    lit.addColorStop(1, "#101a2c");
-    ctx.fillStyle = lit;
+    // A flat sea-coloured disc, always. The terrain is 440KB and can take
+    // fifteen seconds on a phone; the markers need none of it, so the globe
+    // reads as a globe immediately and the land inks in on top when it lands.
+    ctx.fillStyle = rgb(INK.sea);
     ctx.beginPath();
     ctx.arc(CX, CY, R, 0, 7);
     ctx.fill();
@@ -501,6 +484,20 @@ export class GlobeEngine {
       ctx.globalAlpha = 1;
     }
 
+    // Keyline round the planet and a hairline plate ring, as in the illustrations.
+    ctx.strokeStyle = rgb(INK.keyline);
+    ctx.lineWidth = Math.max(2, R * 0.014);
+    ctx.beginPath();
+    ctx.arc(CX, CY, R, 0, 7);
+    ctx.stroke();
+    ctx.strokeStyle = PAPER;
+    ctx.globalAlpha = 0.28;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(CX, CY, R * 1.06, 0, 7);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
     this.curM = qmat(this.orient);
     const t = performance.now() / 1000;
     const drawable: [PlacedMarker, Vec3][] = [];
@@ -510,37 +507,30 @@ export class GlobeEngine {
     }
     drawable.sort((a, b) => a[1][2] - b[1][2]);
 
-    // Markers are drawn additively, so with no terrain under them the big
-    // blooms accumulate against flat dark and merge into white blobs. Damped
-    // until the terrain lands — still unmistakably pins, just not a smear.
-    const bloom = this.textures ? 1 : 0.55;
-    ctx.globalCompositeOperation = "lighter";
+    // Markers are flat ink: a filled dot with a black keyline, no glow.
+    const key = rgb(INK.keyline);
     for (const [m, base] of drawable) {
       // The engine knows nothing about hazards: colour and size come off the marker.
       const col = m.color;
       if (m.kind === "ember") {
-        // Ambient texture: one soft additive glow at the surface point. No
-        // stem, no white core, no pulse ring — and no hit target: sx stays
-        // null (from setMarkers), so pickAt() and the hover path skip embers
-        // untouched.
-        const rad = (1.2 + m.weight * 2.2) * (0.7 + base[2] * 0.3) * bloom;
-        const eg = ctx.createRadialGradient(base[0], base[1], 0, base[0], base[1], rad * 3);
-        eg.addColorStop(0, withAlpha(col, "66"));
-        eg.addColorStop(1, withAlpha(col, "00"));
-        ctx.fillStyle = eg;
+        // Ambient texture: one small flat dot at the surface point. No stem, no
+        // keyline, no pulse ring — and no hit target: sx stays null (from
+        // setMarkers), so pickAt() and the hover path skip embers untouched.
+        const rad = (2.2 + m.weight * 2.6) * (0.7 + base[2] * 0.3);
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.82;
         ctx.beginPath();
-        ctx.arc(base[0], base[1], rad * 3, 0, 7);
+        ctx.arc(base[0], base[1], rad, 0, 7);
         ctx.fill();
+        ctx.globalAlpha = 1;
         if (this.selected === m.id) {
           // Selection arrives from the /pulse console list — an ember has no
           // hover target of its own, but a picked one still shows where it is.
-          ctx.strokeStyle = "#fff";
-          ctx.globalAlpha = 0.9;
+          ctx.strokeStyle = PAPER;
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.arc(base[0], base[1], rad * 3 + 4, 0, 7);
+          ctx.arc(base[0], base[1], rad + 5, 0, 7);
           ctx.stroke();
-          ctx.globalAlpha = 1;
         }
         continue;
       }
@@ -548,30 +538,23 @@ export class GlobeEngine {
       const nx = base[0] - CX, ny = base[1] - CY, nl = Math.hypot(nx, ny) || 1;
       const tipx = base[0] + (nx / nl) * height * (0.4 + base[2] * 0.6);
       const tipy = base[1] + (ny / nl) * height * (0.4 + base[2] * 0.6);
-      const grad = ctx.createLinearGradient(base[0], base[1], tipx, tipy);
-      grad.addColorStop(0, "rgba(0,0,0,0)");
-      grad.addColorStop(1, col);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.6;
+      const rad = (3 + m.weight * 4.5) * (0.7 + base[2] * 0.3);
+      ctx.strokeStyle = key;
+      ctx.lineWidth = 3.2;
       ctx.beginPath();
       ctx.moveTo(base[0], base[1]);
       ctx.lineTo(tipx, tipy);
       ctx.stroke();
-      const rad = (2.4 + m.weight * 4.5) * (0.7 + base[2] * 0.3) * bloom;
-      const dg = ctx.createRadialGradient(tipx, tipy, 0, tipx, tipy, rad * 3);
-      dg.addColorStop(0, col);
-      dg.addColorStop(0.3, withAlpha(col, "cc"));
-      dg.addColorStop(1, withAlpha(col, "00"));
-      ctx.fillStyle = dg;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.strokeStyle = key;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.arc(tipx, tipy, rad * 3, 0, 7);
+      ctx.arc(tipx, tipy, rad, 0, 7);
       ctx.fill();
-      ctx.fillStyle = "#fff";
-      ctx.globalAlpha = 0.92;
-      ctx.beginPath();
-      ctx.arc(tipx, tipy, rad * 0.5, 0, 7);
-      ctx.fill();
-      ctx.globalAlpha = 1;
+      ctx.stroke();
       m.sx = tipx;
       m.sy = tipy;
       m.sr = Math.max(rad * 1.6, 9);
@@ -586,16 +569,13 @@ export class GlobeEngine {
         ctx.globalAlpha = 1;
       }
       if (this.selected === m.id) {
-        ctx.strokeStyle = "#fff";
-        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = PAPER;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(tipx, tipy, rad + 7, 0, 7);
+        ctx.arc(tipx, tipy, rad + 6, 0, 7);
         ctx.stroke();
-        ctx.globalAlpha = 1;
       }
     }
-    ctx.globalCompositeOperation = "source-over";
     const drawn = new Set(drawable.map((d) => d[0].id));
     for (const m of this.markers) if (!drawn.has(m.id)) m.sx = null;
 
@@ -651,6 +631,7 @@ export class GlobeEngine {
     const data = sphereImg.data, m = qmat(this.orient);
     const m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], m4 = m[4], m5 = m[5], m6 = m[6], m7 = m[7], m8 = m[8];
     const INV2PI = 0.1591549, INVPI = 0.3183099;
+    const S = this.S, dotK = 0.7071 / Math.max(3, S / 84);
     for (let idx = 0; idx < dirX.length; idx++) {
       const o = idx * 4, dz = dirZ[idx];
       if (dz < 0) { data[o + 3] = 0; continue; }
@@ -665,26 +646,25 @@ export class GlobeEngine {
       const tx = (u * TEX_W) | 0;
       const ty = clamp((0.5 - lat * INVPI) * TEX_H | 0, 0, TEX_H - 1);
       const t = (ty * TEX_W + tx) * 4;
-      let lam = dx * LX + dy * LY + dz * LZ; if (lam < 0) lam = 0;
-      const shade = (0.34 + 0.72 * lam) * (0.6 + 0.4 * dz);
-      let r = earthData[t] * shade, g = earthData[t + 1] * shade, b = earthData[t + 2] * shade;
-      // ocean specular glint (dark, blue-ish texels facing the light)
-      if (earthData[t] < 48 && earthData[t + 2] > earthData[t] + 18 && lam > 0.3) {
-        const hz = LZ + 1, hl = Math.sqrt(LX * LX + LY * LY + hz * hz);
-        let sp = (dx * LX + dy * LY + dz * hz) / hl; if (sp < 0) sp = 0;
-        sp = sp * sp; sp = sp * sp; sp = sp * sp * sp;
-        const add = sp * 120; r += add; g += add * 1.03; b += add * 1.1;
-      }
-      // clouds — drift east relative to the surface for a sense of weather
+      let r = earthData[t], g = earthData[t + 1], b = earthData[t + 2];
+      // clouds — flat paper shapes, drifting east for a sense of weather
       let cu = u + cloudDrift; cu -= Math.floor(cu);
       const cx = (cu * CLOUD_W) | 0;
       const cy = clamp((0.5 - lat * INVPI) * CLOUD_H | 0, 0, CLOUD_H - 1);
-      const ca = cloudData[((cy * CLOUD_W + cx) << 2) + 3] / 255;
-      if (ca > 0.02) {
-        const cl = (150 + 105 * lam) * (0.55 + 0.45 * dz) * ca;
-        r = r * (1 - ca) + cl; g = g * (1 - ca) + cl; b = b * (1 - ca) + cl;
+      if (cloudData[((cy * CLOUD_W + cx) << 2) + 3] > CLOUD_CUT) {
+        r = INK.cloud[0]; g = INK.cloud[1]; b = INK.cloud[2];
       }
-      if (dz < 0.32) { const rim = (0.32 - dz) / 0.32; r += 26 * rim; g += 48 * rim; b += 88 * rim; }
+      // Shadow is printed, not blended: halftone dots that grow towards the
+      // dark limb until they close up into solid shade.
+      const lam = dx * LX + dy * LY + dz * LZ;
+      const need = lam > 0.62 ? 0 : lam < 0.08 ? 1 : (0.62 - lam) / 0.54;
+      if (need > 0) {
+        const i = idx % S, j = (idx / S) | 0;
+        let fa = (i + j) * dotK; fa -= Math.floor(fa) + 0.5;
+        let fb = (i - j) * dotK; fb -= Math.floor(fb) + 0.5;
+        const reach = need * 0.74;
+        if (fa * fa + fb * fb < reach * reach) { r *= SHADE; g *= SHADE; b *= SHADE; }
+      }
       data[o] = r > 255 ? 255 : r;
       data[o + 1] = g > 255 ? 255 : g;
       data[o + 2] = b > 255 ? 255 : b;

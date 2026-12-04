@@ -1226,7 +1226,7 @@ body:has(.night-hero) > main#main-content {
   padding-left: clamp(20px, 2.5vw, 40px);
 }
 
-/* The globe is the one dark thing on the page — a photographic plate tipped
+/* The globe is the one dark thing on the page — an inked plate tipped
    into the paper. Hairline frame + caption tab; the interior stays ink. */
 .plate-frame {
   position: relative;
