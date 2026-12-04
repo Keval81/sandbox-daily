@@ -410,8 +410,9 @@ export function HeroFrontPage({
               <p className="night-hero-live-line">
                 <span className="night-hero-pip" data-live>● LIVE</span>{" "}
                 <span className="font-mono">{status.totalEvents} events</span>
-                {" · "}
-                <span>↓ today&rsquo;s stories</span>
+                <span className="night-hero-live-more">
+                  {" · "}↓ today&rsquo;s stories
+                </span>
               </p>
             ) : (
               <p className="night-hero-live-line">

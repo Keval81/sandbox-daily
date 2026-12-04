@@ -1913,3 +1913,90 @@ button.night-hero-index-row {
 @media (pointer: coarse) {
   .plate-frame-expand { padding: 13px var(--space-4); }
 }
+
+/* Arrival: the front page's entrance curtain. See components/arrival.tsx. */
+.arrival {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #14110F;
+  color: #EDE4CD;
+  cursor: pointer;
+  animation: arrival-lift 620ms cubic-bezier(0.7, 0, 0.2, 1) 1500ms forwards;
+}
+html[data-arrived] .arrival { display: none; }
+.arrival-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  animation: arrival-out 300ms ease-in 1350ms forwards;
+}
+.arrival-flick {
+  position: relative;
+  width: min(62vw, 300px);
+  aspect-ratio: 16 / 9;
+  border: 1px solid color-mix(in srgb, #EDE4CD 45%, transparent);
+  padding: 5px;
+}
+.arrival-frame {
+  position: absolute;
+  inset: 5px;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  object-fit: cover;
+  opacity: 0;
+  animation: arrival-flick 1ms steps(1) calc(180ms + var(--i) * 110ms) forwards;
+}
+.arrival-title {
+  font-family: var(--font-family-display);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 9vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  animation: arrival-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.arrival-title em { color: var(--color-orange); }
+.arrival-line {
+  font-size: 12px;
+  letter-spacing: var(--tracking-mono-wide);
+  text-transform: uppercase;
+  color: color-mix(in srgb, #EDE4CD 70%, transparent);
+  animation: arrival-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+}
+@keyframes arrival-flick { to { opacity: 1; } }
+@keyframes arrival-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes arrival-out { to { opacity: 0; transform: translateY(-18px); } }
+@keyframes arrival-lift { to { transform: translateY(-100%); visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .arrival { display: none; } }
+
+/* Phone front page: the globe is a strip under the ticker — globe left, live
+   count and filters right — so the planet and the lead headline share the
+   first screen. */
+@media (max-width: 899px) {
+  .night-hero-body { grid-template-areas: "plate" "lead" "briefs"; row-gap: var(--space-5); padding-top: var(--space-5); }
+  .night-hero-plate-col {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: start;
+  }
+  .night-hero-plate-col .plate-frame { grid-row: 1 / span 2; align-self: center; margin: 0; }
+  .night-hero-planet { width: min(40vw, 190px); }
+  .night-hero-live { text-align: left; }
+  .night-hero-live-line { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .night-hero-index { margin: 0; max-width: none; border: 0; padding: 0; }
+  .night-hero-index-caption, .night-hero-index-more { display: none; }
+  .night-hero-index-row { min-height: 44px; padding: 0; }
+  .night-hero-index-label, .night-hero-index-count { font-size: 12px; letter-spacing: 0.06em; }
+  .night-hero-live-more { display: none; }
+  .night-hero-plate-col { margin-bottom: 22px; }
+  .night-hero-index-row { align-items: center; }
+  .plate-frame-caption { display: none; }
+  .plate-frame-expand { right: 50%; transform: translate(50%, 50%); white-space: nowrap; }
+}

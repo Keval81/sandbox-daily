@@ -6,6 +6,8 @@ import { SubscribeStrip } from "@/components/subscribe-strip";
 import { getPulseSnapshot } from "@/lib/pulse/snapshot";
 import { getLondonWeather } from "@/lib/folio/weather";
 import { NightHero, type HeroArticle } from "@/components/night-hero";
+import { Arrival } from "@/components/arrival";
+import { arrivalFrames } from "@/lib/homepage/arrival";
 import { GlobeTexturePreload } from "@/components/pulse/globe-texture-preload";
 
 /** Must match REVALIDATE_SECONDS in @/lib/pulse/freshness — Next statically
@@ -15,7 +17,8 @@ export const revalidate = 600;
 export default async function Home() {
   // One pass decides the whole page. Nothing below may reach for an article on
   // its own — that independence is what printed the lead story four times.
-  const { hero, sections } = selectHomepage(getAllArticles());
+  const articles = getAllArticles();
+  const { hero, sections } = selectHomepage(articles);
   // Same fields the section cards build their hrefs from (article-card.tsx:
   // `/${article.category}/${article.slug}`) — kept in sync by construction, not
   // by convention, since both read off the same Article shape. Only the lead
@@ -42,6 +45,7 @@ export default async function Home() {
 
   return (
     <>
+      <Arrival frames={arrivalFrames(articles, 8)} />
       <GlobeTexturePreload />
       <NightHero
         snapshot={pulse}
