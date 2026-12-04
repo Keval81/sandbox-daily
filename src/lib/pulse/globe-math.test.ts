@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   llToVec, qaxis, qnorm, qmul, qmat, qFromUnit, qslerp, projectVec,
-  terrainFade, TERRAIN_FADE_MS,
+  terrainFade, TERRAIN_FADE_MS, turntable, aimAt, clampPitch, yawDelta, MAX_PITCH,
 } from "./globe-engine/math";
 
 const near = (a: number, b: number, eps = 1e-9) =>
@@ -131,4 +131,40 @@ test("a clock that jumps backwards never produces a negative alpha", () => {
   // performance.now() is monotonic, but the arrival stamp is set on another
   // task; a defensive clamp costs nothing and a negative alpha throws.
   assert.equal(terrainFade(900, 1000), 0);
+});
+
+test("turntable keeps the north pole on the vertical centre line at any yaw and pitch", () => {
+  for (const yaw of [-3, -1.2, 0, 0.7, 2.9]) {
+    for (const pitch of [-1.1, -0.4, 0, 0.5, 1.1]) {
+      const [sx, sy] = projectVec([0, 1, 0], qmat(turntable(yaw, pitch)), 0, 0, 1);
+      assert.ok(Math.abs(sx) < 1e-9, `north pole drifted sideways at yaw ${yaw}, pitch ${pitch}`);
+      assert.ok(sy < 0, "north pole should sit in the upper half of the screen");
+    }
+  }
+});
+
+test("aimAt turns a place to face the reader, a little above centre", () => {
+  for (const [lat, lon] of [[8, 22], [51.5, -0.1], [-33.9, 151.2], [35.7, 139.7]] as const) {
+    const { yaw, pitch } = aimAt(lat, lon);
+    const [sx, sy, vz] = projectVec(llToVec(lat, lon), qmat(turntable(yaw, pitch)), 0, 0, 1);
+    assert.ok(Math.abs(sx) < 1e-6, `${lat},${lon} is off-centre horizontally`);
+    assert.ok(vz > 0.9, `${lat},${lon} is not facing the reader`);
+    assert.ok(sy < 0 && sy > -0.3, `${lat},${lon} should sit slightly above centre`);
+  }
+});
+
+test("aimAt never tips the globe past the pitch limit, even for the poles", () => {
+  assert.ok(Math.abs(aimAt(89, 0).pitch) <= MAX_PITCH);
+  assert.ok(Math.abs(aimAt(-89, 0).pitch) <= MAX_PITCH);
+});
+
+test("clampPitch holds the tilt inside the limit", () => {
+  assert.equal(clampPitch(5), MAX_PITCH);
+  assert.equal(clampPitch(-5), -MAX_PITCH);
+  assert.equal(clampPitch(0.3), 0.3);
+});
+
+test("yawDelta takes the short way round", () => {
+  assert.ok(Math.abs(yawDelta(3.1, -3.1) - (2 * Math.PI - 6.2)) < 1e-9);
+  assert.ok(Math.abs(yawDelta(0.2, 0.5) - 0.3) < 1e-9);
 });

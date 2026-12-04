@@ -87,8 +87,8 @@ interface Anchor {
  * breaking-ticker.tsx) — there's no boundary to cross, so this file imports
  * and renders it directly off the plain `wireHeadlines` string array.
  *
- * Day Edition: the layer-filter chips are gone from the front page — the
- * globe here is a window, not a console; /pulse keeps the full layer panel.
+ * The ON THE GLOBE rows double as filters: each one shows or hides its own
+ * markers. Everything deeper lives on /pulse, reached by the plate's Expand tab.
  */
 export function HeroFrontPage({
   snapshot,
@@ -166,10 +166,20 @@ export function HeroFrontPage({
     );
   }, [snapshot]);
   const cards = useMemo(() => eventCardsById(snapshot, now), [snapshot, now]);
-  const markers: Marker[] = useMemo(
-    () => markersFromSnapshot(snapshot, status.mode === "snapshot"),
-    [snapshot, status.mode]
-  );
+  const [hiddenKeys, setHiddenKeys] = useState<ReadonlySet<string>>(() => new Set());
+  const toggleKey = useCallback((key: string) => {
+    setHiddenKeys((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
+  }, []);
+  const markers: Marker[] = useMemo(() => {
+    const all = markersFromSnapshot(snapshot, status.mode === "snapshot");
+    if (hiddenKeys.size === 0) return all;
+    const keyById = new Map(snapshot.events.map((e) => [e.id, `${e.layer}:${e.category}`]));
+    return all.filter((m) => !hiddenKeys.has(keyById.get(m.id) ?? ""));
+  }, [snapshot, status.mode, hiddenKeys]);
 
   const [hover, setHover] = useState<Anchor | null>(null);
   const [sticky, setSticky] = useState<Anchor | null>(null);
@@ -389,6 +399,10 @@ export function HeroFrontPage({
                 )}
               </div>
             </div>
+
+            <Link href="/pulse" className="plate-frame-expand">
+              Expand <span aria-hidden>↗</span>
+            </Link>
           </div>
 
           <div className="night-hero-live">
@@ -409,19 +423,31 @@ export function HeroFrontPage({
 
           {/* What the plate is showing, counted — one row per category with
               events on the globe, colour-keyed to its markers. Same snapshot
-              the globe draws, so the two can never disagree. Each row opens
-              /pulse, where the full console lives. */}
-          <nav className="night-hero-index" aria-label="On the globe this week">
-            <span className="night-hero-index-caption font-mono">ON THE GLOBE THIS WEEK</span>
-            {plateSummary.map((row) => (
-              <Link key={row.key} href="/pulse" className="night-hero-index-row">
-                <span className="night-hero-index-dot" style={{ background: row.color }} aria-hidden />
-                <span className="night-hero-index-label font-mono">{row.label}</span>
-                <span className="night-hero-index-dots" aria-hidden />
-                <span className="night-hero-index-count font-mono">{row.count}</span>
-              </Link>
-            ))}
-          </nav>
+              the globe draws, so the two can never disagree. Each row is a
+              toggle for its own markers. */}
+          <div className="night-hero-index" role="group" aria-label="Filter what the globe shows">
+            <span className="night-hero-index-caption font-mono">ON THE GLOBE · TAP TO FILTER</span>
+            {plateSummary.map((row) => {
+              const shown = !hiddenKeys.has(row.key);
+              return (
+                <button
+                  key={row.key}
+                  type="button"
+                  className="night-hero-index-row"
+                  aria-pressed={shown}
+                  onClick={() => toggleKey(row.key)}
+                >
+                  <span className="night-hero-index-dot" style={{ background: row.color }} aria-hidden />
+                  <span className="night-hero-index-label font-mono">{row.label}</span>
+                  <span className="night-hero-index-dots" aria-hidden />
+                  <span className="night-hero-index-count font-mono">{row.count}</span>
+                </button>
+              );
+            })}
+            <Link href="/pulse" className="night-hero-index-more font-mono">
+              Open Planet Pulse →
+            </Link>
+          </div>
         </div>
       </div>
     </>

@@ -20,7 +20,7 @@ standfirst: >-
 social_post: >-
   Trump signed an executive order he expects to lose—and that's the whole plan.
   A defeat in the lower courts is a fast pass back to the Supreme Court he's
-  already begging to kill birthright citizenship. Shrewd litigation strategy, or
+  already asking to revisit birthright citizenship. Shrewd litigation strategy, or
   gaming the courts?
 packaged_at: '2026-08-07T06:56:19.551Z'
 editorial_score:
@@ -77,17 +77,17 @@ A losing lawyer has two options. He can change his argument, or he can change hi
 
 On Thursday, from the Oval Office, Trump signed two executive orders designed to shrink birthright citizenship—the roughly 150-year-old rule that a baby born on American soil is American, full stop.
 
-The first order expands the list of newborns who would be denied automatic citizenship. It targets US-born children of two non-citizen parents where at least one parent belongs to a foreign terrorist group, works for a foreign government, tried to obtain citizenship by fraud, or lives in a US territory where citizenship is not conferred by federal statute. The second order bans "birth tourism"—pregnant women flying to America specifically so the child arrives with a US passport attached.
+The first order expands the list of newborns who would be denied automatic citizenship. It covers four categories, according to a law-firm summary: children of "alien enemies," including members of designated terrorist organisations; children of foreign government employees; children born through birth tourism or surrogacy arrangements; and children born in certain US territories where citizenship is not conferred by statute. The second order bans "birth tourism"—pregnant women flying to America specifically so the child arrives with a US passport attached.
 
 "This should have happened years ago, but we're taking care of it now," Trump said. He called the courts' earlier ruling against him "a bad decision, very unfair decision," and promised his country was "ending in a different way." The words "in a different way" are the entire story, and he said them out loud.
 
 ## The Loss Is the Plan
 
-Here is the part everyone is politely ignoring. Trump already tried this. On one of his first days back in office in 2025, he signed an order to end birthright citizenship as guaranteed by the 14th Amendment. In June, after a long legal fight, the Supreme Court ruled his policy could not stand. Birthright citizenship remained the law. In early July, he moved immediately to ask the Court to reconsider.
+Here is the part everyone is politely ignoring. Trump already tried this. On one of his first days back in office in 2025, he signed an order to end birthright citizenship as guaranteed by the 14th Amendment. In June, after a long legal fight, the Supreme Court ruled his policy could not stand. Birthright citizenship remained the law. In early July, he announced on social media that he would ask the Court to rehear the case; SCOTUSblog reported at the end of the month that no petition appeared to have been filed before the deadline.
 
 So the obvious question: why sign two more orders weeks after losing, using a legal theory the Court just rejected?
 
-Because he is not trying to win both. He is trying to lose one.
+Because, on this paper's reading, he is not trying to win both. He is trying to lose one. That is our interpretation of his strategy; the White House has not said so.
 
 The birth-tourism order—controlling who may enter the country—stands a real chance of surviving. The citizenship-denial order, the one that strips a born-here baby of citizenship, is almost certain to be struck down. And the strike-down is the product. A loss in the lower courts is a ticket. It is how you drag the exact same question back up to a Supreme Court you are already, separately, begging to hear it again.
 
@@ -109,7 +109,7 @@ There is one genuinely clever wrinkle. Citizenship for people born in territorie
 
 Every good manufactured crisis needs a scary figure, and Trump supplied one: "hundreds of thousands" of babies born through birth tourism.
 
-Let's check the receipts. The nonpartisan Migration Policy Institute's most generous census-based estimate lands at roughly 22,000 to 26,000 birth-tourism babies a year. Government data cited by the same group counts 9,600 births in 2024 to mothers with foreign addresses. So Trump's "hundreds of thousands" is inflated somewhere between tenfold and thirtyfold, depending on which honest number you use. Even at its worst, this is a rounding error against the millions of babies born in America every year. Chin calls it a "drop in the bucket" and "an unusual phenomenon"—which is a professor's way of saying you have declared war on a puddle.
+Let's check the receipts. The nonpartisan Migration Policy Institute's most generous census-based estimate lands at roughly 22,000 to 26,000 birth-tourism babies a year. So Trump's "hundreds of thousands" is inflated by roughly tenfold or more against that estimate. Even at its worst, this is a rounding error against the millions of babies born in America every year. Chin calls it a "drop in the bucket" and "an unusual phenomenon"—which is a professor's way of saying you have declared war on a puddle.
 
 To make the puddle menacing, Miller reframes it as espionage. People enter "pretending to be a tourist," he says, when their "real reason" is a child who becomes "an automatic citizen"—a child who will one day claim "welfare benefits, the voting booth." The first order's own text warns of "malign foreign actors who attempt to swindle American citizens by taking advantage of the generosity of our Nation," and the administration has previously accused Russian and Chinese adversaries of exploiting birthright citizenship to slip agents into the country.
 

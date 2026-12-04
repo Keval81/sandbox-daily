@@ -41,13 +41,13 @@ approved_at: '2026-05-08T11:31:24.112Z'
 
 Nobody washes a rental car. You drive it hard, you park it carelessly, and you return it without a backward glance because it was never yours. It was just the thing that was available when you needed to get somewhere.
 
-On 8 May 2026, voters across England, Scotland, and Wales told Labour, in the most democratic terms possible, that they've become British politics' rental car.
+On 7 May 2026, voters across England, Scotland, and Wales told Labour, in the most democratic terms possible, that they've become British politics' rental car.
 
 ## What Actually Happened
 
 The facts are straightforward enough. Local elections took place across English councils. Scotland and Wales held their own elections simultaneously — Wales, notably, under a brand new proportional electoral structure. Mayoral contests ran alongside the lot.
 
-Labour lost control of some councils. Reform UK made gains. That's what happened.
+Labour lost control of about 35 councils and more than 1,300 seats in England. Reform UK gained more than 1,350 seats. That's what happened.
 
 What's interesting isn't the movement itself. Parties win councils, parties lose councils — this is the cardiovascular system of democracy doing its job. What's interesting is the **direction of the blood flow**.
 
@@ -93,7 +93,7 @@ And boring, in politics, is a death sentence that takes a while to carry out. Yo
 
 ## The Actual Lesson
 
-The lesson of 8 May 2026 is not that Labour is doomed or that Reform is the future or that proportional representation in Wales will reshape British politics overnight. The facts don't support any of those conclusions, and anyone selling you certainty on an election night is working on commission.
+The lesson of the 7 May 2026 elections is not that Labour is doomed or that Reform is the future or that proportional representation in Wales will reshape British politics overnight. The facts don't support any of those conclusions, and anyone selling you certainty on an election night is working on commission.
 
 The lesson is simpler and older than any of the parties involved. **People do not stay loyal to things they chose out of convenience.** They stay loyal to things that made them feel something. This is true of restaurants, football clubs, romantic partners, and — yes — political parties.
 

@@ -71,9 +71,9 @@ quality_score:
 approved_at: '2026-07-23T08:11:13.155Z'
 ---
 
-# The Assumptions Hiding Inside Bitcoin's $10m Forecast
+# The gut feeling behind Bitcoin's 'scientific' $10m forecast
 
-A physicist has studied fifteen years of Bitcoin prices and put a number on the year 2046. Giovanni Santostasi says one coin will be worth roughly $10 million by then, and he says he's about 90% sure. He isn't pulling this from a hat. He has 5,696 daily data points, a curve that hugs them with a reported R² of 0.961, and a co-author, astrophysicist Stephen Perrenod, backing the maths. The forecast is testable, the fit is real, and the framing is scientific. That last part is where the trouble starts.
+A physicist has studied fifteen years of Bitcoin prices and put a number on the mid-2040s. Giovanni Santostasi says one coin will be worth roughly $10 million by then, and he says he's about 90% sure. He isn't pulling this from a hat. He has 5,696 daily data points, a curve that hugs them with a reported R² of about 0.96, and a co-author, astrophysicist Stephen Perrenod, backing the maths. The forecast is testable, the fit is real, and the framing is scientific. That last part is where the trouble starts.
 
 ## The Curve and the Prophet
 
@@ -81,9 +81,9 @@ Santostasi runs the Scientific Bitcoin Institute, and his central claim is that 
 
 A power law just means one quantity grows as a fixed power of another: here, price rises in step with Bitcoin's age raised to some exponent, so the early growth is explosive and the later growth slower but relentless. Plot it on a chart where both axes are logarithmic and that swooping curve flattens into a straight line — which is exactly why enthusiasts can point at fifteen years of dots and say, look, it's a law.
 
-Feed the model and out comes the ladder: about $1 million within eight years, about $10 million within twenty. "I'm close to 90% sure," Santostasi says of the destination in his public commentary — a figure worth pausing on, because it isn't a confidence interval computed from the data. It's his subjective probability, a gut number wearing a decimal point.
+Feed the model and out comes the ladder: about $1 million within eight years, about $10 million within twenty. Santostasi puts his confidence in the destination at around 90% — a figure worth pausing on, because it isn't a confidence interval computed from the data. It's his subjective probability, a gut number wearing a decimal point.
 
-He splits Bitcoin into two layers. The daily chaos — wars, crashes, panic, hype — he calls "weather." The deep trend underneath is "climate." As he puts it: "The power law is climate. Price volatility is weather." Storms pass; the climate marches on regardless.
+He splits Bitcoin into two layers. The daily chaos — wars, crashes, panic, hype — he calls "weather." The deep trend underneath is "climate." Storms pass; the climate marches on regardless.
 
 ## The Trick Hiding in "If"
 
@@ -95,21 +95,19 @@ There's harder trouble underneath. The estimated exponent — the whole engine o
 
 ## What a Power Law Actually Is
 
-Forget the extrapolation for a second. Now the good bit — the city. Most corporations, Santostasi points out, eventually die; cities compound and survive. "Companies die. Cities live forever." Think about why. A company is basically one bet: one product, one boss, one bad quarter from oblivion. A city is thousands of overlapping bets that don't all collapse on the same Tuesday. Kill the biggest employer and the bakeries, plumbers and schools carry on. Santostasi calls Bitcoin a networked, self-organising system — far closer to a city than a company — and points to relentless growth in active addresses, a Metcalfe-style argument that a network's value climbs roughly with the square of its users.
-
-Then he takes it somewhere genuinely wild. Corporations that anchor themselves to Bitcoin, he suggests, might inherit the city's immortality. "We are turning corporations into cities." Bolt a doomed company to the eternal city and it stops dying. That's not economics. That's alchemy with better branding.
+Forget the extrapolation for a second. Now the good bit — the city. Most corporations, Santostasi points out, eventually die; cities compound and survive. Think about why. A company is basically one bet: one product, one boss, one bad quarter from oblivion. A city is thousands of overlapping bets that don't all collapse on the same Tuesday. Kill the biggest employer and the bakeries, plumbers and schools carry on. Santostasi calls Bitcoin a networked, self-organising system — far closer to a city than a company — and points to relentless growth in active addresses, a Metcalfe-style argument that a network's value climbs roughly with the square of its users.
 
 ## The Reasonable Bit Nobody Screenshots
 
 Give him credit where it's due, because part of this is genuinely sensible. Santostasi doesn't claim Bitcoin doubles forever. He argues the growth rate should slow as the thing matures — from roughly 41% a year today toward something nearer 20% two decades out.
 
-His reasoning is the least glamorous and most convincing thing he says: the big money doesn't want fireworks. "Institutions don't want something that doubles every year forever. They want stability." Not a rollercoaster that gives their compliance department a stroke.
+His reasoning is the least glamorous and most convincing thing he says: the big money doesn't want fireworks. Institutions, the argument goes, want stability rather than something that doubles every year forever. Not a rollercoaster that gives their compliance department a stroke.
 
 He even sketches a ladder of maturity — retail-led, then exchange-led, then institutional custody, then ETFs, then sovereign and treasury accumulation. It's a neat picture of an asset growing up: from your cousin buying $40 on his phone at the bottom rung to entire governments quietly hoarding the stuff at the top.
 
 And here's the catch nobody puts on a chart. The fifteen years of data were mostly logged during the wild retail-and-exchange years; the mature ETF era the model is now asked to project forward barely registers in the sample — a sliver at the very end, not a track record. Fitting a curve through a long, boisterous adolescence is one thing. Betting the next twenty years of adulthood look identical is a bolder move than the straight line lets on.
 
-Worth saying plainly, too: $10 million is a nominal 2046 dollar figure. What it actually buys — after two decades of whatever inflation does — is anybody's guess. A seven-figure headline in future money is a smaller, blurrier promise than it looks.
+Worth saying plainly, too: $10 million is a nominal future-dollar figure. What it actually buys — after two decades of whatever inflation does — is anybody's guess. A seven-figure headline in future money is a smaller, blurrier promise than it looks.
 
 ## The Verdict
 

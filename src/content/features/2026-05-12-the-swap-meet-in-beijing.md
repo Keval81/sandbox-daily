@@ -46,7 +46,7 @@ Two men sit down in Beijing this week, each holding a bag of the other's nightma
 
 ## What's on the Table
 
-Trump is in Beijing for a two-day visit, and the agenda reads less like a diplomatic schedule than like a hostage negotiation with four simultaneous crises. The four clusters: Iran, Taiwan, trade, and AI/technology. Each one alone could consume an entire summit. Together, they form something more interesting — a web of leverage so tangled that progress on any single issue almost certainly requires concessions on another.
+Trump is due in Beijing this week for a visit, and the agenda reads less like a diplomatic schedule than like a hostage negotiation with four simultaneous crises. The four clusters: Iran, Taiwan, trade, and AI/technology. Each one alone could consume an entire summit. Together, they form something more interesting — a web of leverage so tangled that progress on any single issue almost certainly requires concessions on another.
 
 China's economy is export-driven and sluggish. Instability in the Strait of Hormuz — driven by Middle East conflict — is disrupting shipping flows and inflating Chinese cost structures. Oil prices hurt. The US, meanwhile, has been throttling China's access to top-end semiconductor chips through export controls, while launching trade investigations and keeping tariff tools loaded and visible.
 
@@ -60,7 +60,7 @@ Think about what's actually happening. The US believes China has enough proximit
 
 This is not diplomacy. This is a multi-asset swap between adversaries who are too economically entangled to divorce but too strategically opposed to marry. So they negotiate.
 
-## 
+## Four Crises, One Table
 
 Four crises, two players, zero trust, and complete mutual dependency.
 

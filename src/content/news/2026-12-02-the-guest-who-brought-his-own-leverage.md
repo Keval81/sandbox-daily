@@ -74,7 +74,7 @@ approved_at: '2026-12-03T08:59:21.614Z'
 
 Kim Jong Un does not do pageantry. For more than a decade he slipped into China the way a teenager sneaks back into the house after curfew — quietly, by armoured train, the trip confirmed only after he'd already gone home. These were called "working visits," which is diplomatic language for "we'd rather you didn't notice."
 
-So when Beijing rolled out a brass orchestra, a military honour guard, and small children clutching bouquets at the Great Hall of the People on 2 December, something had changed. This wasn't Kim slipping in the back. This was the first full **state visit** by a North Korean leader to China since 1982 — a year when the man being honoured had not yet been born.
+So when Beijing rolled out a brass orchestra, a military honour guard, and small children clutching bouquets at the Great Hall of the People on 1 December, something had changed. This wasn't Kim slipping in the back. This was the first full **state visit** by a North Korean leader to China since 1982 — a year when the man being honoured had not yet been born.
 
 ## What Actually Happened
 
@@ -82,15 +82,15 @@ Strip away the ceremony and the facts are simple. Kim and Xi Jinping met, shook 
 
 This follows Xi's own state visit to Pyongyang in June. So the two men have now formally called on each other within six months — the diplomatic equivalent of upgrading from "we text sometimes" to "we're putting it on Instagram."
 
-There was one small tell that old habits die hard. During the visit, police turned up at foreign media offices, including the BBC, and politely asked journalists not to film the motorcade or the train — or, failing that, to simply leave their office for a while. You can give a man a brass band and a red carpet, and he will still ask you to please stop looking at his train.
+There was one small tell that old habits die hard. Old habits still showed: Kim arrived by armoured train. You can give a man a brass band and a red carpet, and he will still arrive on a train.
 
 ## The Card Nobody Else Is Holding
 
 Here is what makes the upgrade interesting, and it has almost nothing to do with North Korea.
 
-Later this month, Xi is scheduled to meet Donald Trump in Florida. And Trump has said, openly and repeatedly, that he wants a meeting with Kim. He tried to get one at the Apec summit in Shenzhen last month; it didn't happen. Trump wants the North Korean leader the way a collector wants the one stamp missing from the book.
+Later this month, Xi is scheduled to meet Donald Trump in Florida. And Trump has said, openly and repeatedly, that he wants a meeting with Kim. He has not got one yet. Trump wants the North Korean leader the way a collector wants the one stamp missing from the book.
 
-Xi has just spent three days demonstrating, on live television, that he is the man Kim will cross a border to see. The timing is not an accident. Weeks before sitting across from Trump, Xi has publicly established himself as the owner of the relationship Trump cannot buy, charm, or tweet his way into.
+Xi has just spent two days demonstrating, on live television, that he is the man Kim will cross a border to see. In this paper's reading, the timing is not an accident. Weeks before sitting across from Trump, Xi has publicly established himself as the owner of the relationship Trump cannot buy, charm, or tweet his way into.
 
 That's the whole move. A state visit is a photograph, and the photograph says: *I have access to the person you want. You do not.*
 
@@ -102,7 +102,7 @@ Last year, trade between the two countries ran to $2.7 billion. Of that, $2.3 bi
 
 Think of it like a houseplant. North Korea is a plant sealed inside a glass box by sanctions — cut off from sunlight, water, the outside world. China is the one gardener with a key to the box.
 
-And last month, that hand got a bigger door. The New Yalu River Bridge finally opened after more than ten years of delay, and it's set to become the main land route for goods crossing between the two countries. A decade late is roughly on schedule for a bridge that connects a command economy to a country allergic to being watched, but it's open now, and it means the pipeline just widened.
+And in October, that hand got a bigger door. The New Yalu River Bridge finally opened on 15 October after more than ten years of delay, and it's set to become the main land route for goods crossing between the two countries. A decade late is roughly on schedule for a bridge that connects a command economy to a country allergic to being watched, but it's open now, and it means the pipeline just widened.
 
 So when Xi walks into Florida, he isn't carrying a vague claim of influence over Pyongyang. He's carrying the grocery bill. He is, functionally, the reason Kim's lights stay on.
 

@@ -49,7 +49,7 @@ The worst career move in boxing isn't losing to a great fighter. It's winning th
 
 ## Three Doors, One Clock
 
-David Benavidez has a problem most fighters would kill for: too many options. The super-middleweight champion, who also holds light-heavyweight world-level status, now sits at a crossroads with three paths forward. He can fight Dmitry Bivol at light-heavyweight — the natural next step on a divisional ladder he's already climbing. He can fight Jai Opetaia around cruiserweight territory — a logical proving ground for upper-weight legitimacy. Or he can jump straight to Oleksandr Usyk at heavyweight.
+David Benavidez has a problem most fighters would kill for: too many options. The WBC light-heavyweight champion, who on 2 May stopped Gilberto Ramirez to add the WBA and WBO cruiserweight titles, now sits at a crossroads with three paths forward. He can fight Dmitry Bivol at light-heavyweight — the sensible fight in a division where he already holds the WBC title. He can fight Jai Opetaia at cruiserweight, where Benavidez now holds the WBA and WBO belts. Or he can jump straight to Oleksandr Usyk at heavyweight.
 
 Roy Jones Jr, a man who knows something about fighting across weight classes, has weighed in with advice that sounds reckless until you think about it for more than thirty seconds: **take the Usyk fight now**. Not later. Not after proving something at cruiserweight. Now.
 
@@ -91,7 +91,7 @@ The Bivol fight, meanwhile, aligns more naturally with Benavidez's proven divisi
 
 ## Fortune Favours the Impatient
 
-A win over Usyk would permanently change Benavidez's career standing. That's not hyperbole dressed up as analysis — it's a straightforward description of what happens when a super-middleweight champion beats one of the best heavyweights of the era. The historical angle alone would echo for decades.
+A win over Usyk would permanently change Benavidez's career standing. That's not hyperbole dressed up as analysis — it's a straightforward description of what happens when a light-heavyweight and cruiserweight champion beats one of the best heavyweights of the era. The historical angle alone would echo for decades.
 
 But Jones's deeper insight is that **even attempting it** elevates Benavidez's ambition profile. The fight itself — win or lose — places him in a narrative category that the Opetaia fight simply cannot access. You don't get to tell your grandchildren about the time you prudently managed your risk profile. You tell them about the time you walked into the ring against a man who outweighed your natural division by the equivalent of a small Labrador and had a ring IQ that made professors feel inadequate.
 

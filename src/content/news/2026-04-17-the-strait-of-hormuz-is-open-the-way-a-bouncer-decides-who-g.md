@@ -48,7 +48,7 @@ Think about the difference between a public road and a private toll road. On a p
 
 Before this crisis, the Strait of Hormuz operated under international maritime law — ships transited freely under long-established rules. What Iran has done is insert itself as the gatekeeper. "Completely open" now comes with conditions — a designated route, a permission requirement, and a temporal limit that expires when the ceasefire does. The strait hasn't been reopened. It's been *rebranded* — from an international waterway to an Iranian concession.
 
-This is why Emmanuel Macron, in a virtual meeting with around 40 countries, co-chaired with UK Prime Minister Keir Starmer and with participation from Germany's Friedrich Merz and Italy's Giorgia Meloni, demanded "full, immediate and unconditional reopening" of the strait. He specifically called for restoration of previous free-passage conditions and — in language that could not be more pointed — "no tolls, no restrictions, and no attempt to privatise or politically control the route."
+This is why Emmanuel Macron, at a Paris meeting of some 50 countries and organisations, co-hosted with UK Prime Minister Keir Starmer and attended in person by Germany's Friedrich Merz and Italy's Giorgia Meloni, demanded "full, immediate and unconditional reopening" of the strait. He specifically called for restoration of previous free-passage conditions and — in language that could not be more pointed — "no tolls, no restrictions, and no attempt to privatise or politically control the route."
 
 Macron understands, even if the headlines don't always reflect it, that this is not a crisis about whether ships can physically move through water. It's about who holds the key.
 

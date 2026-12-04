@@ -108,7 +108,7 @@ The single-dish strategy, in short, worked. Which makes what happens next a genu
 
 River is about to stop being a one-product company. Two more models arrive from 2027, and the reason is refreshingly blunt. "I don't have capacity to do one more model today in my current factory," Mani says.
 
-So they're building a bigger kitchen. The current plant on the edge of Bengaluru tops out near 10,000 vehicles a month even after upgrades, and it should hit full utilisation by early 2027. A new factory begins construction within two months of a site being chosen, with its first phase due by mid-2027. The ambition is staggering: planned annual capacity of 700,000 to 800,000 vehicles, against roughly 120,000 today. The first phase alone aims to produce the equivalent of 58,000 to 67,000 a month — ten times the current run rate.
+So they're building a bigger kitchen. The current plant on the edge of Bengaluru tops out near 10,000 vehicles a month even after upgrades, and it should hit full utilisation by early 2027. A new factory begins construction within two months of a site being chosen, with its first phase due by mid-2027. The ambition is staggering: planned annual capacity of 700,000 to 800,000 vehicles, against roughly 120,000 today — about 58,000 to 67,000 a month at full capacity, ten times the current run rate.
 
 That's the whole bet in one sentence. The company earned its money doing one thing brilliantly, and it's spending that money to do three things at once, in a factory it hasn't built yet. The discipline that made River is precisely the discipline it's now abandoning.
 

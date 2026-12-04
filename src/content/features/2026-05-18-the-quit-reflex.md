@@ -45,19 +45,19 @@ approved_at: '2026-05-18T19:44:38.654Z'
 
 Ten minutes. That's all it took.
 
-Researchers from Oxford, MIT, UCLA, and Carnegie Mellon gave people AI assistance for mathematical reasoning and reading comprehension tasks, then took it away. The people who'd spent just ten minutes with AI help didn't merely perform worse than those who'd never used it — they were more likely to **give up entirely**. Not struggle. Not slow down. Quit.
+Researchers from Oxford, MIT, UCLA, and Carnegie Mellon gave people AI assistance for mathematical reasoning and reading comprehension tasks, then took it away. The people who'd spent just ten minutes with AI help didn't merely perform worse than those who'd never used it — they were more likely to **give up**. In the first fractions experiment, the AI group skipped 20% of the unassisted problems, against 11% for the control group.
 
 We've spent years worrying that AI would get things wrong. The more interesting problem is what happens when it gets things right.
 
 ## What Actually Happened
 
-The study is straightforward. Participants worked through tasks — maths, reading comprehension — some with AI assistance, some without. When the AI was removed, the assisted group didn't just lose their edge. They fell *below* the baseline of people who'd never touched the tool. Worse performance. Higher quit rates. After ten minutes.
+The study is straightforward. Participants worked through tasks — maths, reading comprehension — some with AI assistance, some without. When the AI was removed, the assisted group didn't just lose their edge. They fell *below* the baseline of people who'd never touched the tool. Worse performance. Higher skip rates. After ten minutes.
 
 The researchers describe two distinct effects: reduced persistence and impaired unassisted performance.
 
-Grace Liu, a co-author of the study, framed this through a concept from cognitive science called "desirable difficulties" — the idea that struggle during learning isn't a flaw in the process. It *is* the process. Difficulty creates stronger long-term retention and understanding. Remove the difficulty, and you don't get easier learning. You get less learning.
+The cognitive-science concept of "desirable difficulties" helps explain why this matters — the idea that struggle during learning isn't a flaw in the process. It *is* the process. Difficulty creates stronger long-term retention and understanding. Remove the difficulty, and you don't get easier learning. You get less learning.
 
-Liu was careful to avoid catastrophic language about civilisational collapse. She called it "a real signal, especially in learning contexts," one that should change how intentionally AI tools are designed and deployed. Fair enough. But a signal that people quit faster after brief exposure to effortless answers is, at minimum, a signal worth taking seriously.
+Grace Liu, the study's lead author, was careful to avoid catastrophic language. She has said the effect is subtler than AI making people dumber, and that how significant it is at scale and across contexts needs more research. Fair enough. But a result showing people skip more after brief exposure to effortless answers is, at minimum, worth taking seriously.
 
 ## The Calculator Objection (And Why It's Wrong This Time)
 
@@ -75,7 +75,7 @@ Cognitive offloading into tools has a long history. Writing, books, calculators,
 
 ## The Boiling Frog Problem
 
-The study uses a "boiling frog" metaphor — the idea that these cognitive effects are gradual and cumulative, not sudden and dramatic. Nobody wakes up one morning unable to think. It's more like this:
+Think of the boiling frog: the effects are gradual and cumulative, not sudden and dramatic. Nobody wakes up one morning unable to think. It's more like this:
 
 You use AI for a maths problem because you're busy. Then for reading comprehension because it's boring. Then for anything requiring sustained focus because, well, the AI is right there and it's so much *faster*. Each individual instance is trivial. The cumulative effect is that you've slowly, imperceptibly, trained yourself to bail at the first sign of mental friction.
 
@@ -89,7 +89,7 @@ Here's what makes the quit-rate finding more alarming than the performance drop.
 
 If AI trains people to abandon a maths problem after thirty seconds of frustration because the answer is one tab away, that habit doesn't magically confine itself to maths homework. Persistence is general-purpose. Full stop. The same mental muscle fires whether you're debugging code, working through a disagreement with a colleague, or trying to understand a complex policy that affects your life. You either have the habit of pushing through difficulty or you have the habit of reaching for the shortcut.
 
-The study saw this after ten minutes. Ten minutes of AI-assisted problem-solving was enough to measurably increase quit rates on subsequent unaided tasks. Liu is right to avoid apocalyptic framing. This isn't a story about civilisation ending. It's a story about a slow, invisible tax on the capacity to do hard things — and about the fact that the tax starts accruing faster than anyone expected.
+The study saw this after ten minutes. Ten minutes of AI-assisted problem-solving was enough to measurably increase skip rates on subsequent unaided tasks. Liu is right to avoid apocalyptic framing. This isn't a story about civilisation ending. It's a story about a slow, invisible tax on the capacity to do hard things — and about the fact that the tax starts accruing faster than anyone expected.
 
 ## The Sharpest Version of the Problem
 
@@ -97,6 +97,6 @@ The most dangerous technology isn't the one that fails. It's the one that succee
 
 Every previous cognitive tool left a gap between the tool's output and a finished thought. That gap — annoying, inefficient, sometimes painful — was where the thinking happened. AI is the first tool sophisticated enough to close that gap almost entirely. And the Oxford-MIT-UCLA-Carnegie Mellon research suggests that when you close the gap, you don't free people to think about higher things. You erode their willingness to think at all.
 
-The fix isn't to ban AI. That ship has sailed, hit an iceberg, and been turned into a Netflix documentary. The fix, as Liu suggests, is to be ruthlessly intentional about *when* and *how* AI tools are deployed — particularly in learning contexts, particularly before foundational mastery is established. The struggle isn't the obstacle to learning. The struggle is the learning. Eliminate it, and you haven't made education easier. You've made it empty.
+The fix isn't to ban AI. That ship has sailed, hit an iceberg, and been turned into a Netflix documentary. The fix is to be ruthlessly intentional about *when* and *how* AI tools are deployed — particularly in learning contexts, particularly before foundational mastery is established. The struggle isn't the obstacle to learning. The struggle is the learning. Eliminate it, and you haven't made education easier. You've made it empty.
 
 A generation that can get any answer in seconds but quits the moment a problem resists easy solution hasn't been empowered. It's been defanged.

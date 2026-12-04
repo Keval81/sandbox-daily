@@ -1,5 +1,5 @@
 ---
-title: 'Seven Years to Find Them, Four Days to Bury Them'
+title: 'Eight Years to Find Them, Four Days to Bury Them'
 slug: seven-years-to-find-them-four-days-to-bury-them
 date: 2026-06-11T00:00:00.000Z
 word_count: 1194
@@ -42,7 +42,7 @@ status: published
 approved_at: '2026-06-11T08:06:23.937Z'
 ---
 
-# Seven Years to Find Them, Four Days to Bury Them
+# Eight Years to Find Them, Four Days to Bury Them
 
 We found the Tapanuli orangutan in 2017. By late 2025, a single storm had killed off 7% of them in roughly the time it takes to get over a bad cold.
 
@@ -54,7 +54,7 @@ In late November 2025, Cyclone Senyar hit Sumatra. It killed more than 1,000 peo
 
 Conservationists first sensed something was wrong the way you sense an empty house — orangutan sightings simply dissipated after the storm. Then the carcasses turned up. A humanitarian worker named Deckey Chandra found one suspected Tapanuli orangutan in the village of Pulo Pakkat in central Tapanuli, semi-buried in mud and logs. He described the feeding ground there as having become "their graveyard."
 
-A study published this week put the toll at roughly 58. The author, Professor Erik Meijaard, had estimated about 35 back in December. That he had to revise the number upward by two-thirds tells you everything about how badly we understand what just happened. And 58 is the *conservative* figure — it leaves out the slower deaths to come from smashed canopy and the food that's no longer there.
+A study published this week put the central estimate at roughly 58, within a range of 18 to 120. The author, Professor Erik Meijaard, had estimated about 35 back in December. That he had to revise the number upward by two-thirds tells you everything about how badly we understand what just happened. And 58 is a central estimate, not a ceiling — it leaves out the slower deaths to come from smashed canopy and the food that's no longer there.
 
 ## The Math Nobody Wants to Do
 
@@ -64,7 +64,7 @@ Senyar caused a 7% loss. In four days. That is seven times the annual rate that 
 
 So let's be honest about what conservation has been doing. For years the entire enterprise has been organized around fighting slow killers: mining, oil palm plantations, hydropower dams. These are real threats, and the people fighting them are not fools. But they are all *chronic* threats — the kind that nibble. You can lobby against a nibble. You can hold a meeting about a nibble. You can commission a ten-year impact assessment about a nibble.
 
-What you cannot do is hold a meeting about a cyclone. And that is the uncomfortable insight here: **the conservation playbook is built almost entirely for diseases of attrition, while the thing that just did seven years of damage in four days isn't even on the actuarial table.** Meijaard, looking at the photos, noted the flesh had been "ripped off the face" of one animal. He pointed out that violent landslides leave even powerful apes "helpless." A 200-pound ape that can bend steel is no match for a hillside coming down on it. Neither is a spreadsheet of mining permits.
+What you cannot do is hold a meeting about a cyclone. And that is the uncomfortable insight here: **the conservation playbook is built almost entirely for diseases of attrition, while the thing that just did seven years of damage in four days isn't even on the actuarial table.** Meijaard, looking at the photos, noted the flesh had been "ripped off the face" of one animal. He pointed out that violent landslides leave even powerful apes "helpless." A powerful ape is no match for a hillside coming down on it. Neither is a spreadsheet of mining permits.
 
 ## Think of It Like a Hospital
 
@@ -92,4 +92,4 @@ The authors of the study used a phrase that should be impossible to write about 
 
 The lesson isn't that fighting mining and palm oil was wrong. It's that it was never enough, because it was always aimed at the wrong tempo of threat. We built a defense against the slow bleed and got blindsided by the heart attack. As long as conservation keeps treating acute climate shocks as background noise rather than the main event, it will keep showing up to count carcasses after the fact, revising the number upward, and calling it research.
 
-The Tapanuli orangutan took millions of years to become its own species and humans seven years to name it. The cyclone needed four days to start the ending. If we let that be the whole story, we won't have lost a species to ignorance. We'll have lost it to a strategy that was busy guarding the wrong door.
+The Tapanuli orangutan took millions of years to become its own species and humans until 2017 to name it. The cyclone needed four days to start the ending. If we let that be the whole story, we won't have lost a species to ignorance. We'll have lost it to a strategy that was busy guarding the wrong door.

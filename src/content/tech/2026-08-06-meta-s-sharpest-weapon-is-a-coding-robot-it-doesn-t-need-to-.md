@@ -83,15 +83,15 @@ This week Meta released **Muse Code**, a coding agent you run in your terminal �
 
 Mark Zuckerberg, Meta's CEO, announced it in a social media post on Wednesday. He said the agent can handle "complete software engineering tasks across large repos" — meaning it can go off and do "planning changes, writing code, validating the results" on its own. The product is in beta, which is the polite industry word for "works, mostly, probably."
 
-Muse Code runs on **Muse Spark**, a coding model Meta had already released. It walks straight into a fight with two established rivals: OpenAI's Codex and Anthropic's Claude Code. Those two products are, for their makers, not side projects. They are core revenue.
+Muse Code runs on **Muse Spark 1.2**, a coding-focused update to Meta's Muse Spark model, released the same day. It walks straight into a fight with two established rivals: OpenAI's Codex and Anthropic's Claude Code. Those two products are, for their makers, not side projects. They are core revenue.
 
 Hold that thought. It is the entire story.
 
 ## The Part Everyone Will Miss
 
-Meta is not claiming Muse Code is smarter. Read the pitch. Alexandr Wang, who leads Meta Superintelligence Labs, put the whole strategy in one sentence: "We think that for a lot of workflows and a lot of use cases, this can be an incredibly good option, especially from a cost perspective."
+Meta is not claiming Muse Code is smarter. Read the pitch. Alexandr Wang, who leads Meta Superintelligence Labs, told CNBC that Meta is trying to differentiate Muse Code by making it more affordable than Claude or Codex.
 
-Notice what is missing. Not "the best." Not "the most capable." Cost. Meta is competing on the price tag, and it is doing so on purpose.
+Notice what is missing: a claim to be the best. The pitch is cost. Meta is competing on the price tag, and it is doing so on purpose.
 
 Here is why that should terrify the two companies it is aiming at. OpenAI and Anthropic have to make money from their coding agents. Meta doesn't. Meta's money has always come from advertising — its whole historical use of artificial intelligence was to prop up the ad business. So when Meta charges into a market where its competitors need a profit, it arrives carrying a balance sheet built by an entirely different machine. It can afford to make coding agents cheap the way a casino can afford to give you free drinks. The drinks were never the business.
 
@@ -111,7 +111,7 @@ The flashy feature of Muse Code is how it handles big jobs. In Zuckerberg's word
 
 Translate that. A **worktree** is a separate copy of your code, so that two people — or two robots — can work at the same time without editing the same file and stepping on each other. A **collision** is what happens when they do step on each other: two changes fight, and something breaks. So Muse Code spins up several sub-robots, each in its own private sandbox, each building a different feature at once, none of them touching the original you were working on.
 
-The demo — six game features built at the same time, no collisions — sounds impressive. It is also worth saying clearly: Meta showed no independent verification, no benchmarks, and no outside test of that claim. "Six features, no collisions" is a sentence from the company that made the thing. In software, "no collisions" is roughly the confidence level of a man assembling flat-pack furniture who has just announced there were no leftover screws.
+The demo — six game features built at the same time, no collisions — sounds impressive. It is also worth saying clearly: Meta offered no independent verification of that claim. "Six features, no collisions" is a sentence from the company that made the thing. In software, "no collisions" is roughly the confidence level of a man assembling flat-pack furniture who has just announced there were no leftover screws.
 
 ## The Trick Developers Already Do at 2 a.m.
 
@@ -121,14 +121,14 @@ So Meta's genuine contribution isn't the idea. It's the automation of a workflow
 
 Which fits the pattern exactly. You don't need to invent the future to commoditize it. You need to take whatever the leaders charge for, make it standard, make it cheap, and let their pricing power quietly drain away.
 
-Muse Code did not arrive alone, either. Back in June, Meta pushed into the enterprise market with an agent built for customer service and support. Put the pieces together and the shape is clear: Meta wants to own not just the brain but the whole working body of AI at work — a model it made, wrapped in a harness it made, aimed at markets other companies were counting on to pay their bills.
+Muse Code did not arrive alone, either. It follows Muse Spark 1.1 in July and the original Muse Spark in April. Put the pieces together and the shape is clear: Meta wants to own not just the brain but the whole working body of AI at work — a model it made, wrapped in a harness it made, aimed at markets other companies were counting on to pay their bills.
 
 ## What This Really Is
 
 Strip away the launch-day noise and one thing is true and one thing is unknown.
 
-The unknown: whether Muse Code is any good. Meta disclosed no pricing, no benchmark scores, no limits on how large a code base it can chew through, nothing on which programming languages it supports or when businesses can buy it. On the questions an engineer would actually ask, the announcement is a beautifully wrapped empty box.
+The unknown: whether Muse Code is any good. Meta's launch post shows benchmark comparisons only as charts, with no numbers in the text, and does not say which programming languages Muse Code supports. Pricing is pay-as-you-go, with a "contributor tier" that SiliconANGLE reports is "more than 10-times cheaper" than other tiers — in exchange for letting Meta see how the tool is used. On the questions an engineer would actually ask, the announcement is a half-empty box.
 
 The true thing is the strategy, and it doesn't depend on the box being full. Meta isn't trying to build a better coding robot. It is trying to make "coding robot" a category nobody can charge much for — the same trick it pulled with Llama, now aimed one floor up, at the tool developers live in all day.
 
-You don't beat a rival by out-inventing them when you can simply make their best product something people expect to get for pocket change. Meta isn't entering the coding-agent race. It's trying to burn down the tollbooth. And the frightening part, for OpenAI and Anthropic, is that Meta gets paid whether or not it ever wins.
+You don't beat a rival by out-inventing them when you can simply make their best product something people expect to get for pocket change. Meta isn't entering the coding-agent race. It's trying to burn down the tollbooth. And the frightening part, for OpenAI and Anthropic, is that, on our reading, Meta can afford to lose.

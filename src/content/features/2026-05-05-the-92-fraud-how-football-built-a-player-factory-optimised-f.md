@@ -48,7 +48,7 @@ approved_at: '2026-05-05T16:14:25.943Z'
 
 # The 92% Fraud: How Football Built a Player Factory Optimised for Spreadsheets, Not Wins
 
-A midfielder who completes 92% of his passes sounds like a metronome of precision. He sounds like the kind of player you build a team around. He sounds, in the language of the transfer market, *expensive*. But Kevin De Bruyne has effectively said what anyone watching with their eyes already knew: high pass completion alone can be meaningless if the passes are harmless. The stat that was supposed to measure quality is now manufacturing a new species of footballer. One who is built to be sold, not to win.
+Take a hypothetical midfielder who completes 92% of his passes. He sounds like a metronome of precision. He sounds like the kind of player you build a team around. He sounds, in the language of the transfer market, *expensive*. But Kevin De Bruyne has effectively said what anyone watching with their eyes already knew: high pass completion alone can be meaningless if the passes are harmless. The stat that was supposed to measure quality is now manufacturing a new species of footballer. One who is built to be sold, not to win.
 
 ## The Safe Pass Industrial Complex
 
@@ -84,7 +84,7 @@ The metrics that serious clubs now pursue read like a graduate seminar: line-bre
 
 Modern scouting increasingly combines video, event data, tracking data, and predictive modelling. At the elite level, the picture is richer, more contextual, and vastly more honest than the public discourse suggests.
 
-But here's the catch. The public discourse is where agents operate. It's where fan pressure builds. It's where mid-table clubs with smaller analytics budgets make decisions. And it's where a 23-year-old midfielder with a 93% pass completion rate and a highlight reel of progressive passes — accumulated in a role specifically designed to produce those numbers — gets a €20 million price tag attached to his name.
+But here's the catch. The public discourse is where agents operate. It's where fan pressure builds. It's where mid-table clubs with smaller analytics budgets make decisions. And it's where a hypothetical 23-year-old midfielder with a 93% pass completion rate and a highlight reel of progressive passes — accumulated in a role specifically designed to produce those numbers — gets a €20 million price tag attached to his name.
 
 A player who attempts hard, vertical, defence-splitting passes may have lower raw completion but superior value creation. Data, done properly, can reveal whether a "brave" player is actually productive or just chaotic. But data done lazily — or data done cynically — rewards the safe and punishes the ambitious.
 

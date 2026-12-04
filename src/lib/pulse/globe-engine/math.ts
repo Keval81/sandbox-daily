@@ -102,7 +102,7 @@ export const projectVec = (
   return [cx + vx * r, cy - vy * r, vz];
 };
 
-/** How long the photographic terrain takes to fade in over the flat stand-in. */
+/** How long the inked terrain takes to fade in over the flat stand-in. */
 export const TERRAIN_FADE_MS = 400;
 
 /**
@@ -118,4 +118,29 @@ export const terrainFade = (now: number, arrivedAt: number | null): number => {
   if (arrivedAt === null) return 0;
   const t = (now - arrivedAt) / TERRAIN_FADE_MS;
   return t <= 0 ? 0 : t >= 1 ? 1 : t;
+};
+
+/** The globe turns like a desk globe: round its own axis (yaw) and tipped
+ *  toward or away from the reader (pitch). It never rolls, so north stays up. */
+export const MAX_PITCH = 1.05;
+const FOCUS_LIFT = 0.18;
+
+export const clampPitch = (pitch: number): number =>
+  Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch));
+
+export const turntable = (yaw: number, pitch: number): Quat =>
+  qnorm(qmul(qaxis(1, 0, 0, pitch), qaxis(0, 1, 0, yaw)));
+
+/** Yaw and pitch that bring a place to face the reader, slightly above centre. */
+export const aimAt = (lat: number, lon: number): { yaw: number; pitch: number } => ({
+  yaw: -Math.PI / 2 - lon * DEG,
+  pitch: clampPitch(lat * DEG - FOCUS_LIFT),
+});
+
+/** Signed shortest turn from one yaw to another. */
+export const yawDelta = (from: number, to: number): number => {
+  const d = (to - from) % (2 * Math.PI);
+  if (d > Math.PI) return d - 2 * Math.PI;
+  if (d < -Math.PI) return d + 2 * Math.PI;
+  return d;
 };

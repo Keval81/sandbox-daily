@@ -32,9 +32,9 @@ Every four years, like clockwork, Bitcoin kneels before the same altar. The cong
 
 Bitcoin has tagged its 200-week moving average, sitting at roughly $61,800. Right on it.
 
-Benjamin Cowen, a crypto analyst, put it with the kind of gravity usually reserved for papal encyclicals: "Bitcoin has tagged the 200-week moving average. This is in fact our date with destiny."
+Benjamin Cowen, a crypto analyst, calls it, with the kind of gravity usually reserved for papal encyclicals, Bitcoin's "date with destiny."
 
-He means it almost literally. According to Cowen, about every four years Bitcoin follows the same cascading pattern — it loses the 50-week moving average, then the 100-week, then finally tests the 200-week. A staircase down to the moment of truth. The pattern has repeated with enough regularity that calling it a "cycle" feels generous. It's closer to a liturgical calendar.
+He means it almost literally. According to Cowen, the 200-week average has marked major lows in every bear-market cycle, and this year's pattern closely tracks 2018. The pattern has repeated with enough regularity that calling it a "cycle" feels generous. It's closer to a liturgical calendar.
 
 ## The Part Where a Central Bank in Tokyo Threatens Your Portfolio
 
@@ -52,11 +52,11 @@ To understand why the 200-week moving average commands such religious devotion, 
 
 Imagine Bitcoin's price history as a person who goes to the gym with incredible enthusiasm every four years, gets absolutely ripped, then spends the next three years on the couch eating pizza. The 200-week moving average is the moment they look in the mirror and decide whether this is the rock-bottom that sends them back to the gym, or whether there's another pint of ice cream in the freezer.
 
-Cowen's base case goes like this: Bitcoin likely sets a low in June, holds the 200-week moving average for the rest of the month, then produces a counter-trend rally going into July or August. As he puts it: "If Bitcoin holds the 200-week moving average for the rest of June, then you'll likely see some type of counter-trend rally going into early July."
+Cowen's base case goes like this: Bitcoin likely sets a low in June, then recovers into July before a final decline in the fourth quarter.
 
-But — and this is the but that separates analysis from cheerleading — he doesn't call this a definitive bottom. Not even close. He warns that Bitcoin could still wick or close below the 200-week moving average before forming a true cycle low. "There's still some time left in the current window of weakness," he says, with the measured enthusiasm of a doctor telling you the test results are "not terrible."
+But — and this is the but that separates analysis from cheerleading — he doesn't call this a definitive bottom. Not even close. He warns that Bitcoin could still wick or close below the 200-week moving average before forming a true cycle low. He says there is still time left in the current window of weakness, with the measured enthusiasm of a doctor telling you the test results are "not terrible."
 
-His alternative case is darker. A sharper capitulation event could produce an earlier true low, with October becoming a higher low rather than the absolute bottom. Previous cycles, he notes, saw further weakness later in the year, including Q4 capitulation phases.
+His warning is darker: 2018 and 2022 both had convincing June lows before a much worse Q4 drop.
 
 Below the 200-week line, Cowen identifies a lower support zone around $54,000, where the 300-week moving average and realized price roughly converge. If $61,800 is the floor of the apartment, $54,000 is the basement. You'd rather not visit, but it's good to know it exists.
 
@@ -64,7 +64,7 @@ Below the 200-week line, Cowen identifies a lower support zone around $54,000, w
 
 The seductive danger of cycle analysis is that it flatters our pattern-recognition instincts while demanding very little predictive precision. Saying "about every four years Bitcoin has a date with destiny" is true in the way that saying "about every four years there's a Summer Olympics" is true — it tells you when to show up but nothing about who wins.
 
-Cowen's analysis is built on technical analysis and cycle comparison. It does not draw on on-chain metrics or institutional flow data. This isn't a criticism — it's a boundary condition. He's reading the chart, not the blockchain's diary. And "the reason why Bitcoin might not have a final bottom in June," Cowen explains, "is because oftentimes in the second half of the year the stock market gets a correction." Bitcoin's destiny, it turns out, has a chaperone, and that chaperone is the S&P 500.
+Cowen's analysis is built on technical analysis and cycle comparison. It does not draw on on-chain metrics or institutional flow data. This isn't a criticism — it's a boundary condition. He's reading the chart, not the blockchain's diary. And the reason Bitcoin might not have its final bottom in June, Cowen explains, is that the stock market often gets a correction in the second half of the year. Bitcoin's destiny, it turns out, has a chaperone, and that chaperone is the S&P 500.
 
 This is the part that should make Bitcoin maximalists slightly uncomfortable. The asset that was built to be uncorrelated to traditional finance keeps taking its cues from traditional finance. The four-year cycle isn't operating in a vacuum. It's operating inside a global liquidity environment where a central banker in Tokyo can, theoretically, kick the legs out from under an asset class that prides itself on having no legs to kick.
 
@@ -72,7 +72,7 @@ This is the part that should make Bitcoin maximalists slightly uncomfortable. Th
 
 The 200-week moving average is not magic. It is an average. It tells you where the price has been, calculated in a way that smooths out noise. That it has historically coincided with cycle lows is genuinely notable. That people treat it as a force field capable of repelling further downside is genuinely dangerous.
 
-Cowen, to his credit, threads this needle. He gives a base case (June low, summer rally) and an alternative (deeper pain, Q4 weakness), names a plausible macro catalyst (Bank of Japan), identifies a lower support level ($54,000) — and resists the urge to declare victory at a line on a chart.
+Cowen, to his credit, threads this needle. He gives a base case (June low, summer rally) and a warning (deeper pain, Q4 weakness), names a plausible macro catalyst (Bank of Japan), identifies a lower support level ($54,000) — and resists the urge to declare victory at a line on a chart.
 
 **The honest position is this:** Bitcoin is sitting on a level that has mattered before, during a window when a macro event could make it matter differently, in a cycle that rhymes with previous ones but has never been obligated to repeat them. The four-year faithful will see confirmation. The skeptics will see coincidence. And the Bank of Japan will do whatever the Bank of Japan was going to do anyway, blissfully indifferent to the destiny of a 200-week moving average.
 
