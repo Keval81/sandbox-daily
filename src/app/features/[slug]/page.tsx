@@ -47,14 +47,14 @@ export default async function FeaturesArticlePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildArticleJsonLd(article)) }}
       />
-      <section className={`${config.bg} ${config.text} py-20 px-6`}>
+      <section className="article-head bg-cream text-ink px-5 pt-24 pb-10 md:px-6 md:pt-28 md:pb-14">
         <div className="mx-auto max-w-[1440px]">
           <span className="font-mono text-meta-sm uppercase tracking-mono-wide opacity-70">
             {article.subjectName
               ? "BRILLIANT MINDS · SPOTLIGHT SERIES"
               : config.label}
           </span>
-          <h1 className="font-display text-4xl font-black leading-headline mt-4 md:text-6xl max-w-4xl">
+          <h1 className="font-display text-[2rem] font-black leading-headline mt-3 md:text-6xl max-w-4xl">
             {article.subjectName && (
               <span className="block font-display text-2xl md:text-4xl font-bold opacity-80 mb-3">
                 Spotlight: {article.subjectName}
