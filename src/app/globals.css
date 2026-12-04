@@ -91,10 +91,10 @@
   --text-body--line-height: 1.8;
   --text-body-lg: 19px;
   --text-body-lg--line-height: 1.8;
-  --text-meta: 11px;
+  --text-meta: 12px;
   --text-meta--line-height: 1.4;
   --text-meta--letter-spacing: 0.15em;
-  --text-meta-sm: 9px;
+  --text-meta-sm: 12px;
   --text-meta-sm--line-height: 1.4;
   --text-meta-sm--letter-spacing: 0.25em;
 
@@ -1693,3 +1693,178 @@ body:has(.night-hero) > main#main-content {
   color: var(--color-cream);
 }
 .pulse-share:hover { background: var(--color-ink); }
+
+
+/* =========================================================
+   Ledger (2026-12-04) — see DESIGN.md. One paper, one ink, one accent;
+   section identity is a tick and a kicker, never a fill.
+   ========================================================= */
+@utility font-display { font-family: var(--font-family-display); }
+@utility font-body { font-family: var(--font-family-body); }
+@utility font-mono { font-family: var(--font-family-mono); }
+
+.section-stack { background: var(--color-cream); color: var(--color-ink); }
+.section-banner {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border-top: 4px solid var(--color-orange);
+}
+.section-banner-inner {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 10px clamp(18px, 5vw, 56px) 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.section-banner-title {
+  font-family: var(--font-family-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+.section-banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  font-size: 12px;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.section-banner-link:hover { opacity: 1; }
+
+.section-list {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 28px clamp(18px, 5vw, 56px) 48px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+}
+.story-row {
+  display: block;
+  padding: 0 20px;
+  border-left: var(--border-hairline) solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+  color: var(--color-ink);
+}
+.story-row:first-child { padding-left: 0; border-left: 0; }
+.story-row:last-child { padding-right: 0; }
+.story-row-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 12px;
+  border: var(--border-hairline) solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+  overflow: hidden;
+}
+.story-row-text { display: block; }
+.story-row-title {
+  display: block;
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.story-row--first .story-row-title { font-weight: 900; font-size: 1.75rem; line-height: 1.1; }
+.story-row-standfirst {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-grey);
+}
+.story-row:hover .story-row-title,
+.story-row:focus-visible .story-row-title { opacity: 0.75; }
+
+.section-head { background: var(--color-cream); color: var(--color-ink); padding-top: 64px; }
+.section-head-intro {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 22px clamp(18px, 5vw, 56px) 26px;
+  border-bottom: 3px double color-mix(in srgb, var(--color-ink) 65%, transparent);
+}
+.section-head-tagline {
+  font-family: var(--font-family-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.15;
+}
+.section-head-standfirst { margin-top: 8px; max-width: 62ch; font-size: 1.0625rem; line-height: 1.55; color: var(--color-grey); }
+
+.article-head { border-bottom: 3px double color-mix(in srgb, var(--color-ink) 65%, transparent); }
+
+@media (max-width: 899px) {
+  /* Masthead: nameplate on one line, rail as one scrollable row, so the lead
+     headline lands on a phone's first screen. */
+  .masthead { padding-top: var(--space-2); }
+  .masthead-plate { padding: var(--space-2) 0 6px; }
+  .masthead-title { font-size: clamp(2rem, 10.4vw, 3.4rem); white-space: nowrap; }
+  .folio-row { padding: 6px 0; }
+  .folio-row-line { font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .masthead-rail {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    column-gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0;
+  }
+  .masthead-rail::-webkit-scrollbar { display: none; }
+  .masthead-rail-link { flex: none; min-height: 44px; font-size: 12px; }
+  .masthead-rail .theme-toggle { flex: none; align-self: center; min-height: 32px; }
+
+  /* Stories before the globe on a phone. */
+  .night-hero-body { grid-template-areas: "lead" "briefs" "plate"; }
+  .night-hero-planet { width: min(64vw, 340px); }
+  .night-hero-brief { min-height: 44px; }
+
+  .section-banner-title { font-size: min(3.25rem, 12.5vw); }
+  .section-banner-link-name { display: none; }
+  .plate-frame-caption { letter-spacing: 0.08em; white-space: nowrap; }
+  .section-list { display: block; padding-top: 18px; padding-bottom: 28px; }
+  .story-row {
+    display: grid;
+    grid-template-columns: 1fr 96px;
+    gap: 14px;
+    padding: 14px 0;
+    border-left: 0;
+    border-bottom: var(--border-hairline) solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    min-height: 44px;
+  }
+  .story-row:last-child { border-bottom: 0; }
+  .story-row-thumb { order: 2; aspect-ratio: 1; margin: 0; }
+  .story-row-title { font-size: 1.1875rem; }
+  .story-row--first { display: block; padding-top: 0; }
+  .story-row--first .story-row-thumb { aspect-ratio: 16 / 10; margin-bottom: 12px; }
+  .story-row--first .story-row-title { font-size: 1.5625rem; }
+  .section-head { padding-top: 56px; }
+}
+
+/* Ledger: no reader-facing label under 12px. */
+.night-hero-brief-tag,
+.night-hero-figure-caption,
+.night-hero-index-caption,
+.night-hero-index-count,
+.night-hero-index-label,
+.night-hero-kicker,
+.plate-frame-caption,
+.masthead-ear,
+.theme-toggle { font-size: 12px; }
+
+@media (max-width: 899px) {
+  /* 44px touch targets. */
+  .sd-nav a, .sd-nav button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+  .sd-nav button { justify-content: center; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .night-hero-index-row { min-height: 44px; }
+  .masthead-rail .theme-toggle { min-height: 44px; }
+}
