@@ -41,9 +41,9 @@ Young. Categorised as a prospect. Already framed as Britain's next great heavywe
 
 Here's what's fascinating about Itauma's position. He hasn't gatecrashed the title picture. He hasn't demanded a shot at anyone's belt. He hasn't done anything except fight — with composure, sharpness, authority, and a balance between aggression and control that apparently improves at a rate his peers find uncomfortable.
 
-Wardley, to his considerable credit, did something unusual recently. Rather than dismiss the hype around Itauma as premature media noise — the standard response to any young challenger — he effectively accepted it as justified. Not inflated. Not manufactured. *Justified.* It helps that the two are friends, which provides Wardley the most comfortable possible reason not to share a ring with Itauma any time soon. You don't fight your mates when there are belts to chase elsewhere — and nobody can call you afraid for it.
+Wardley, to his considerable credit, did something unusual. Rather than dismiss the hype around Itauma as premature media noise — the standard response to any young challenger — he called the constant pairing of their names "a credit to me and him". Asked about a fight, he said it was "Not any time soon". The two are stablemates under trainer Ben Davison, which gives Wardley the most comfortable possible reason not to share a ring with Itauma. You don't rush to fight your stablemate when there are belts to chase elsewhere — and nobody can call you afraid for it.
 
-When a fighter on the verge of a world title shot publicly validates the threat level of someone who isn't even in the title conversation yet, that tells you more than any knockout highlight could.
+When a fighter on the verge of a world title shot speaks this generously of someone who isn't even in the title conversation yet, that tells you more than any knockout highlight could.
 
 ## How Avoidance Actually Works in Boxing
 
@@ -53,9 +53,9 @@ Usyk, at 38, doesn't need to explain why he's not fighting a young prospect. He'
 
 Fury and Joshua have each other to talk about, which is convenient. As long as that superfight remains undone — and it remains undone — it serves as the perfect conversational shield. "Why would I fight Itauma when the biggest fight in British boxing history hasn't been made yet?" is a sentence that sounds responsible rather than evasive.
 
-Dubois has been exposed before. Fighting someone whose entire reputation is built on destructive performances and rapid improvement is approximately the last thing a fighter with known vulnerabilities wants to do.
+In this paper's view, Dubois, fresh from a fight in which he twice hit the canvas, has little appetite for someone whose entire reputation is built on destructive performances and rapid improvement.
 
-And Wardley? He's chasing the WBO belt — and his friend happens to be the division's most dangerous unmarked road. He has a clear, defensible path that doesn't require him to take the most dangerous fight available right now. His route makes sense. That's the point. *Everyone's* route makes sense.
+And Wardley? He's chasing the WBO belt — and his stablemate happens to be the division's most dangerous unmarked road. He has a clear, defensible path that doesn't require him to take the most dangerous fight available right now. His route makes sense. That's the point. *Everyone's* route makes sense.
 
 The genius of Itauma's position is that nobody needs to publicly refuse him. Nobody needs to say his name with fear. They just need to have a slightly better option available at all times — and in a division this crowded, there's always a slightly better option.
 
@@ -83,16 +83,16 @@ This creates an almost comic asymmetry. The established fighters are trying to s
 
 ## What Wardley's Honesty Actually Means
 
-The most revealing data point in this entire picture is Wardley's acceptance that the Itauma hype is real. Fighters don't do this. The standard playbook when asked about a rising threat is some variation of "He hasn't proven anything yet" or "Let him fight someone with a pulse first."
+The most revealing data point in this entire picture is how Wardley talks about the Itauma hype: as a credit rather than a nuisance. Fighters rarely do this. The standard playbook when asked about a rising threat is some variation of "He hasn't proven anything yet" or "Let him fight someone with a pulse first."
 
-Wardley broke protocol. He looked at the hype and said, essentially, *yes, that's about right.*
+Wardley broke protocol. He looked at the hype and called it a credit to both of them.
 
-Why would a fighter chasing a world title shot do this? The friendship offers one easy explanation — you're generous about people you like. But there's something else. He's already calculating that when their paths eventually cross, he wants to have been on record as respectful rather than dismissive. You don't lay groundwork for a "I always said he was special" narrative unless you think you might need it.
+Why would a fighter chasing a world title shot do this? Being stablemates offers one easy explanation — you're generous about people you work alongside. In this paper's view there may be something else: a wish to be on record as respectful rather than dismissive when their paths eventually cross.
 
 ## The Verdict
 
 Moses Itauma hasn't won a world title. He hasn't shared a ring with anyone whose name casual fans would recognise. He is, by every formal metric, just a prospect.
 
-But the division is already reorganising itself around him the way iron filings arrange themselves around a magnet — not consciously, not dramatically, but unmistakably. Usyk's selectivity, Fury and Joshua's endless dance, Dubois's known fragility, Wardley's honest deference — none of these are *about* Itauma. But all of them conveniently ensure he remains unfought.
+But the division is already reorganising itself around him the way iron filings arrange themselves around a magnet — not consciously, not dramatically, but unmistakably. Usyk's selectivity, Fury and Joshua's endless dance, Dubois's freshly won belt, Wardley's generosity — none of these are *about* Itauma. But all of them conveniently ensure he remains unfought.
 
 **The heavyweight division doesn't fear Moses Itauma. It just always has somewhere else to be when his name comes up.**

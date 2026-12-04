@@ -104,9 +104,9 @@ If the whole thing feels confusingly circular, that's because it is a circle. Le
 
 **Step four:** everyone declares victory and the machine resets.
 
-In April, this exact loop produced face-to-face talks, and a ceasefire meant to pause the war. Supporters called it vindication of the Madman Theory — the idea that if your enemy thinks you're unhinged enough to do anything, they'll cave first. But the talks produced no deal. There were, in the words of the BBC, "too many competing red lines that could not be reconciled, even with the threat of civilisation erasure." When threatening to erase civilisation doesn't close the sale, your negotiating strategy may have a design flaw.
+In April, this exact loop produced face-to-face talks, and a ceasefire meant to pause the war. Supporters called it vindication of the Madman Theory — the idea that if your enemy thinks you're unhinged enough to do anything, they'll cave first. But the talks produced no deal. After 21 hours in Islamabad, Vice President JD Vance said Iran had not accepted the US terms, and each side blamed the other. When threatening to erase civilisation doesn't close the sale, your negotiating strategy may have a design flaw.
 
-Then look what the ceasefire bought. By June it had fallen apart. Between June and August the US blockaded Iranian ports and bombed Iranian sites; Iran fired missiles and drones at American assets across the region and went after shipping in the Strait of Hormuz. So the great achievement of the last cycle — the ceasefire everyone applauded — lasted about two months before curdling into a blockade and a shooting gallery in one of the world's busiest waterways.
+Then look what the ceasefire bought. Talks resumed in June, when Vance said they had set a "good foundation" for a deal, yet by August Trump was again threatening strikes, the Strait of Hormuz was still a live issue, and no deal had been signed. So the great achievement of the last cycle — the ceasefire everyone applauded — had not become a settlement.
 
 That is the return on the Madman Theory. Two summits, one collapsed truce, and a bombing menu that has now circled all the way back to the same energy targets Trump threatened in April. The theory generates meetings the way a broken vending machine generates noise: something is clearly happening, but nothing comes out.
 

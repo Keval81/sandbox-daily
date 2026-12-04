@@ -78,7 +78,7 @@ The best player at the last World Cup is for sale, and the haggling has turned f
 
 ## The Player Who Priced Himself Down
 
-Here is the picture in plain terms. Rodri is in the final year of his City contract. He has turned down a lucrative extension. He can walk away for nothing in 2027. He has agreed personal terms with Barcelona, and on Wednesday he spoke with their manager Hansi Flick and sporting director Deco. He wants to go home to Spain — a wish that hardened after Pep Guardiola left the Etihad. Barcelona only became his first choice this week, once his talks with Real Madrid broke down.
+Here is the picture in plain terms. Rodri is in the final year of his City contract. He has turned down a lucrative extension. He can walk away for nothing in 2027. He has agreed personal terms with Barcelona, and on Wednesday he spoke with their manager Hansi Flick and sporting director Deco.
 
 Now add the rest. He is Spain's World Cup-winning captain. He won the Golden Ball as the best player at the tournament last month. He also had minor back surgery and will miss most of City's pre-season, which means City are essentially selling a 30-year-old with a sore back, an exit date, and a suitcase already by the door.
 
@@ -106,11 +106,11 @@ The leverage says the number should be small. City want it big anyway. Which bri
 
 ## The Hall of Mirrors
 
-You cannot spend £116m on Elliot Anderson in the morning and then accept £38.5m for your Golden Ball winner in the afternoon. The whole club would look like it had lost the ability to count. City's incoming midfielders each cost *more* than the man they are trying to sell — Anderson at £116m, Bouaddi at up to £80m, and Enzo Fernández of Chelsea under consideration on top. The £60m floor exists to stop that contradiction from being visible to the naked eye. It is face-saving arithmetic dressed up as a valuation.
+You cannot spend £116m on Elliot Anderson in the morning and then accept £38.5m for your Golden Ball winner in the afternoon. The whole club would look like it had lost the ability to count. City's incoming midfielders each cost *more* than the man they are trying to sell — Anderson at £116m, and Bouaddi at up to £80m. The £60m floor exists to stop that contradiction from being visible to the naked eye. It is face-saving arithmetic dressed up as a valuation.
 
-And everyone in this story is chasing everyone else. Barcelona need Rodri because Frenkie de Jong wrecked his knee and is out for months; Rodri is the specific, named replacement. City may want Enzo Fernández to replace Rodri. Real Madrid want Enzo too — and to afford him, they might have to sell Aurélien Tchouaméni or Eduardo Camavinga, which would then require *their* replacements. It is a set of dominoes arranged in a circle.
+And everyone in this story is chasing everyone else. Barcelona need Rodri because Frenkie de Jong wrecked his knee and is out for months; Rodri is the specific, named replacement.
 
-Presiding over one end of it is José Mourinho, back at the Bernabéu for a second spell at the age of 63, having declared a central midfielder his top priority. The word from Spain is that he is unhappy at being gazumped by Barcelona. There is something wonderfully human about a 63-year-old man with a trophy cabinet the size of a garage still capable of genuine fury at losing a bidding war. Some things money can't buy either. Serenity, apparently, is one of them.
+Presiding over one end of it is José Mourinho, back at the Bernabéu for a second spell at the age of 63.
 
 ## The Calendar Always Wins
 
@@ -119,3 +119,5 @@ Two honest possibilities remain. Maybe Barcelona don't even have the registratio
 Because the £60m will not hold. A calendar is the one negotiator that never blinks, never gets emotional, and never needs a face-saving number of its own. Either Barcelona edge upward to let City keep their dignity, or City hold firm, keep him, and watch his value drain by the month until they hand him to whoever fancies a free World Cup winner in 2027.
 
 An expiring contract is the last honest price in a game that has forgotten how to add up. City can argue with it all summer if they like. It wins in 2027 — and it won't even bother turning up to the meeting.
+
+*Update, 17 August 2026: Manchester City agreed to sell Rodri to Barcelona in a deal reported at about £65.4m.*

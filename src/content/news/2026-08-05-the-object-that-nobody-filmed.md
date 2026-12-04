@@ -15,8 +15,8 @@ editor_notes: Fixed 3 over-explanations
 original_title: The Object That Nobody Filmed
 standfirst: >-
   A spent SpaceX Falcon 9 stage slammed into the Moon at 5,400 mph on Wednesday
-  — the first confirmed accidental lunar strike since 2022. No official system
-  flagged it; amateur astronomers with telescopes did the maths.
+  — an unplanned lunar strike. Amateur astronomers with telescopes first
+  worked out where it was heading.
 social_post: >-
   A four-tonne rocket stage just hit the Moon at 5,400 mph — and the only reason
   anyone knew was a handful of hobbyists with telescopes and a spreadsheet.
@@ -81,13 +81,13 @@ Over the following year and a half, tiny forces did the rest. Faint gravitationa
 
 ## The Punchline Is Who Was Tracking It
 
-Here is the detail that should make you sit up: the rocket's fate was worked out by astronomers watching it through telescopes, not by any official tracking system. There was no air-traffic-control-for-space flagging a four-tonne projectile on a Moon-bound trajectory. A few dedicated sky-watchers noticed, did the maths, and told everyone else.
+Here is the detail that should make you sit up: the rocket's fate was first worked out by astronomers watching it through telescopes; NASA/JPL's Horizons database only added the object in June. There was no air-traffic-control-for-space flagging a four-tonne projectile on a Moon-bound trajectory. A few dedicated sky-watchers noticed, did the maths, and told everyone else.
 
 That is not a footnote. That is the whole story.
 
 We have spent well over half a century quietly stacking junk in **cislunar space** — the region between the Earth and the Moon — and our system for keeping tabs on it is roughly a hobbyist with a good telescope and a spreadsheet. Dozens of human-made objects have hit the Moon since 1959, when the Soviet probe Luna 2 became the first. Most of those were deliberate: NASA's Ranger probes in the 1960s were built to crash, several Apollo-era rocket stages were dropped on purpose, and in 2009 a spacecraft called LCROSS was flung into the surface specifically to kick up dust and hunt for water ice.
 
-This one was different. This was an accident — the first confirmed accidental strike since 2022, when a leftover booster, thought to be from a Chinese mission launched back in 2014, met the same fate. Notice the pattern. The accidents are getting more frequent, and this stage was up there in the first place to deliver two *commercial* landers. The Moon is becoming a business address, and business means traffic.
+This one was different. This was an accident, not a planned impact. Notice the pattern: this stage was up there in the first place to deliver two *commercial* landers. The Moon is becoming a business address, and business means traffic.
 
 ## Why This Crash Is Basically a Free Lab Experiment
 
@@ -103,13 +103,13 @@ First, **excavation** — how a crater digs itself. When something slams into th
 
 Second, **debris scatter** — where all that thrown-up junk lands. If you know the object's weight and speed and can then measure the spread of the mess, you learn how much of the Moon a single impact can spray with high-speed grit.
 
-Third, **tremors** — how hard the ground shakes and how the shockwave travels through the Moon's interior. The impact flash itself lasted a fraction of a second and was too faint to see even through a telescope, but a dust plume reaching up to 100 km high may have hung in the sky for several minutes. The real signal is underground.
+Third, **tremors** — how hard the ground shakes and how the shockwave travels through the Moon's interior. The impact flash itself lasted a fraction of a second and was too faint to see even through a telescope. The real signal is underground.
 
 Stack those three together and you get a blueprint for a very practical question: **how do you build a Moon base that doesn't get wrecked by the next stray rocket?** How much dust would a nearby impact throw at your habitat? How far away is far enough? How much shaking can your landing gear take? Every one of those answers now has a data point stamped "at least four tonnes, 5,400 mph, near Einstein crater." As a bonus, the material dug up from beneath the surface offers fresh clues about what the Moon is actually made of — useful, given the Earth–Moon system has been around some 4.5 billion years and we still argue about its ingredients.
 
 ## The Footage That Got Away
 
-The one thing missing is a good video. No spacecraft caught the impact live. South Korea's Danuri orbiter had the best seat in the house, passing near the site shortly beforehand — and missed the actual moment by minutes of orbital timing. Danuri's team says any footage it did grab will be released only after analysis, which is the polite scientific way of saying "we'll look first, thanks."
+The one thing missing is a good video. No spacecraft caught the impact live. South Korea's Danuri orbiter had the best seat in the house, passing near the site shortly beforehand — and missed the actual moment by minutes of orbital timing. Danuri's team initially said any footage would be released only after analysis, and it has since published before-and-after images of the impact site.
 
 Help is coming. NASA's Lunar Reconnaissance Orbiter will photograph the site over the coming days, giving us the before-and-after comparison that turns a fresh scar into measurable science. The first useful data came from large observatories across the Americas, where the sky happened to be dark at the right moment. Turning all of it into answers will take anywhere from hours to weeks.
 

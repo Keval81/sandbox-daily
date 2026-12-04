@@ -24,7 +24,6 @@ social_post: >-
   alternative?
 packaged_at: '2026-08-02T21:07:18.944Z'
 hero_image: /images/articles/you-can-t-un-elect-a-man-with-a-grudge-and-a-stamp.png
-hero_image_concept: '>-'
 status: published
 revision_round: 1
 last_revised_at: '2026-08-02T21:06:51.794Z'
@@ -86,7 +85,7 @@ And it would achieve precisely nothing, because Europe has forgotten the oldest 
 
 No successor has emerged. Not one name. The rebels have a villain, a grievance and a stack of letters they'd like returned, but they do not have a candidate. Efforts to find one are being "stepped up," which is the sound a group makes when it has agreed on the enemy but not the alternative. And until that person exists — and exists before the 18 November nomination deadline — the withdrawal of letters is pure theatre, a standing ovation for an empty stage.
 
-Worse, a European candidate on their own is useless. Uefa's 55 associations sound impressive until you remember they are roughly a quarter of the electorate. A quarter wins you nothing. Infantino, meanwhile, can still expect Africa's CAF and South America's Conmebol to lean his way — neither confederation joined Europe's revolt over the sell-off, with Africa staying neutral and Conmebol merely promising to "evaluate" the plan. Do that maths and the revolt starts to look less like a coup and more like a strongly worded group email.
+Worse, a European candidate on their own is useless. Uefa's 55 associations sound impressive until you remember they are roughly a quarter of the electorate. A quarter wins you nothing. Infantino, meanwhile, can still expect Africa's CAF and South America's Conmebol to lean his way — neither confederation joined Europe's revolt over the sell-off, with CAF later reconfirming its support for Infantino and Conmebol welcoming FIFA's withdrawal of the plan while saying it would not back any move to unseat him. Do that maths and the revolt starts to look less like a coup and more like a strongly worded group email.
 
 ## The Breakdown
 
@@ -96,7 +95,7 @@ Imagine a class of 211 students voting for class president. Every student gets o
 
 Crossing your name off a card is not a vote. The actual vote is scheduled for March 2027 — but there is an earlier deadline that matters far more. Any challenger must formally enter the race by 18 November 2026, four months before the ballot. That deadline is the single most important fact in this entire story, and it belongs to Infantino, not his enemies. Europe does not have seven months to find someone. It has roughly three and a half.
 
-Because here is how the voting hall splits. The African delegates (CAF) lean to Gianni. The South American delegates (Conmebol) lean to Gianni. The European delegates (Uefa) are furious, but they're a quarter of the room and they're shouting at a wall. That leaves two blocs who decide everything: Asia (the AFC) and North and Central America (Concacaf). These are the crucial battlegrounds, and any challenger would need real support from both to stand a chance.
+Because here is how the voting hall splits. The African delegates (CAF) lean to Gianni. The South American delegates (Conmebol) lean to Gianni. The European delegates (Uefa) are furious, but they're a quarter of the room and they're shouting at a wall. That leaves two blocs who decide everything: Asia (the AFC) and North and Central America (Concacaf, which has called for a "comprehensive reckoning" with Infantino's presidency). These are the crucial battlegrounds, and any challenger would need real support from both to stand a chance.
 
 Now watch what Infantino does with his time.
 
@@ -117,3 +116,5 @@ Strip away the drama and the position is simple. Europe can recall every letter 
 The rebels are fighting the wrong war. They think the story is the letters. The story is the search — the frantic, so-far-fruitless hunt for one human being who can carry Europe and also win in Asia and the Americas. Find that person before 18 November, and the withdrawals become a genuine threat. Fail to find them, and Europe will have spent 2026 loudly un-signing cards while Infantino quietly signs up the rest of the planet.
 
 Nobody has ever been removed from office by a coalition whose flagship policy is asking for the stationery back. Until Europe names a name, Gianni Infantino isn't fighting a rebellion. He's watching one rehearse.
+
+*Update, 19 November 2026: Philippe Diallo of France and Kohzo Tashima of Japan filed nominations before the 18 November deadline; the vote is on 18 March 2027 in Rabat.*

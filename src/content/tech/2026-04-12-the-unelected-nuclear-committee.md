@@ -32,17 +32,17 @@ Nobody voted for Anthropic. Keep that thought close.
 
 ## A Decision That Should Require a Senate Hearing
 
-Anthropic, the AI company, has built something it decided not to release. The model — reportedly referred to internally as "Claude Mythos," though that name is unverified — is described as unusually good at one particular trick: finding the hidden cracks in software. Not the obvious ones. The ones that survived years of human review and automated testing. 
+Anthropic, the AI company, has built something it decided not to release. The model — Claude Mythos Preview, announced by Anthropic on 7 April — is described as unusually good at one particular trick: finding the hidden cracks in software. Not the obvious ones. The ones that survived years of human review and automated testing. 
 
-Rather than release this model publicly, Anthropic chose to limit access to major tech firms for controlled testing. No press conference. No congressional briefing. No international treaty. Just a private company, making a unilateral call about who gets access to a tool with serious implications for global security — and then presumably moving on to the next sprint.
+Rather than release this model publicly, Anthropic chose to limit access to major tech firms for controlled testing under Project Glasswing, announced on its own website. Anthropic co-founder Jack Clark has confirmed the company briefed the administration beforehand, but no legislature voted on anything and no treaty was involved. Just a private company, making a unilateral call about who gets access to a tool with serious implications for global security — and then presumably moving on to the next sprint.
 
-The response from the commentariat, led most visibly by Tom Friedman, has been to reach immediately for the nuclear metaphor. Friedman wrote that we should "imagine a world where everyone had a nuclear bazooka" — which is vivid, alarming, and almost entirely beside the point.
+The response from the commentariat, led most visibly by Tom Friedman, has been to reach immediately for the nuclear metaphor. Friedman called the moment a "turning point" and compared its significance to the emergence of nuclear weapons — which is vivid, alarming, and almost entirely beside the point.
 
 ---
 
 ## Why the Nuclear Metaphor Is Both Right and Wrong
 
-Friedman's instinct is correct in one narrow sense: he's right that something profound has shifted. Cyber capabilities that were previously available only to intelligence agencies — nation-state-level tools — are now within reach of private actors. That *is* a proliferation problem. He's also right that "interdependence is not a choice; it's our condition," and that the global nature of digital infrastructure makes unilateral risk management somewhere between naive and useless. His argument that US–China cooperation on AI governance is necessary, because both nations are vulnerable to internal criminal misuse of these tools, is serious and worth engaging.
+Friedman's instinct is correct in one narrow sense: he's right that something profound has shifted. Cyber capabilities that were previously available only to intelligence agencies — nation-state-level tools — are now within reach of private actors. That *is* a proliferation problem. He's also right that the global nature of digital infrastructure makes unilateral risk management somewhere between naive and useless. His argument that US–China cooperation on AI governance is necessary, because the tool "could easily become a greater threat to each country than the two countries are to each other," is serious and worth engaging.
 
 But the nuclear metaphor contains a flaw that everyone seems to be politely ignoring.
 
@@ -58,7 +58,7 @@ Imagine that in 1946, instead of the Atomic Energy Act, the decision about who c
 
 And it still would be an outrage. Because the legitimacy of the decision doesn't come from its quality — it comes from the process that produced it.
 
-What we have now is a series of extraordinarily consequential decisions being made by a small number of private AI companies, without legislative framework, without international coordination, and without public input. OpenAI has called for regulation in vague terms. Congress, by all accounts, is moving at its customary geological pace. And in the gap between "we should probably do something about this" and "here is the law," the companies are governing themselves.
+What we have now is a series of extraordinarily consequential decisions being made by a small number of private AI companies, without legislative framework, without international coordination, and without public input. Congress, by all accounts, is moving at its customary geological pace. And in the gap between "we should probably do something about this" and "here is the law," the companies are governing themselves.
 
 This is not a conspiracy. It's not even, particularly, malice. It's what happens when technology outruns institutions — which it has done before, and institutions eventually caught up. The question is what gets broken in the meantime.
 
@@ -70,7 +70,7 @@ The policy ideas currently circulating in response to AI disruption — four-day
 
 But they are debates about distribution. About who gets the proceeds from the productivity gains. They say nothing about who gets to decide what gets built, what gets released, and who gets access to tools that can crack open the world's software infrastructure like a walnut.
 
-Friedman, to his credit, sees the scope of what's changing. He described this moment as AI being "a new species… silicon-based" being brought into existence. That framing is less a geopolitical observation than an existential one, and it's hard to argue it's wrong. But if you actually believe a new species is being born — if you actually believe this is a non-proliferation turning point — then the response can't just be "the US and China should probably talk more."
+Friedman, to his credit, sees the scope of what's changing. He calls this moment a "turning point" and likens it to the arrival of nuclear weapons. That framing is less a geopolitical observation than an existential one, and it's hard to argue it's wrong. But if you actually believe this is a non-proliferation turning point — then the response can't just be "the US and China should probably talk more."
 
 The response has to involve some kind of democratic claim over who makes the decisions.
 
@@ -86,9 +86,9 @@ We may have more time than the doomsayers suggest. But "more time" is not the sa
 
 ---
 
-## What the Nuclear Bazooka Actually Teaches Us
+## What the Nuclear Metaphor Actually Teaches Us
 
-Friedman's nuclear bazooka line is memorable — more memorable than it perhaps deserves to be, given that it illuminates the problem without pointing toward the solution. The reason nuclear weapons didn't end civilization wasn't primarily because of mutually assured destruction as a strategic doctrine. It was because the international community built, however imperfectly, an architecture of norms, treaties, and institutions around them.
+Friedman's nuclear comparison is memorable — more memorable than it perhaps deserves to be, given that it illuminates the problem without pointing toward the solution. The reason nuclear weapons didn't end civilization wasn't primarily because of mutually assured destruction as a strategic doctrine. It was because the international community built, however imperfectly, an architecture of norms, treaties, and institutions around them.
 
 That architecture took time, political will, and international negotiation. It required governments to accept constraints on their own behavior in exchange for constraints on everyone else's.
 

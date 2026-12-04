@@ -85,13 +85,13 @@ Because the Caspian is nowhere near the front. And that is precisely the point.
 
 ## What This Was Actually For
 
-This was not really a military operation. It was a pitch.
+This paper's reading is that this was not really a military operation. It was a pitch.
 
 Think about the geography for a second. Ukraine is fighting a land war hundreds of miles to the west. Reaching a ship in the Caspian is a genuine feat of engineering and nerve, and it changes the tactical situation of that land war by roughly zero. You do not spend that kind of effort and range to sink one boat you claim is dodging sanctions. You spend it to say something. And the audience for what Kyiv is saying does not sit in Moscow or Tehran. It sits in Washington.
 
 Zelensky didn't just announce a sunk ship. He announced that the targets were "vessels used in military cargo shipments involving Iran," and then, in the same breath, accused Russia of feeding Iran satellite intelligence on Gulf and US military facilities. Read that again. Ukraine wants you to picture a Moscow–Tehran axis with American bases in the crosshairs. That is not a battlefield report. That is a screenplay, and it has been cast with a specific viewer in mind.
 
-The strike is already being read as "a message for Trump." I'd go further. The whole thing is engineered as one.
+The strike is already being read as "a message for Trump." I'd go further: in this paper's reading, the whole thing is engineered as one. That is an interpretation of Kyiv's motive, not something Ukrainian officials have said. (Ship registry records cited by Marine Insight list both vessels Kyiv named as Russian-flagged and Russian-owned; Iran calls the casualty vessel an Iranian merchant ship.)
 
 ## The Breakdown: How To Reverse-Engineer a Superpower
 

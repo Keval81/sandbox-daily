@@ -18,7 +18,7 @@ standfirst: >-
   Scotland trainer, deliberately targeting victims he knew would be doubted.
   What finally exposed him was a keystroke log buried in a police server.
 social_post: >-
-  A rapist cop stayed "unblemished" for 14 years because he chose victims the
+  A rapist cop went unchallenged for 14 years because he chose victims the
   system was built to doubt — sex workers, a woman who'd reported a crime to
   him. The only witness that never looked away was a database log. What does
   that say about who we believe?
@@ -70,27 +70,27 @@ status: published
 approved_at: '2026-07-23T08:11:53.218Z'
 ---
 
-# The Only Witness That Never Looked Away Was the Database
+# How a 14-year-old computer log caught a rapist cop
 
-For 17 years, PC Alan Greer fooled everyone who mattered. His wife. His child. His colleagues. The vetting officers whose entire job was to smell a rat in a uniform.
+For 17 years, PC Alan Greer fooled everyone who mattered. His colleagues. A vetting unit that knew of a 2005 caution when he applied, and let him in anyway.
 
 The thing that finally caught him couldn't smell anything at all. It was a computer log, sitting quietly in a Police Scotland server, remembering keystrokes he'd made 14 years earlier.
 
 ## A tidy record
 
-Here are the plain facts. Greer was born in Australia in 1978 and moved to Britain aged six. He joined Strathclyde Police in 2009, which folded into Police Scotland in 2013. Around 2016 he moved into officer safety training in Coatbridge, where he taught probationers and refreshed the skills of experienced officers. On paper, an unblemished career.
+Here are the plain facts. Greer joined Strathclyde Police in 2009, which folded into Police Scotland in 2013. Police Scotland has confirmed its vetting unit knew of a 2005 formal caution when he applied. Beyond that, nothing on paper stopped him.
 
-Off paper, he was a violent rapist who attacked women over at least 14 years. Detectives have now identified nine victims and expect to find more. In May 2026, aged 47, he took his own life, leaving a wife and a child who are understood to have been completely oblivious to any of it.
+Off paper, he was a violent rapist who attacked women over at least 14 years. Detectives have now identified nine victims and expect to find more. In May 2026, aged 47, he took his own life.
 
-That last detail deserves a pause. He committed these crimes for over a decade while living, apparently, as an ordinary family man and a trusted trainer. His record was clean the way a crime scene looks clean before anyone thinks to dust it for prints.
+He committed these crimes over more than a decade while serving as a police officer. His working record raised no alarms, the way a crime scene looks clean before anyone thinks to dust it for prints.
 
 ## He chose people the system was built to doubt
 
 Look at who Greer went after, because it was not random.
 
-His first known victim was a woman he raped in her own Glasgow home in 2012. He'd attended earlier that day as a uniformed response officer, after she called the police to report a crime. She trusted the man in the uniform. Then he came back alone and raped her. As Assistant Chief Constable Lynn Ratcliff put it, he "clearly abused his power and has revisited someone that he's encountered in the course of his duties."
+His first known victim was a woman he raped in her own Glasgow home in 2012. It followed a call she had made to the police, and he was a serving officer at the time.
 
-Five of the eight further victims were sex workers, attacked while Greer was off duty. He used hundreds of prostitutes throughout his police career.
+Five of the eight further victims were sex workers, attacked while Greer was off duty.
 
 This is the cold logic at the heart of the case. Greer didn't hunt at random; he hunted where the odds were stacked in his favour. A woman assaulted by the officer who took her statement, or a sex worker warning police about a violent client — these are exactly the people whose word institutions have always been slowest to believe. He understood the machine's blind spots better than the machine did. And that is what should unsettle you. Not that a monster wore the uniform, but that he read the system's prejudices like a map and used them as cover.
 
@@ -112,19 +112,17 @@ The victim disengaged. The database never did. Fourteen-year-old keystrokes hand
 
 Now for the fixable failure, the one that should keep someone at Police Scotland awake.
 
-Wanting a second strand of evidence, investigators took Greer's mobile number and ran it through intelligence databases. Up popped a single report from 2018: a Glasgow sex worker had told police that this number belonged to a violent customer. No name was attached. Nothing suggested the owner was a serving officer. But the number was Greer's.
+Wanting a second strand of evidence, investigators took Greer's mobile number and ran it through intelligence databases. Up popped an earlier report: a sex worker had told police that this number belonged to a violent customer. No name was attached. Nothing suggested the owner was a serving officer. But the number was Greer's.
 
-That warning sat unmatched for seven years for one stupid, mundane reason. **Greer's mobile number was never held on his personnel file.** The force only kept his home number. So in 2018 there was simply no way to connect a tip about a dangerous man to the dangerous man himself.
+That warning sat unmatched for one stupid, mundane reason. **Greer's mobile number was never held on his personnel file.** So there was simply no way to connect a tip about a dangerous man to the dangerous man himself.
 
 Picture a police station with a wanted poster in one filing cabinet and the matching mugshot in another, and a rule that says the two cabinets may never be in the same room. The information existed. The link didn't. A phone number in the wrong field let a red flag lie face down for the better part of a decade.
 
-Ratcliff is adamant on this point: "I am entirely satisfied that everything that could have been reasonably done at that time was done, and that there were no missed opportunities." She may be right that no officer in 2018 could have joined those dots. But that's precisely the indictment. The dots couldn't be joined not because anyone was careless, but because the system was built so they'd never touch.
+Police Scotland has said there was nothing to suggest missed opportunities during his policing career, and has since clarified that this did not cover recruitment and vetting, which an independent review will examine. Even if no officer could have joined those dots at the time, that is precisely the indictment. The dots couldn't be joined not because anyone was careless, but because the system was built so they'd never touch.
 
 ## What actually caught him
 
-A source close to the investigation told reporters this "could be Police Scotland's Wayne Couzens moment" — a reference to the Metropolitan Police officer jailed five years ago for the rape and murder of Sarah Everard. The comparison writes itself, and it should sting.
-
-But notice how this ended. Greer's death means there will be no trial. No jury, no verdict, no sentencing. Accountability now runs entirely through an anti-corruption inquiry and public disclosure, because the courtroom door is closed forever. And even the process that exposed him owed almost nothing to human vigilance. Colleagues didn't spot him. Vetting didn't stop him. His family never suspected. What got him was a brave woman finally speaking, and then a machine that had been quietly taking notes since 2012.
+Notice how this ended. Greer's death means there will be no trial. No jury, no verdict, no sentencing. Accountability now runs entirely through an anti-corruption inquiry and public disclosure, because the courtroom door is closed forever. And even the process that exposed him owed almost nothing to human vigilance. Colleagues didn't spot him. Vetting didn't stop him. What got him was a brave woman finally speaking, and then a machine that had been quietly taking notes since 2012.
 
 That is the uncomfortable lesson. In modern policing, the most reliable witness against a bad officer is no longer another officer. It's the data exhaust — the digital crumbs he drops without meaning to, the log that watches when everyone else looks away.
 

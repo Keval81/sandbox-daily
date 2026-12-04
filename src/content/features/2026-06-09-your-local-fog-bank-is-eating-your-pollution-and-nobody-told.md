@@ -45,7 +45,7 @@ approved_at: '2026-06-09T08:15:36.158Z'
 
 Here's a sentence I never expected to write with a straight face: the fog is alive. Not in a haunted-Victorian-moor way. In a "there are roughly ten million bacteria hiding in a thimble of it, and they're doing your respiratory system a favor" way.
 
-The internet got there first, of course, with the subtlety it's known for. A YouTube explainer by Anton Petrov went out under the title "Evidence That Fog Is Alive and Not just Some Weather Phenomenon," which is the kind of headline designed to make you click and then feel slightly ashamed. But strip away the horror-movie framing and something genuinely strange is left standing. The headline is dumb. The science underneath it is not.
+Strip away the horror-movie framing and something genuinely strange is left standing. The science underneath it is not dumb.
 
 ## What They Actually Found
 
@@ -53,7 +53,7 @@ Researchers studied radiation fog in central Pennsylvania — the kind that sett
 
 Over two years they tracked 32 separate fog events. Each time, they compared the microbiome of the fog water — the living community floating inside it — with the dry-air particles hanging around the same spot. Dry air has its own crowd of microbes. The fog, it turned out, had a different one entirely.
 
-The fog water was packed. Bacterial concentrations matched what you'd find in continental or marine bodies of water — lakes, seas, the wet stuff we already agree is full of life. And one resident dominated the guest list: a bacterium called *Methylobacterium*. The paper, published in the journal *mBio*, is titled "Growth and formaldehyde degradation of photoheterotrophic Methylobacterium within radiation fogs," which tells you both what they found and why nobody outside a lab read it until a YouTuber rebranded it as a ghost story.
+The fog water was packed. Bacterial concentrations matched what you'd find in the ocean, the wet stuff we already agree is full of life. And one resident dominated the guest list: a bacterium called *Methylobacterium*. The paper, published in the journal *mBio*, is titled "Growth and formaldehyde degradation of photoheterotrophic Methylobacterium within radiation fogs," which tells you both what they found and why nobody outside a lab read it until a YouTuber rebranded it as a ghost story.
 
 ## The Part That Changes Everything
 
@@ -91,7 +91,7 @@ There's also a practical wrinkle worth flagging. Some communities harvest fog fo
 
 ## The Takeaway
 
-Garcia-Pichel put it best when he told USA Today that fog isn't alive in the same way the ocean isn't alive — but like the ocean, it's full of active life. That's the whole revolution in one line. Nobody insists the sea is a living creature, yet nobody dreams of modeling it as a dead bath of saltwater either. We know it's an ecosystem with a metabolism, a place where things grow and eat and die.
+Garcia-Pichel put it best: "If they are growing, then the droplets are a habitat." That's the whole revolution in one line. Nobody insists the sea is a living creature, yet nobody dreams of modeling it as a dead bath of saltwater either. We know it's an ecosystem with a metabolism, a place where things grow and eat and die.
 
 The mistake we've been making is treating the air above our heads as the lifeless exception — a sterile gap between the living ground and the living sea. It isn't. It's another habitat, complete with residents who clock in overnight and quietly tidy up some of the mess we leave in it.
 

@@ -79,7 +79,7 @@ Two thousand humanoid robots ran, served, and toppled over in Beijing this summe
 
 Here is what actually happened, because the photographs do a lot of quiet lying. In August 2026, China staged the World Humanoid Robot Games in the capital. More than 2,000 humanoid robots showed up. There were 51 events and over 1,000 separate competitions — running, table tennis, football. The Associated Press called it a "spectacle demonstrating China's rapid progress in advanced robotics as the technology race with the U.S. heats up." Hold on to that word, *spectacle*. It is doing more work than any of the robots.
 
-In the same week, across the city, Beijing ran its 2026 World Robot Conference, where companies displayed around 3,000 products, humanoids among them. So in a handful of days and a few miles, China mounted the largest advertisement for machines-that-look-like-us the world has ever seen. Nobody schedules two events like that in one week by accident.
+In the same week, across the city, Beijing ran its 2026 World Robot Conference, where humanoids were among the exhibits. So in a handful of days and a few miles, China mounted the largest advertisement for machines-that-look-like-us the world has ever seen. Nobody schedules two events like that in one week by accident.
 
 ## What A Ping-Pong Champion Cannot Do
 
@@ -95,7 +95,7 @@ Think of it as two rival bets about where intelligence actually matters.
 
 The first bet is the brain in a jar. This is the chatbot — pure mind, no body, brilliant at language, utterly incapable of picking up a cup. It lives in a data centre and reaches you through a screen. Impressive, lucrative, and completely helpless in a warehouse.
 
-The second bet is the opposite: give the intelligence a body. This is what specialists call **embodied AI** — software that lives inside something that can move, see, grip, and balance in the messy physical world. The Beijing games are a three-day commercial for bet number two. Not "look how clever our robots think," but "look how many of them there are, and look how normal it now seems to have two thousand in one building."
+The second bet is the opposite: give the intelligence a body. This is what specialists call **embodied AI** — software that lives inside something that can move, see, grip, and balance in the messy physical world. The Beijing games, which ran from 22 to 26 August, are a five-day commercial for bet number two. Not "look how clever our robots think," but "look how many of them there are, and look how normal it now seems to have two thousand in one building."
 
 And the message underneath the sport is industrial, not athletic. Read the games backwards to the inaugural edition in 2025, where Xinhua reported teams from 16 countries and events built around practical chores — moving materials, sorting drugs (which sounds more sinister than a pharmacy inventory actually is), and cleaning. Chinese officials called the whole thing an "extreme test" to push humanoid robots out of the lab and into factories, hospitals, and homes. They made explicit reference to large-scale production. That is the tell. This was never about producing one perfect robot. It is about producing a great many ordinary ones, on a scale that turns a marvel into a household appliance.
 
@@ -111,7 +111,7 @@ This is why the games work as a signal even though they settle nothing about act
 
 Here is how you know a piece of narrative warfare worked: the other side flinches before the shooting starts.
 
-And Washington flinched. In July 2026 — a month before the Beijing games — the US Federal Communications Commission, the agency that polices what plugs into American networks, moved to ban imports of new foreign-made humanoid robots and quadruped robot dogs, citing security risks and supply-chain worries. Then the Pentagon added Unitree, one of China's leading humanoid makers, to a list of companies it says have ties to the Chinese military. Beijing disputes the claim about Unitree, which is exactly the sort of thing Beijing would say and does not settle the matter either way.
+And Washington flinched. In July 2026 — a month before the Beijing games — the US Federal Communications Commission, the agency that polices what plugs into American networks, moved to ban imports of new foreign-made humanoid robots and quadruped robot dogs, citing security risks and supply-chain worries. The Pentagon's list of companies it says have ties to the Chinese military also includes Unitree, one of China's leading humanoid makers. Beijing disputes the claim about Unitree, which is exactly the sort of thing Beijing would say and does not settle the matter either way.
 
 Stack those two moves against each other and the shape becomes obvious. One country throws a party for its robots. The other country responds by banning the imports and blacklisting the manufacturer. You do not build a legal wall around a technology you think is a toy. The signal was sent from a stadium, and it was received in a federal agency and a defence department. That is a narrative victory with a paper trail.
 

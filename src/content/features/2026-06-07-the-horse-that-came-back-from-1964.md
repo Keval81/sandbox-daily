@@ -48,15 +48,15 @@ I'm going to ruin it for you. Not because it isn't charming — it's enormously 
 
 During restoration work on the bust of Sir Joseph Paxton in Crystal Palace Park, south London, a worker named Craciun Marius Dorin unearthed a time capsule. Inside were four old coins and a handwritten note dated 1964.
 
-The note said the money had come from a horse called Santa Claus, and advised whoever found it to back a horse with a festive name. It did not name one. It just gestured, vaguely, across six decades, at the general theme of Christmas.
+The note said the money had come from a bet on a horse called Santa Claus, and urged whoever found it to back a horse whose name could in some way be associated with 'Santa Claus'. It did not name one. It just gestured, vaguely, across six decades, at the general theme of Christmas.
 
-Site manager Josh Smalls took the hint. He scanned recent rosters, found a horse called Christmas Day running in the Epsom Derby, and put £20 on it. Bromley Mayor Christine Harris added £15, earmarking any winnings for local charities. Christmas Day — trained by Aidan O'Brien, ridden by Ronan Whelan — duly won. "It was kind of spooky," said Smalls. The Crystal Palace Park Trust declared the prophecy fulfilled.
+Site manager Josh Smalls took the hint. He scanned recent rosters, found a horse called Christmas Day running in the Epsom Derby, and put £20 on it. Bromley Mayor Christine Harris added £15, earmarking any winnings for local charities. Christmas Day — trained by Aidan O'Brien, ridden by Ronan Whelan — duly won.
 
 ## The Graveyard You Never See
 
 Now, the spooky part. Notice what makes this story exist at all: **the horse won.**
 
-That sounds obvious. It's the entire trick. If Christmas Day had finished seventh — which, at 7-1, the bookmakers thought far more likely — there is no story. No "prophecy come true." No mayor, no charity, no quote about feeling like a child on Christmas Day. The note goes in a drawer and the coincidence dies unmourned.
+That sounds obvious. It's the entire trick. If Christmas Day had finished seventh — which, at 7-1, the bookmakers thought far more likely — there is no story. No "prophecy come true." No mayor, no charity. The note goes in a drawer and the coincidence dies unmourned.
 
 This is survivorship bias, and it runs the entire genre of "you won't believe what happened" stories. We only ever hear from the winning ticket. The thousands of identical hunches that lost don't get a press release. They get a shrug and a torn-up betting slip.
 
@@ -66,7 +66,7 @@ Picture a giant casino where every gambler is told to follow a "destiny." A mill
 
 Stand outside the casino listening only to the winners walking out, and you'd swear the universe was sending coded messages. You'd be hearing a heavily edited broadcast — all triumph, no graveyard.
 
-Here's the bit that should make you laugh: the original tipster in 1964 didn't even name a horse. He said "something Christmassy." That's not a prophecy. That's a horoscope. It's so loose it could only ever be confirmed, never disproven — because in any given year there's a decent chance *some* horse has a name you can squint into relevance. Smalls admits he went hunting through the rosters precisely *because* he already had the answer he wanted.
+Here's the bit that should make you laugh: the original tipster in 1964 didn't even name a horse. He said to back a horse whose name could be associated with 'Santa Claus'. That's not a prophecy. That's a horoscope. It's so loose it could only ever be confirmed, never disproven — because in any given year there's a decent chance *some* horse has a name you can squint into relevance. Smalls went hunting through the Derby field for a festive name before he found one.
 
 And the Romanian-surname flourish? Lovely. Also irrelevant. Craciun Marius Dorin's name meaning "Christmas" did nothing to make the horse run faster. It's set dressing we noticed *after* the win, because winning is what made us go looking.
 

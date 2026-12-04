@@ -27,11 +27,11 @@ The most expensive way to admit you were wrong is to sack a manager, pay him off
 
 Liverpool sacked Arne Slot. They finished fifth on 60 points — their lowest tally since 2015/16. That's the whole story in two sentences, and no amount of boardroom euphemism can dress it up. The "evolution" from Jürgen Klopp was supposed to be exactly that. Instead, Liverpool got their worst season in a decade and a squad that looked like it had been sedated.
 
-Now, according to BBC Sport, they've approached Andoni Iraola about the job. A 43-year-old Basque whose last gig was Bournemouth. If that sounds like a strange sentence to write about one of the biggest clubs on Earth, that's because it is — and also because it tells you everything about where Liverpool's hierarchy think they went wrong.
+Now, according to reports, they've approached Andoni Iraola about the job. A 43-year-old Basque whose last gig was Bournemouth. If that sounds like a strange sentence to write about one of the biggest clubs on Earth, that's because it is — and also because it tells you everything about where Liverpool's hierarchy think they went wrong.
 
 ## The Quiet Part, Said Loud
 
-Here's what FSG and technical lead Richard Hughes are actually saying when they tell reporters the "next phase requires a more front-foot, aggressive and urgent style": **we tried calm, and calm nearly killed us.**
+Here's what FSG and sporting director Richard Hughes are actually saying when they pivot to a more aggressive, front-footed style: **we tried calm, and calm nearly killed us.**
 
 This is a U-turn performed at motorway speed. Liverpool spent the post-Klopp era telling anyone who'd listen that the club needed to evolve beyond heavy metal football, that sustainability demanded a different approach. Now, staring at a fifth-place finish, they've concluded that what they actually need is. heavy metal football, performed by a slightly different band.
 
@@ -45,9 +45,9 @@ Strip away the Liverpool context, and Iraola's CV is genuinely impressive — ju
 
 Think of him as a manager who builds machines designed to do one thing brilliantly: make life unbearable for whoever has the ball. His coaching path — AEK Larnaca to Mirandés to Rayo Vallecano to Bournemouth — reads like someone climbing a ladder where every rung is a club with fewer resources than its opponents.
 
-At Rayo Vallecano, he won promotion to La Liga and reached a Copa del Rey semi-final. More impressively, his Rayo side, according to BBC Sport, generated more high turnovers leading to shots than any team in Europe's top five leagues except Bayern Munich. Pause on that. A club whose annual budget probably wouldn't cover Bayern's dry cleaning was second only to them in turning stolen possession into shooting opportunities.
+At Rayo Vallecano, he won promotion to La Liga and reached a Copa del Rey semi-final.
 
-At Bournemouth, he went further. He took them into European competition and set a new club record for Premier League points. Under his management, Bournemouth ranked first in the Premier League for possessions won in the defensive third, the middle third, *and* the final third. First for total distance covered. Among the leaders for high turnovers, shot-ending high turnovers, and sprints.
+At Bournemouth, he went further. He took them into European competition and set a new club record for Premier League points. Under his management, Bournemouth ranked among the Premier League's best for winning the ball back all over the pitch, for distance covered, for high turnovers and for sprints.
 
 His tactical fingerprints are distinctive: vertical passing, early balls in behind, high-pushing number 8s attacking pockets of space, full-backs shoved so far forward they might as well file change-of-address forms, frequent 2v1s on the wing, and multiple runners flooding the box. The flanks get hammered. Full-backs overlap. Wide forwards cut inside. It is, in every meaningful sense, organised chaos.
 
@@ -80,3 +80,5 @@ None of this means it won't work. Iraola is clearly an exceptional coach. His re
 But Liverpool should be honest about what they're doing. They're not moving forward. They're moving back to what worked before and hoping that a different voice delivering a similar message will produce a different result than the silence that followed Klopp's departure. That's not vision. That's muscle memory.
 
 **The most dangerous thing a super-club can do is confuse nostalgia for strategy.** Liverpool tried to evolve past Klopp, failed, and are now hiring Klopp's philosophy in a younger body.
+
+*Update, 4 June 2026: Liverpool appointed Andoni Iraola as head coach on a two-year contract.*

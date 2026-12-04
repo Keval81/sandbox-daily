@@ -40,9 +40,9 @@ A points-per-game average of 1.59 across the season. That translates, over a ful
 
 The raw record is bad enough. But the split between home and away tells you where the rot really lives.
 
-At Anfield, Liverpool averaged 1.94 points per game — respectable, if unspectacular. The famous ground still does its job, mostly. Away from home, though, the number craters to 1.26 points per game. That's closer to a relegation candidate's travel form than a title contender's.
+At Anfield, Liverpool's points return stayed respectable, if unspectacular. The famous ground still does its job, mostly. Away from home, though, the number craters. That's closer to a relegation candidate's travel form than a title contender's.
 
-The away defeats read like a tour of humiliation. Aston Villa put four past them in a 4–2 win. Manchester United beat them 3–2. Brighton managed 2–1. They also dropped points at Chelsea, Crystal Palace, and Manchester City. Liverpool on the road this season have been like a house cat released into the wild: occasionally competent, mostly confused, frequently mauled.
+The away defeats read like a tour of humiliation. Aston Villa put four past them in a 4–2 win. Brighton managed 2–1. They also dropped points at Chelsea, Crystal Palace, and Manchester City. Liverpool on the road this season have been like a house cat released into the wild: occasionally competent, mostly confused, frequently mauled.
 
 ## The Defence That Dissolved
 
@@ -60,7 +60,7 @@ He wasn't alone. Across the board, the summer signings struggled to integrate in
 
 ## The Salah Question (And The Depth Behind Him)
 
-Mohamed Salah scored against Everton, Fulham, Wolves, Burnley, and Bournemouth. Notice anything about that list? It's the bottom half of the table, essentially. The bread-and-butter fixtures. The games where individual brilliance can paper over collective dysfunction.
+Mohamed Salah scored against Everton, Fulham, Wolves, Burnley, and Bournemouth. Notice anything about that list? Mostly the lower reaches of the table. The bread-and-butter fixtures. The games where individual brilliance can paper over collective dysfunction.
 
 Van Dijk, Gakpo, Szoboszlai, Gravenberch, Mac Allister — none of them short on quality, all of them contributing in stretches throughout the campaign. The problem was never personnel quality in isolation — it was what happened when those individuals were asked to function as a unit, particularly away from home, and particularly in the season's closing weeks.
 

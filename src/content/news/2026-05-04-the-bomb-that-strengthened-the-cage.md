@@ -29,11 +29,11 @@ There is a special kind of stupidity reserved for people who believe you can bom
 
 ## What Actually Happened
 
-Before the war, Iran's streets were alive with defiance. According to HRANA, the Washington-based Human Rights Activists News Agency, more than 53,000 people were arrested during anti-regime protests in January alone. Fifty-three thousand. That is not a protest movement — that is a population in revolt.
+Before the war, Iran's streets were alive with defiance. According to HRANA, the Washington-based Human Rights Activists News Agency, at least 50,235 arrests were linked to the anti-regime protests that peaked in January. Fifty thousand. That is not a protest movement — that is a population in revolt.
 
 Then the war came. And everything got worse.
 
-Many thousands more have been detained since the fighting began. Twenty-one political detainees were hanged during the war in a very short period — reportedly the highest number of political detainee executions in over thirty years. Among those executed were people linked to the January protests, members of opposition groups, and individuals accused of spying. The regime did not pause its internal repression to focus on the external threat. It used the external threat as fuel.
+Many thousands more have been detained since the fighting began. Twenty-one political detainees were reportedly hanged during the war in a very short period — said to be the highest number of political detainee executions in over thirty years. Among those executed were people linked to the January protests, members of opposition groups, and individuals accused of spying. The regime did not pause its internal repression to focus on the external threat. It used the external threat as fuel.
 
 A lawyer working with detainees told the BBC that prison conditions became even harsher during wartime. Opposition presence has effectively vanished from the streets. The regime has been described as "master of life and death." Independent journalists inside Iran now fear that simply reporting facts about the war could be treated not as a political offence but as espionage — a charge that carries the death penalty.
 
@@ -57,7 +57,7 @@ Now imagine someone throws a brick through your front window.
 
 Suddenly, you don't have rebellious kids. You have a family under siege. And anyone who keeps complaining about curfew while the house is under attack isn't a free thinker anymore — they're a traitor to the family. You didn't have to change the rules. The brick changed the context.
 
-That is what war did for the Iranian regime. The 53,000 arrests before the war were a sign of weakness — a government flailing against a population that had lost its fear. The executions and detentions during the war are a sign of something far darker: a government that has regained the narrative.
+That is what war did for the Iranian regime. The 50,000-plus arrests before the war were a sign of weakness — a government flailing against a population that had lost its fear. The executions and detentions during the war are a sign of something far darker: a government that has regained the narrative.
 
 Independent journalists used to worry about political charges. Now they worry about espionage charges. The war didn't create this escalation, but it handed the regime the rhetorical framework to justify it. Every crackdown is now a matter of national survival. Every hanging is wartime justice.
 
@@ -81,6 +81,6 @@ But here is what we can see through that keyhole: twenty-one political hangings 
 
 The West's theory of the case was simple and satisfying: apply enough external pressure and the regime cracks, the people rise, freedom blooms. It is the geopolitical equivalent of believing that if you just shake the vending machine hard enough, everything falls out for free — when all you've done is weld it shut.
 
-The people who protested in January did something genuinely brave. They stood up in a country where standing up can get you killed. Military escalation did not reward their bravery. It punished it. The regime did not liberalise under pressure. It consolidated. And the 53,000 names on those arrest lists are not abstractions. They are individuals who bet on change and are now living — or dying — with the consequences of a war that was supposed to help them.
+The people who protested in January did something genuinely brave. They stood up in a country where standing up can get you killed. Military escalation did not reward their bravery. It punished it. The regime did not liberalise under pressure. It consolidated. And the 50,000-plus names on those arrest lists are not abstractions. They are individuals who bet on change and are now living — or dying — with the consequences of a war that was supposed to help them.
 
 **War gave the Iranian regime exactly what no amount of domestic repression could achieve on its own: a reason.**

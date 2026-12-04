@@ -48,7 +48,7 @@ The next geopolitical crisis will not begin with a formal declaration of war. It
 
 Iran has seized a vessel called the *Hui Chuan*. The ship is described as a "floating armoury" — a term that sounds like it was invented by a spy novelist but is, in fact, a real category of vessel — one that stores and transfers weapons at sea, typically for private maritime security. The *Hui Chuan* had spent the previous month drifting off the north-east coasts of Oman and the UAE, doing whatever it is that floating armouries do when they're floating and armouring.
 
-Here is what we do not know: who owns the *Hui Chuan*, what flag it sails under, who crewed it, who operated it, or under what legal or military justification Iran seized it. That is a rather spectacular amount of not-knowing for a story involving a warship-adjacent vessel and a sovereign state's navy.
+Here is what was unclear at first and is only partly resolved: Bloomberg has since reported that the *Hui Chuan* belongs to a Hong Kong-based Chinese security firm, Sinoguards, and sails under a Honduran flag. Still unexplained is under what legal or military justification Iran seized it. That is a rather spectacular amount of not-knowing for a story involving a warship-adjacent vessel and a sovereign state's navy.
 
 Separately, an Indian-flagged vessel called the *Haji Ali* was attacked off the coast of Oman — struck by what is described as a suspected drone or missile before sinking. All crew were rescued safely, which is the lone unambiguous piece of good news in this entire affair. Whether these two incidents are connected, nobody has established. Both occurred in or around the approaches to the Strait of Hormuz.
 
@@ -66,7 +66,7 @@ This is the mechanism by which two murky incidents involving ships most people h
 
 Here is what most commentary will miss: **the ambiguity is not a failure of intelligence or reporting. The ambiguity is the point.**
 
-A floating armoury is the perfect emblem of the modern grey zone. Not a warship, not a civilian cargo vessel — it exists in the deliberate gap between those categories, armed enough to be dangerous, civilian enough to be deniable. Ownership, flag state, operator: all unspecified. It is a vessel seemingly designed to make the question "whose is it and what is it doing?" as difficult to answer as possible.
+A floating armoury is the perfect emblem of the modern grey zone. Not a warship, not a civilian cargo vessel — it exists in the deliberate gap between those categories, armed enough to be dangerous, civilian enough to be deniable. Ownership and flag state: unspecified in the first reports. It is a vessel seemingly designed to make the question "whose is it and what is it doing?" as difficult to answer as possible.
 
 Now pair that with Iran's seizure — conducted under a legal or military justification that is, likewise, unspecified. Was it lawful interdiction? An act of aggression? Enforcement of sanctions? A provocation? A response to a provocation? Nobody is saying, which means everybody gets to believe whatever is most convenient.
 

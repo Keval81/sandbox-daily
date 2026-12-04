@@ -45,9 +45,9 @@ approved_at: '2026-05-14T18:55:02.765Z'
 
 # The Dead Did More for Biodiversity Than the Living
 
-The most successful pollinator conservation project in New York State wasn't a project at all. Nobody applied for a grant. Nobody held a stakeholder meeting. Nobody published a white paper with the word "synergies" in the title. A cemetery in Ithaca simply buried people and then — here's the revolutionary part — *stopped touching the ground*.
+One of the most striking pollinator discoveries in New York State wasn't a project at all. Nobody applied for a grant. Nobody held a stakeholder meeting. Nobody published a white paper with the word "synergies" in the title. A cemetery in Ithaca simply buried people and then — here's the revolutionary part — *stopped touching the ground*.
 
-The result: an estimated 5.5 million bees, hiding in plain sight for over a century, doing more for local agriculture than any initiative with a logo and a newsletter.
+The result: an estimated 5.5 million bees, hiding in plain sight for over a century, quietly supporting local pollination with no logo and no newsletter.
 
 ## What's Under the Headstones
 
@@ -65,7 +65,7 @@ These are solitary mining bees. Each female builds and provisions her own nest. 
 
 This distinction matters enormously. Solitary mining bees are typically less aggressive than honeybees — mostly because they have nothing collective to protect. A solitary bee defending her nest has roughly the same defensive posture as someone protecting a studio apartment: she'd prefer you just didn't come in.
 
-And here's the number that should reframe how you think about bees entirely: an estimated 70 to 80 percent of all bees are ground-nesting solitary species. The honeybee — the one with the branding deal, the cartoon cameos, the "Save the Bees" bumper stickers — is the minority. We've been obsessing over the celebrity while ignoring the workforce.
+And here's the number that should reframe how you think about bees entirely: roughly 75 percent of all bees are ground-nesting solitary species. The honeybee — the one with the branding deal, the cartoon cameos, the "Save the Bees" bumper stickers — is the minority. We've been obsessing over the celebrity while ignoring the workforce.
 
 ## Why a Cemetery Is, Accidentally, a Perfect Bee Sanctuary
 
@@ -79,11 +79,11 @@ The cemetery, by contrast, is a place where the living have promised — for onc
 
 ## The Pollination Economy Nobody Noticed
 
-The East Lawn bees aren't just an ecological curiosity. They're likely major pollinators of nearby fruit crops, including apples, cherries, and blueberries. The cemetery sits near a Cornell orchard, and the bees may be doing significant pollination work for it. Mining bees may even outperform honeybees in some fruit-pollination settings, thanks in part to their body hair and the way dry pollen transfers between blossoms — a mechanism that makes them highly efficient at the job.
+The East Lawn bees aren't just an ecological curiosity. They may be significant pollinators of nearby fruit crops, apples in particular. The cemetery sits about a third of a mile from Cornell Orchards, and the bees may be doing significant pollination work for it.
 
 Think about what that means. For potentially over a century, millions of solitary bees have been subsidising local agriculture from a graveyard nobody thought of as wild. The economic value was invisible because nobody was looking for it, and nobody was looking because the bees weren't honeybees and the habitat wasn't a nature reserve.
 
-The site isn't just bees, either. Researchers found cuckoo bees — parasitic species that exploit host nests — and possibly blister beetles or other associate species. A broader ecological network exists around the nesting aggregation. The cemetery isn't a single-species story. It's a functioning ecosystem that emerged because humans, for reasons having nothing to do with ecology, decided to maintain one patch of ground in a state of benign neglect.
+The site isn't just bees, either. Researchers found cuckoo bees — parasitic species that exploit host nests. A broader ecological network exists around the nesting aggregation. The cemetery isn't a single-species story. It's a functioning ecosystem that emerged because humans, for reasons having nothing to do with ecology, decided to maintain one patch of ground in a state of benign neglect.
 
 ## What This Actually Tells Us
 

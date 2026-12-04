@@ -47,11 +47,11 @@ There is a particular kind of cruelty in being told you belong to a country by i
 
 ## What Happened, Plainly
 
-In July 2024, children were murdered in Southport. What followed online was not grief. It was fabrication. False claims that the attacker was Muslim, a refugee, or a migrant spread within hours and reached enormous audiences. Amnesty International UK described what happened on X/Twitter as a "staggering amplification of hate." A UK Parliament Science and Technology Committee report concluded that misleading and hateful messaging spread rapidly, amplified by recommendation systems, with protests turning violent and often targeting Muslim and migrant communities.
+In July 2024, children were murdered in Southport. What followed online was not grief. It was fabrication. False claims that the attacker was Muslim, a refugee, or a migrant spread within hours and reached enormous audiences. Amnesty International UK described what happened on X/Twitter as a "staggering amplification of hate." A UK Parliament Science, Innovation and Technology Committee report concluded that misleading and hateful messaging spread rapidly, amplified by recommendation systems, with protests turning violent and often targeting Muslim and migrant communities.
 
 The hate wasn't just digital. Hate crimes targeted at Muslims increased 19% in the year ending March 2025, with a spike around the Southport disorder. Race hate crime rose 6%. Religious hate crime rose 3%. Home Office figures for England and Wales recorded 115,990 hate crimes by police — and even that number excludes the Metropolitan Police entirely, due to recording changes. The real figure is higher. How much higher, nobody can say precisely.
 
-Meanwhile, UK adults were spending an average of 4 hours and 20 minutes per day online, with 48% of UK adults' online time spent on services owned by Alphabet or Meta. Reddit's UK reach surged 47% year-on-year, hitting 22.9 million users by May 2024. The audience is captive. The content is relentless.
+Meanwhile, UK adults were spending an average of 4 hours and 20 minutes per day online, with 48% of UK adults' online time spent on services owned by Alphabet or Meta. Reddit grew fastest among large UK social platforms, reaching more than half of UK online adults by June 2024. The audience is captive. The content is relentless.
 
 ## The Thing Nobody Wants to Say
 

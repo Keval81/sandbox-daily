@@ -55,7 +55,7 @@ In 1970, a young Italian physicist walked into Intel's offices in Santa Clara an
 
 He didn't stop there. After leaving Intel in 1974, he co-founded Zilog and created the Z80, one of the most influential processors of the personal computing era. Then he co-founded Synaptics and helped pioneer the touchpad and touchscreen technology you're probably using to read this. The man's fingerprints — sometimes literally — are on the entire arc of modern computing.
 
-He collected the prizes you'd expect: the Kyoto Prize in 1997, the National Medal of Technology and Innovation in 2009, the Enrico Fermi Prize in 2014, and recognition from the Computer History Museum. By any reasonable measure, Faggin had won. He'd built the tools that built the modern world.
+He collected the prizes you'd expect: the Kyoto Prize in 1997 and the National Medal of Technology and Innovation in 2009, along with recognition from the Computer History Museum. By any reasonable measure, Faggin had won. He'd built the tools that built the modern world.
 
 And then he walked away from the victory lap to ask a question nobody in Silicon Valley wanted to hear.
 
@@ -89,7 +89,7 @@ Faggin calls this a failure of scientism — a worldview that mistakes mechanism
 
 ## The Stubborn Fact of Experience
 
- He was born in Vicenza, Italy, in 1941, studied physics at the University of Padua, moved to California in 1968, and spent the next several decades building the foundations of the digital world. He has earned the right to be taken seriously when he says the digital world has limits.
+Faggin was born in Vicenza, Italy, in 1941, studied physics at the University of Padua, moved to California in 1968, and spent the next several decades building the foundations of the digital world. He has earned the right to be taken seriously when he says the digital world has limits.
 
 Consciousness is fundamental — that is his core claim. It is not a byproduct of sufficiently complex information processing. It is not an emergent property that appears when you wire enough transistors together. Something deeper is at work — something physics and engineering have not yet learned to describe — and pretending otherwise is not rigour. It is denial.
 

@@ -115,7 +115,7 @@ Notice, too, what happened to the plan itself. It started, in September 2025, wi
 
 And the negotiation is not over. Netanyahu confirmed talks with US officials continue. "They have ideas," he said. "Some of them are acceptable to us and some are not." Which ideas? He declines to say. That's the point. Ambiguity is the asset here. A vague objection is more durable than a specific one, because a specific demand can be met and a vague one can be endlessly re-explained.
 
-Meanwhile the abstraction has a body count under it. The veteran correspondent Jeremy Bowen judged on 31 July that Hamas is "diminished, but still part of the picture" — which tells you the "complete disarmament" already announced was, at best, aspirational. And four days before Netanyahu's rejection, Gaza held a mass funeral for 112 Palestinians killed in a 2023 Israeli strike. That is the human scale the word "genuinely" is casually parked on top of. While diplomats argue over who lowers their weapon first, the people underneath the argument are being buried three years late.
+Meanwhile the abstraction has a body count under it. The "complete disarmament" announced in July was, at best, aspirational. And five days before Netanyahu's rejection, on 4 August, Gaza held a mass funeral for 112 people whose remains were recovered from a building hit in a 2023 Israeli strike. That is the human scale the word "genuinely" is casually parked on top of. While diplomats argue over who lowers their weapon first, the people underneath the argument are being buried three years late.
 
 ## The takeaway
 

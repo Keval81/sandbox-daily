@@ -32,7 +32,7 @@ Canelo Álvarez doesn't need to lose to David Benavidez. He already has. Not in 
 
 ## What We Know
 
-Here is what is not in dispute. Canelo Álvarez is a multi-division champion with a career built on timing, upper-body defence, body punching, compact counters, ring IQ, and a composure that borders on eerie. He fights in measured bursts — controlled exchanges where he slips and rolls at close range, finds leverage in the pocket, and makes opponents pay for every committed punch. By any honest measure, one of the most technically refined fighters of his generation.
+Here is what is not in dispute. Canelo Álvarez is a multi-division champion with a career built on timing, upper-body defence, body punching, compact counters, ring IQ, and a composure that borders on eerie. He fights in measured bursts — controlled exchanges where he slips and rolls at close range, finds leverage in the pocket, and makes opponents pay for every committed punch. By any honest measure, one of the most technically refined fighters of his generation. He is also coming off a loss to Terence Crawford that cost him his super middleweight titles.
 
 Then there's Benavidez. Younger. Physically larger. Heavier. Fast hands for a big man, sustained offensive pressure, high-volume punching, and combinations that carry genuine spite. He has operated around super middleweight and the lighter edge of light heavyweight territory. He is also — and this matters — hittable during exchanges, offering openings in rhythm that a counter-puncher of Canelo's calibre would, in theory, feast on.
 
@@ -62,7 +62,7 @@ The technical response is obvious: Benavidez is hittable. He gives openings. A c
 
 Canelo fights in measured bursts. Benavidez fights in sustained storms. The question isn't whether Canelo can land clean counters — he almost certainly can. The question is whether measured bursts are enough against a man who doesn't stop throwing, who's bigger in every dimension, and who hits with combinations that don't politely wait for the defensive response.
 
-Public perception has drifted in a revealing direction. For years, the default assumption was Canelo's class would prevail. But as the delay has stretched on — years now, not months — more and more observers have begun to interpret the avoidance itself as evidence. Not proof that Canelo would lose, but proof that Canelo *thinks he might*.
+Public perception has drifted in a revealing direction. For years, the default assumption was Canelo's class would prevail. But as the delay has stretched on — years now, not months — more and more observers have begun to interpret the avoidance itself as evidence. Not proof that Canelo would lose, but, in this paper's view, a sign that Canelo *thinks he might*.
 
 ## Strategic Genius or Strategic Cowardice?
 

@@ -30,7 +30,7 @@ It turns out that "taking back control" has a shelf life, and that shelf life is
 
 ## What's Actually Happening
 
-The UK is preparing to open talks on joining the EU's €90 billion loan scheme for Ukraine — a structured financing vehicle worth approximately £78 billion, designed to funnel military equipment and support to Kyiv. The discussions are circling a European gathering in Yerevan, Armenia, where Prime Minister Keir Starmer is expected to make the case for closer cooperation.
+The UK is preparing to open talks on joining the EU's €90 billion loan scheme for Ukraine — a structured financing vehicle worth approximately £78 billion, with €60 billion earmarked for weapons and €30 billion for Ukraine's budget needs. The discussions are circling a European gathering in Yerevan, Armenia, where Prime Minister Keir Starmer is expected to make the case for closer cooperation.
 
 Nobody has signed anything. No financial contribution has been settled. This is the beginning of negotiations, not the end of them. But the direction of travel is unmistakable: Britain is walking toward an EU-led strategic mechanism and asking to be let in.
 
@@ -72,10 +72,10 @@ This isn't a betrayal of sovereignty. Sovereignty is the right to make choices, 
 
 The people who will scream loudest about this are the ones who always confused sovereignty with isolation. That's like confusing freedom with living alone in a cave.
 
-The reporting across the BBC, Sky, Reuters, and the Evening Standard all landed on the same day, which tells you this was a coordinated briefing. The government wants this known. They want credit for it. They believe — probably correctly — that "strengthening Ukraine's defence" is popular enough to absorb the political cost of the words "EU scheme."
+The reporting across the BBC, Sky, Reuters, and the Evening Standard all landed on the same day, which suggests a coordinated briefing. The government appears to want this known, and to want credit for it. It seems to believe — probably correctly — that "strengthening Ukraine's defence" is popular enough to absorb the political cost of the words "EU scheme."
 
 ## The Verdict
 
-What happened in Yerevan isn't complicated. Britain looked at the reality of European security in 2026, looked at, and chose reality. The war in Ukraine didn't change Britain's strategic interests — those were always European, always collective, always dependent on coordination with neighbours. What the war did was make it embarrassing to pretend otherwise.
+What happened in Yerevan isn't complicated. Britain looked at the reality of European security in 2026 and chose to deal with it. The war in Ukraine didn't change Britain's strategic interests — those were always European, always collective, always dependent on coordination with neighbours. What the war did was make it embarrassing to pretend otherwise.
 
 The Brexit foreign policy fantasy was never killed by a single blow. It died of exposure. Keir Starmer isn't burying it. He's just the one holding the shovel when everyone finally admits the thing stopped breathing years ago.

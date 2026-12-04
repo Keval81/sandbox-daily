@@ -15,12 +15,12 @@ editor_notes: 'Fixed 1 unsourced-assertion, 2 over-explanations, 1 formulaic-hea
 original_title: Six Months Is a Miracle Now
 standfirst: >-
   The FDA has approved daraxonrasib (Rasonque), a once-daily pill lifting
-  average survival from 6.6 to 13.2 months — real progress that also lays bare
+  median survival from 6.7 to 13.2 months in previously treated patients — real progress that also lays bare
   how little medicine could offer patients before.
 social_post: >-
   The most promising pancreatic cancer drug in years just doubled survival — to
   13 months. 'Doubling' sounds like a leap until you remember the baseline was
-  6.6. A genuine win, and an indictment of how empty the shelf was. Is six extra
+  6.7. A genuine win, and an indictment of how empty the shelf was. Is six extra
   months a breakthrough or a verdict?
 packaged_at: '2026-08-27T21:44:28.969Z'
 editorial_score:
@@ -73,7 +73,7 @@ approved_at: '2026-08-29T06:48:50.893Z'
 
 Here is a sentence that should make you angry before it makes you hopeful: the most promising pancreatic cancer drug in years buys the average patient an extra six and a half months of life, and everyone is calling it a triumph. They are right to. That is the horror of it.
 
-The US Food and Drug Administration has approved daraxonrasib — sold under the name Rasonque, made by Revolution Medicines — to treat pancreatic cancer. It is a pill. You take it once a day. In a late-stage trial of 500 patients, it pushed average survival to 13.2 months, up from 6.6 months on chemotherapy, which until now was the best medicine had to offer. The FDA called it a "critical new option for patients facing an extraordinarily difficult and historically hard-to-treat cancer" and cleared it a full six months ahead of its own deadline, which regulators do roughly as often as they hand out compliments.
+The US Food and Drug Administration has approved daraxonrasib — sold under the name Rasonque, made by Revolution Medicines — to treat metastatic pancreatic cancer in adults whose disease has progressed after at least one earlier treatment, or who cannot have combination chemotherapy. It is a pill. You take it once a day. In a late-stage trial of 500 patients, it pushed median survival to 13.2 months, up from 6.7 months on chemotherapy, which until now was the best medicine had to offer. The FDA called it a "critical new option for patients facing an extraordinarily difficult and historically hard-to-treat cancer" and cleared it a full six months ahead of its own deadline, which regulators do roughly as often as they hand out compliments.
 
 So the drug nearly doubled how long people live. Genuinely good news. But hold that phrase — "nearly doubled" — up to the light, and you see what it's really telling you.
 
@@ -81,7 +81,7 @@ So the drug nearly doubled how long people live. Genuinely good news. But hold t
 
 You can only double a very small number and still end up with a very small number. Two times almost nothing is almost nothing.
 
-Doubling survival sounds like a leap. In most cancers it would be. But the starting point here was six and a half months, and that tells you less about the new drug than about the wasteland it landed in. Pancreatic cancer carries the highest mortality rate of any major cancer. More than half of the people diagnosed with it die within three months. Roughly 67,000 Americans get that diagnosis every year, and it is usually caught late, when the tumour has already made its plans.
+Doubling survival sounds like a leap. In most cancers it would be. But the starting point here was six and a half months, and that tells you less about the new drug than about the wasteland it landed in. Pancreatic cancer carries the highest mortality rate of any major cancer. Roughly 67,000 Americans get that diagnosis every year, and it is usually caught late, when the tumour has already made its plans.
 
 For decades, the standard treatment was chemotherapy, and the honest translation of "standard of care" was "we will poison you, buy you a season, and hope." That a single daily pill can beat that baseline is real progress. It is also an indictment. When your field's great breakthrough is measured in months, the news isn't only how far you've come. It's how catastrophically empty the shelf was to begin with.
 

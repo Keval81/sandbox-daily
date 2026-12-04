@@ -15,8 +15,8 @@ editor_notes: 'Fixed 1 formulaic-header, 1 over-explanation, 1 unsourced-asserti
 original_title: Hamas Wants the Rulebook Enforced. Read That Twice.
 standfirst: >-
   For the first time Hamas has agreed to disarm and is urging mediators to
-  enforce Trump's Gaza peace plan. Netanyahu rejected the roadmap on August 8 —
-  but his 'no' was aimed at the far-right coalition he needs to survive Israel's
+  enforce Trump's Gaza peace plan. Netanyahu rejected the roadmap on August 9 —
+  but, the piece argues, his 'no' was aimed at the far-right coalition he needs to survive Israel's
   coming election.
 social_post: >-
   The strangest sentence of 2026: Hamas is begging the world to enforce the
@@ -78,19 +78,19 @@ Here is one of the strangest sentences of the decade: the group now pleading wit
 
 The same Hamas that on 7 October 2023 led an attack on southern Israel that killed roughly 1,200 people and took 251 hostage is, in August 2026, the side saying *yes*. It has agreed, for the first time, to disarm. And when Israel's Prime Minister said no, Hamas didn't storm off. It "reaffirmed its commitment," declared itself ready "to engage seriously and responsibly," and called on the mediators to make sure all parties comply.
 
-Meanwhile, the man who said no is Benjamin Netanyahu — whose closest ally, Donald Trump, called this very plan "a monumental step toward lasting peace and security" barely a week earlier. If you had drawn up the cast list two years ago, you'd have the roles exactly backwards.
+Meanwhile, the man who said no is Benjamin Netanyahu — whose closest ally, Donald Trump, called this very plan "a monumental step toward lasting peace and security" about ten days earlier. If you had drawn up the cast list two years ago, you'd have the roles exactly backwards.
 
 ## What Actually Happened
 
 The bones of the story are simple. Trump announced a Gaza peace plan in September 2025 — twenty points, published in full on 9 October 2025. An initial ceasefire was agreed that same month, though Israel has kept up strikes on Gaza ever since. In July 2026 the Board of Peace, the body overseeing all this, announced an agreement for the "complete disarmament" of Hamas and other armed groups.
 
-Then came the fine print. This August, a 15-point document appeared, designed to turn the grand plan into actual steps on actual days. On Sunday 8 August, at a cabinet meeting, Netanyahu killed it in one line: **"Israel rejects the 15-point document."** The army, he added, "will not carry out any withdrawal until Hamas is genuinely disarmed."
+Then came the fine print. This August, a 15-point document appeared, designed to turn the grand plan into actual steps on actual days. On Sunday 9 August, at a cabinet meeting, Netanyahu killed it in one line: **"Israel rejects the 15-point document."** The army, he added, "will not carry out any withdrawal until Hamas is genuinely disarmed."
 
 So the peace plan has a signature from the White House, a yes from Hamas, and a rejection from the one leader Trump considers a friend. That is not a diplomatic breakdown. That is a diplomatic plot twist.
 
 ## The Word "Rejects" Is Aimed at Jerusalem, Not Washington
 
-Here is the part most coverage misses. Netanyahu did not reject peace. He rejected a *document*, loudly, in front of a specific audience — and that audience is not Hamas, and it is not Donald Trump. It is the men sitting a few chairs down from him.
+Here is the part most coverage misses, in this paper's reading. Netanyahu did not reject peace. He rejected a *document*, loudly, in front of a specific audience — and that audience is not Hamas, and it is not Donald Trump. It is the men sitting a few chairs down from him.
 
 Israel goes to the polls within months. The far-right members of his own coalition have called for a fresh cabinet vote to end the Gaza plan outright. National Security Minister Itamar Ben Gvir dismissed the draft as "not acceptable." For a coalition held together with tape and threats, "Israel rejects the 15-point document" is not a foreign-policy statement. It is a firewall.
 
@@ -114,9 +114,9 @@ Which makes Netanyahu's objection curious. He's demanding proof of real disarmam
 
 ## The Numbers You're Meant to Forget
 
-While the choreography plays out in cabinet rooms, the ground tells its own story. The United Nations puts the number of displaced people in Gaza at around 1.9 million — ninety percent of the entire population. That is not a statistic; that is nearly everyone, with nowhere to go.
+While the choreography plays out in cabinet rooms, the ground tells its own story. A UN update from September 2025 put the number of displaced people in Gaza at at least 1.9 million — about ninety percent of the entire population. That is not a statistic; that is nearly everyone, with nowhere to go.
 
-More than 73,000 people have been killed in Israel's campaign, according to the Gaza health ministry — figures the UN considers reliable.
+At least 73,349 people had been killed in Israel's campaign by early August, according to the Gaza health ministry.
 
 Those are the stakes hiding behind the phrase "the 15-point document." Every week the choreography drags on, the counting continues.
 
@@ -126,4 +126,4 @@ Let's be clear about what we are watching, because the labels are lying to us. T
 
 A senior Board of Peace official said on Sunday that the plan "remains the only way forward." That is the quiet fact under all the noise. Both sides have already agreed, in principle, to the shape of the ending — disarmament, withdrawal, verified step by step. What's left is not the substance. It's the timing, and the timing is hostage to Israeli coalition arithmetic.
 
-Netanyahu isn't saying no to peace. He's saying no to losing his government. Those are very different sentences, and only one of them is written in the deaths of 73,000 people.
+Netanyahu isn't saying no to peace. He's saying no to losing his government. Those are very different sentences, and only one of them is written in the deaths of more than 73,000 people.

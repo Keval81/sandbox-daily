@@ -93,7 +93,7 @@ Nirmal Purja did not die on the mountain he set out to climb. He died on the one
 
 His final post on X, published on Monday, reads now like a confession dressed as inspiration. The plan for Pakistan, he wrote, was "to climb just G2" — Gasherbrum II. Then, just before flying out, he did the arithmetic. Adding Broad Peak would leave him a single mountain short of becoming the first person in history to climb all 14 eight-thousanders twice, without oxygen. "This wasn't planned," he wrote. "But opportunities don't scream: they whisper to those already working in silence."
 
-On Thursday, an avalanche on Broad Peak killed ten people. On Saturday his company, Elite Expeditions, confirmed he was among them. On Sunday, the Alpine Club of Pakistan announced that his body had been found at around 5,700m. Rescuers reported seeing three more bodies nearby, still unidentified. A ground team is bringing them down to a Japanese camp.
+On Thursday, an avalanche on Broad Peak killed ten people. On Saturday his company, Elite Expeditions, confirmed he was among them. On Sunday, the Alpine Club of Pakistan announced that his body had been found.
 
 ## The Phenomenon
 
@@ -119,14 +119,14 @@ Imagine achievement as a video game where the developers keep patching in a hard
 
 Now add the crucial detail that separates this from a video game: in this one, you have a real body, real lungs, and a real three-year-old at home in Hampshire. There's no respawn.
 
-And notice which mountain the machine chose for him. Broad Peak is the smallest of the 14 eight-thousanders — it clears the 8,000-metre line by under 50 metres. If the eight-thousanders were a nightclub with a strict height requirement, Broad Peak is the one that got in wearing lifts in its shoes. You'd assume "smallest" means "safest." It doesn't. Broad Peak is regarded as one of the tougher ones. It was first climbed in 1957 by an Austrian expedition, and dozens have died on it since; 2013 alone killed at least six. "Smallest" here means it still qualifies to kill you, and reliably does.
+And notice which mountain the machine chose for him. Broad Peak is among the smallest of the 14 eight-thousanders — it clears the 8,000-metre line by about 50 metres (it stands at 8,051m). If the eight-thousanders were a nightclub with a strict height requirement, Broad Peak is the one that got in wearing lifts in its shoes. You'd assume "smallest" means "safest." It doesn't. Broad Peak is regarded as one of the tougher ones. It was first climbed in 1957 by an Austrian expedition, and climbers have died on it since. "Smallest" here means it still qualifies to kill you, and reliably does.
 
-So the man who once needed to summit the fourteen biggest mountains on Earth ended his life adding the runt of the litter to his list — not because it was a summit he burned to stand on, but because it was the one square missing from a scoring grid he'd designed. That is the whole tragedy in one sentence.
+So the man who once needed to summit the fourteen biggest mountains on Earth ended his life adding one of the runts of the litter to his list — not because it was a summit he burned to stand on, but because it was the one square missing from a scoring grid he'd designed. That is the whole tragedy in one sentence.
 
 ## The Shorter List
 
 There's a phrase Purja used after his 189-day record that has aged into something almost unbearable: "I hope to have proven that anything is possible with some determination, self-belief and positivity." He meant it as encouragement, and millions took it that way. But "nothing is impossible" is a lie, and it's a specific kind of lie — the kind that removes the word *stop* from your vocabulary. Nature keeps a much shorter, much older list of things that are entirely possible, and one of them is a wall of snow coming down a mountain that was not even on your plan a week earlier.
 
-Six of the ten who died were Nepalese. The named dead recovered so far are Mallory Geis, Nadhira Ahmed Abdullah Al Harthy, Pur Bahadur Gurung, and Purja himself. Three more lie sighted but unnamed on the same slope. Nepal's Prime Minister Balendra Shah said the deaths "shocked us." They shouldn't have. This is what the escalation was always going to cost eventually, because the one record the mountains never let anyone break is their own.
+Five of the ten who died were Nepali. The dead named so far include Mallory Geis, Nadhira Ahmed Abdullah Al Harthy, Pur Bahadur Gurung, and Purja himself. Nepal's Prime Minister Balendra Shah said the deaths "shocked us." They shouldn't have. This is what the escalation was always going to cost eventually, because the one record the mountains never let anyone break is their own.
 
 Purja was extraordinary. He was also proof that "extraordinary" and "safe" are not the same word, and that the most dangerous target in the world is the one you invent solely so that you can be the first to reach it.

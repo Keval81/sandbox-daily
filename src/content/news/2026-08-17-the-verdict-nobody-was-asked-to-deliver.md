@@ -75,7 +75,7 @@ approved_at: '2026-08-17T07:33:06.736Z'
 
 Money doesn't usually hand down judgment. This week it did.
 
-By the weekend, a GoFundMe page for the family of Jason Arday had passed £130,000, gathered from thousands of separate donations in barely two days. It launched on Saturday. Arday, professor of sociology of education at the University of Cambridge, was found dead on Friday. The week before, he had resigned his post amid allegations that he had plagiarised.
+By the weekend, a GoFundMe page for the family of Jason Arday had passed £130,000, gathered from thousands of separate donations in barely two days (later reports put it above £174,000 by Monday evening). It launched on Saturday. Arday, professor of sociology of education at the University of Cambridge, was found dead on Friday. The week before, he had resigned his post amid allegations that he had plagiarised. Arday denied plagiarism, though he accepted that his work contained errors, and Liverpool John Moores University had earlier cleared him of wrongdoing.
 
 The fundraiser was set up by Sir Patrick Vernon, the Windrush campaigner who played a leading role in establishing a national Windrush Day. On Monday at 6pm, the group Stand Up To Racism plans a vigil on the steps of the National Gallery in Trafalgar Square. An open letter defending Arday had already been signed by Vernon, the Green Party leader Zack Polanski, and the crossbench peer Lord Simon Woolley. Meanwhile Cambridge — which had announced an investigation into the circumstances of Arday's "appointment and tenure," meant to feed into a review of how it makes senior hires — is now understood to feel it would be wrong to decide whether to carry on while the family is grieving.
 
@@ -83,7 +83,7 @@ The fundraiser was set up by Sir Patrick Vernon, the Windrush campaigner who pla
 
 Look at what actually happened here, because it matters more than the sad shape of it.
 
-Two tribunals opened on the same set of facts. One is Cambridge's: slow, procedural, staffed by an institution that can take an entire term to approve a reading list and had somehow managed to open an inquiry into its own hiring before pausing it out of decency. The other is the crowd's: fast, emotional, and equipped with a payment processor. The crowd finished first. It reached £130,000 while the formal process was still deciding whether it was allowed to think.
+Two tribunals opened on the same set of facts. One is Cambridge's: slow, procedural, staffed by an institution that can take an entire term to approve a reading list and had somehow managed to open an inquiry into its own hiring. The other is the crowd's: fast, emotional, and equipped with a payment processor. The crowd finished first. It reached £130,000 while the formal process was still deciding whether it was allowed to think.
 
 And this is the thing people are getting wrong. That £130,000 is not a rescue fund. It is a verdict. Thousands of strangers were asked a question — *was this man wronged?* — and they answered it the most British way imaginable, by registering moral outrage through direct debit. Sir Patrick Vernon put the sentiment plainly: "Britain still cares — people, black, white, brown, care and feel angry about the situation." He is right that they care. The trouble is what they were caring *about*.
 
@@ -103,7 +103,7 @@ Think of it like a jury that stormed into the courtroom, delivered a passionate 
 
 This is where the collision becomes permanent, and permanently uncomfortable.
 
-Cambridge has paused. Not stopped — paused, on the grounds that deciding whether to proceed while a family grieves would be indecent. That instinct is humane. It is also a trap. Because the man at the centre of the allegation is now beyond the reach of any tribunal. He cannot answer, cannot defend himself, cannot be cleared and cannot be found guilty. Whatever the manuscripts say, no formal process can now attach a name to a conclusion without doing it to a dead man and his grieving parents and his young family.
+Cambridge is reported to be holding back from deciding how to proceed while a family grieves. That instinct is humane. It is also a trap. Because the man at the centre of the allegation is now beyond the reach of any tribunal. He cannot answer, cannot defend himself, cannot be cleared and cannot be found guilty. Whatever the manuscripts say, no formal process can now attach a name to a conclusion without doing it to a dead man and his grieving parents and his young family.
 
 So the university faces a genuinely ugly choice. Carry on, and you are — in Vernon's words — among the people "still taking shots at him, smearing him now" before he has been buried. He calls it outrageous, and on the human level it is hard to argue. Drop it, and the plagiarism question is simply orphaned: never proven, never disproven, left to drift as gossip forever. At least one Cambridge professor has already argued the investigation should continue. You can see the logic on both sides, which is precisely the problem — there is no clean exit.
 

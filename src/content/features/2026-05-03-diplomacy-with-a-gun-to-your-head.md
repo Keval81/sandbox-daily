@@ -35,7 +35,7 @@ Here is what most coverage will skip past: the medium is the message, and the me
 
 When two governments cannot or will not speak to each other directly, they are telling you something fundamental about the nature of their interaction. Direct communication implies mutual recognition, a basic acknowledgment that the other side has standing. Indirect communication — through intermediaries, through third-party couriers — says the opposite. It says: *we do not grant you the dignity of a direct conversation, but we'd like you to stop doing the thing we don't like.*
 
-Trump made this subtext into text. He said renewed strikes on Iran remained "a possibility" if Iran were to "misbehave." He said the US was "not leaving." Take a moment to absorb the full architecture of that position: *We are negotiating with you, through a third country, while publicly reserving the right to bomb you, and also we're not going anywhere.* 
+Trump made this subtext into text. He said renewed strikes on Iran remained "a possibility" if Iran were to "misbehave." He said the US was not leaving. Take a moment to absorb the full architecture of that position: *We are negotiating with you, through a third country, while publicly reserving the right to bomb you, and also we're not going anywhere.* 
 
 This is not a negotiation between equals. It's a hostage situation with better stationery.
 
@@ -69,6 +69,6 @@ The enrichment question hangs over everything. Iran's denial that it seeks a nuc
 
 What's happening between the US and Iran is not diplomacy — it is two hostile powers performing the rituals of negotiation while the fundamental conditions for actual agreement don't exist. Direct communication doesn't exist. Mutual recognition doesn't exist. The threat of violence hasn't been withdrawn; it's been repackaged as a negotiating chip.
 
-Trump said the US is "not leaving." He said strikes remain a possibility. He said he's waiting for the exact wording of a deal he's been briefed on only in concept. Iran is reviewing a response it received through a country that borders it but has no seat at the table. Congressional patience is thinning.
+Trump said the US is not leaving. He said strikes remain a possibility. He said he's waiting for the exact wording of a deal he's been briefed on only in concept. Iran is reviewing a response it received through a country that borders it but has no seat at the table. Congressional patience is thinning.
 
 If this is what peace talks look like, war never really stopped. It just hired a speechwriter and booked a flight through Islamabad.

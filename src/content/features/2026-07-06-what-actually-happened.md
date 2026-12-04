@@ -89,6 +89,8 @@ status: published
 approved_at: '2026-07-06T13:06:37.746Z'
 ---
 
+# The murder that wasn't 'useful' enough to go viral
+
 The first question a certain kind of person asks about a murder is not "who died?" It's "is he useful?"
 
 Hold that thought, because a young man from Nottingham is dead, and almost nothing about how we now process such news does him any credit.
@@ -99,7 +101,7 @@ Isaac Clare-Watts was 26. He came from Arnold, in Nottinghamshire. He was a qual
 
 On 22 June 2026, at 13:38, Derbyshire Police were called to Stanton Moor in the Peak District, near the Nine Ladies Stone Circle. Isaac had been found dead there, after a summer solstice gathering. A number of people had passed through the area over the weekend. Detective Inspector Tony Owen said "a young man's life has been taken in the most brutal way," and asked anyone who was there between 19 and 23 June, or anyone holding dashcam footage, to come forward.
 
-A 41-year-old man was arrested early on, then released on bail. Later, police arrested and charged Szymon Babynko, 23, of Commonwealth Way, London, described as a Polish national. He faces a charge of murdering Isaac, a charge of attempted murder over a separate incident on Hady Lane, Chesterfield, on 25 June, and a charge of possessing an offensive weapon. He appeared first at Southern Derbyshire Magistrates' Court, then at Derby Crown Court by video-link. He was not asked to enter a plea. He was remanded in custody. A plea hearing is set for 25 September 2026, and Judge Shaun Smith KC said a trial would land either in November 2026 or, more likely, March 2027.
+A 41-year-old man was arrested early on, then released on bail. Later, police arrested and charged Szymon Babynko, 23, of Commonwealth Way, London, described as a Polish national. He faces a charge of murdering Isaac, a charge of attempted murder over a separate incident on Hady Lane, Chesterfield, on 25 June, and a charge of possessing an offensive weapon. He appeared first at Southern Derbyshire Magistrates' Court, then at Derby Crown Court by video-link. He was not asked to enter a plea. He was remanded in custody. ITV reported that a trial would be held either in November 2026 or in March 2027; other outlets report a provisional trial date of 23 November 2026.
 
 He is accused. He is not convicted. A court will decide what happened. Everything after this point is about us, not him.
 
@@ -107,7 +109,7 @@ He is accused. He is not convicted. A court will decide what happened. Everythin
 
 Here is the part I find genuinely bleak. Somewhere, as this story surfaced, a certain kind of reader ran it through a filter before feeling anything at all. Where was the accused from? Poland. Where did he live? London. Any small boats? Any asylum hotel? Any failed deportation? No, no, and no. Nothing in the reporting links this death to Channel crossings, refugee accommodation, or immigration enforcement of any kind.
 
-And so — this is the ugly bit — the story was quietly filed as **not useful**. A few smaller, right-leaning accounts on X poked at it. It didn't catch. There's no evidence of any coordinated push by the big political influencers, no evidence Elon Musk said a word. The machine sniffed the corpse, found no narrative meat on the bone, and moved on.
+And so — this is the ugly bit — the story was quietly filed as **not useful**. The machine sniffed the corpse, found no narrative meat on the bone, and moved on.
 
 The lesson people usually draw here is the tediously predictable one: "Why isn't THIS trending? Where's the outrage?" The person writing "the media is burying this" has performed exactly the same audit as the ghoul who wanted to amplify it. They checked the death for political nutrition, found some, and got angry the algorithm didn't pay out. The complaint isn't compassion. It's an invoice.
 
@@ -137,6 +139,6 @@ DI Owen's words are worth reading again, because they contain no template at all
 
 ## Owed grief, not a verdict
 
-A carpenter from Arnold is dead near a ring of ancient stones. A court will now do the slow, unglamorous work of establishing what happened, and it will take until next spring to get there. That is the entire story, and it is enough.
+A carpenter from Arnold is dead near a ring of ancient stones. A court will now do the slow, unglamorous work of establishing what happened, and it may take until next spring to get there. That is the entire story, and it is enough.
 
 The measure of a decent person isn't how loudly they react when a death confirms their politics. It's whether they can look at a killing that confirms nothing, offers no ammunition, and hands them no enemy — and still feel the full weight of it. Isaac Clare-Watts is owed grief, not a verdict on his usefulness. Anyone running the audit has already told you exactly what they'd do with your death, too.

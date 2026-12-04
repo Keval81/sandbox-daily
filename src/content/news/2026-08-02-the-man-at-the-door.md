@@ -15,11 +15,11 @@ editor_notes: Fixed 2 over-explanations
 original_title: The Man at the Door
 standfirst: >-
   When a woman carrying a bomb tried to enter a Moscow restaurant on 1 August, a
-  security guard stopped her at the door. Three died there — not the roomful
+  security guard stopped her at the door. Three died at the scene — not the roomful
   inside — while pundits raced to blame Kyiv.
 social_post: >-
   An unnamed guard stopped a Moscow bomber at the door and died doing it —
-  turning a massacre into three deaths. Everyone chased the Ukraine angle and
+  turning a massacre into a smaller toll. Everyone chased the Ukraine angle and
   stepped straight over him. Why do we always skip the one person who actually
   did something?
 packaged_at: '2026-08-02T12:28:36.831Z'
@@ -79,9 +79,9 @@ And in that stampede toward the big story, almost everyone stepped straight over
 
 At around 20:00 on Saturday 1 August 2026, a homemade bomb went off outside the Balzi Rossi restaurant on Kudrinskaya Square, near the centre of Moscow. Balzi Rossi is Italian, and it sits inside one of the city's landmark Stalin-era skyscrapers — the kind of vast, heavy building designed to make a person feel small. That evening it was hosting a private function.
 
-According to Russia's National Anti-Terrorist Committee, a woman carrying the explosives tried to get in. A guard stopped her at the door. The device went off at that exact spot. It killed three people: the woman, the guard, and one restaurant visitor. Another 21 were hurt. The figures were preliminary and still moving as reports came in.
+According to Russia's National Anti-Terrorist Committee, a woman carrying the explosives tried to get in. A guard stopped her at the door. The device went off at that exact spot. It killed three people at the scene: the woman, the guard, and one restaurant visitor. Another 21 were hurt. The figures were preliminary and rose afterwards: Novaya Gazeta, citing Baza, later reported that two of the wounded had died in hospital, making five dead.
 
-Moscow's mayor, Sergei Sobyanin, called it "a cruel act of terror which took human lives" and said law enforcement was working to establish what happened. No one has been named as the target. No group has claimed it. Russia has made no official attribution. Roads around the square were briefly shut, armed police sealed the area, and a group of cyclists who had gathered nearby for an evening ride were sent home.
+Moscow's mayor, Sergei Sobyanin, called it "a cruel act of terror which took human lives" and said law enforcement was working to establish what happened. No one has been named as the target. No group has claimed it. Russia has made no official attribution. Roads around the square were briefly shut, armed police sealed the area, and a night cycling festival planned along a nearby road was cancelled.
 
 ## The story isn't the bomb. It's the threshold.
 
@@ -105,9 +105,9 @@ That's the unglamorous point nobody wants. There's no thriller where the hero st
 
 There is real uncertainty here that the rush to blame tends to flatten. We don't actually know whether the woman knew what she was carrying. She may have been the bomber. She may have been a courier with no idea what was in the bag. We don't know who the target was — the party, the building, someone specific inside, or nobody in particular. And the official account of the guard stopping her at the door hasn't been independently checked. Hold all of it loosely.
 
-But hold this next detail as tightly as you like, because it's the most human thing in the whole affair. The restaurant's very first public act, after a bomb killed three people outside its door, was to post that everything on the premises was safe. Then, presumably after someone in the room started quietly hyperventilating, they deleted it and apologised, calling the post "highly inappropriate given the circumstances." Early reports had even described a kitchen blast, before the restaurant clarified that "there was a problem outside."
+One more detail is worth holding loosely. Early local reports suggested a gas canister may have exploded, before the National Anti-Terrorist Committee called it a homemade explosive device. The venue had been closed to regular customers for a private event.
 
-A problem outside. Three dead is certainly one way to phrase a problem outside.
+A gas canister, then a bomb. That is a lot to get wrong in the first hour.
 
 ## And yes, the war
 
