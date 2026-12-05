@@ -63,6 +63,15 @@ export default function RootLayout({
             __html: `try{var t=localStorage.getItem("sd-theme");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}`,
           }}
         />
+        {/* Pre-paint arrival stamp: the front page's entrance curtain plays
+            once per tab, only when the tab opens on the front page, and
+            never under reduced motion. Stamped here so a repeat visit never
+            flashes the curtain. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var d=document.documentElement,k="sd-arrived";if(location.pathname!=="/"||sessionStorage.getItem(k)||matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.arrived="1"}sessionStorage.setItem(k,"1")}catch(e){document.documentElement.dataset.arrived="1"}`,
+          }}
+        />
       </head>
       <body className="bg-cream text-ink antialiased">
           <a

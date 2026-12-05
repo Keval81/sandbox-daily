@@ -34,9 +34,14 @@ Section identity is a 4px tick and a kicker, never a background fill.
 ## Phone rules
 - Lead headline is on the first screen.
 - Nameplate on one line; section rail is one scrollable row.
-- Globe sits after the first stories.
+- Globe strip (globe left, live count and filters right) sits under the ticker; the lead headline still starts on the first screen.
 - Every link and button is at least 44px tall.
 - No horizontal scroll at 375px.
+
+## Arrival
+- Front page only, once per tab, never under reduced motion; a tap skips it.
+- Ink curtain: the day's illustrations flick past (8 frames, 110ms each) above the nameplate, then the curtain lifts. Under 2.2s in total.
+- CSS drives it, so the curtain lifts even if scripts fail.
 
 ## Do not
 - No section background fills. No carousels on the front page.
