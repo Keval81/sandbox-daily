@@ -1926,7 +1926,7 @@ button.night-hero-index-row {
   cursor: pointer;
   animation: arrival-lift 620ms cubic-bezier(0.7, 0, 0.2, 1) 1500ms forwards;
 }
-html[data-arrived] .arrival { display: none; }
+html[data-arrived] .arrival { display: none !important; }
 .arrival-inner {
   display: flex;
   flex-direction: column;
@@ -1971,7 +1971,7 @@ html[data-arrived] .arrival { display: none; }
 @keyframes arrival-rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes arrival-out { to { opacity: 0; transform: translateY(-18px); } }
 @keyframes arrival-lift { to { transform: translateY(-100%); visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .arrival { display: none; } }
+@media (prefers-reduced-motion: reduce) { .arrival { display: none !important; } }
 
 /* Phone front page: the globe is a strip under the ticker — globe left, live
    count and filters right — so the planet and the lead headline share the

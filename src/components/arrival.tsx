@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 
@@ -11,6 +11,12 @@ const markArrived = (): void => {
   document.documentElement.dataset.arrived = "1";
 };
 
+// Inline, not in the stylesheet: if the stylesheet is late or stale these
+// would otherwise render as a stack of pictures on top of the page.
+const CURTAIN: CSSProperties = { position: "fixed", inset: 0, zIndex: 1000, background: "#14110F" };
+const FLICK: CSSProperties = { position: "relative" };
+const FRAME: CSSProperties = { position: "absolute", opacity: 0 };
+
 /**
  * The front page's entrance: the day's illustrations flick past under the
  * nameplate, then the curtain lifts. Once per tab — the pre-paint script in
@@ -18,17 +24,23 @@ const markArrived = (): void => {
  * lifts it on its own, so a failed script never leaves the page covered.
  */
 export function Arrival({ frames }: { frames: string[] }) {
-  useEffect(() => {
-    const id = setTimeout(markArrived, ARRIVAL_MS);
-    return () => clearTimeout(id);
+  const [done, setDone] = useState(false);
+  const finish = useCallback(() => {
+    markArrived();
+    setDone(true);
   }, []);
-  const skip = useCallback(() => markArrived(), []);
+  useEffect(() => {
+    const id = setTimeout(finish, ARRIVAL_MS);
+    return () => clearTimeout(id);
+  }, [finish]);
+
+  if (done) return null;
 
   return (
-    <div className="arrival" aria-hidden onClick={skip}>
+    <div className="arrival" aria-hidden onClick={finish} style={CURTAIN}>
       <div className="arrival-inner">
         {frames.length > 0 && (
-          <div className="arrival-flick">
+          <div className="arrival-flick" style={FLICK}>
             {frames.map((src, i) => (
               <Image
                 key={src}
@@ -39,7 +51,7 @@ export function Arrival({ frames }: { frames: string[] }) {
                 sizes="240px"
                 loading="eager"
                 className="arrival-frame"
-                style={{ "--i": i } as CSSProperties}
+                style={{ ...FRAME, "--i": i } as CSSProperties}
               />
             ))}
           </div>
