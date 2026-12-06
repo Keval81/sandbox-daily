@@ -7,7 +7,9 @@ import {
   MAX_AUDIO_BYTES,
   audioExtension,
   audioFileName,
+  BUSY_MESSAGE,
   buildWhisperArgs,
+  statusForVoiceError,
   transcribeUpload,
   type VoiceDeps,
 } from "./voice";
@@ -64,7 +66,7 @@ test("audioFileName stamps the doc name with a UTC time", () => {
 test("buildWhisperArgs lists the whisper flags", () => {
   assert.deepEqual(buildWhisperArgs("/a.m4a", "/o", "small.en"), [
     "/a.m4a", "--model", "small.en", "--language", "en",
-    "--output_format", "txt", "--output_dir", "/o", "--fp16", "False",
+    "--output_format", "txt", "--output_dir", "/o", "--fp16", "False", "--verbose", "False",
   ]);
 });
 
@@ -92,7 +94,7 @@ test("refuses a second note while one is transcribing", async () => {
   await fs.writeFile(path.join(questions, "audio", ".transcribing"), "");
   await assert.rejects(
     transcribeUpload({ questions }, "story.md", "audio/mp4", AUDIO, fakeDeps()),
-    { message: "Still transcribing your last note" }
+    { message: "Still transcribing your last note, try again in a couple of minutes" }
   );
   assert.deepEqual(await audioDirFiles(questions), [".transcribing"]);
 });
@@ -111,7 +113,7 @@ test("replaces a lock left by a crashed run", async () => {
 test("leaves no lock behind after a successful note", async () => {
   const { questions } = await setup();
   await transcribeUpload({ questions }, "story.md", "audio/mp4", AUDIO, fakeDeps());
-  assert.deepEqual(await audioDirFiles(questions), [EXPECTED_AUDIO]);
+  assert.deepEqual((await audioDirFiles(questions)).sort(), [EXPECTED_AUDIO, "story-20261206T113241Z.txt"]);
 });
 
 test("does not delete a lock that another run took over", async () => {
@@ -155,4 +157,28 @@ test("refuses a doc with no pending set", async () => {
     /no questions waiting for other\.md/
   );
   assert.deepEqual(await audioDirFiles(questions), []);
+});
+
+test("keeps the transcript beside the audio", async () => {
+  const { questions } = await setup();
+  await transcribeUpload({ questions }, "story.md", "audio/mp4", AUDIO, fakeDeps());
+  const files = await audioDirFiles(questions);
+  assert.ok(files.includes("story-20261206T113241Z.txt"));
+});
+
+test("keeps the transcript even when it is the only thing whisper wrote before failing", async () => {
+  const { questions } = await setup();
+  const deps = fakeDeps({
+    runWhisper: async (args) => {
+      const outDir = args[args.indexOf("--output_dir") + 1];
+      await fs.writeFile(path.join(outDir, "story-20261206T113241Z.txt"), "partial");
+      throw new Error("late crash");
+    },
+  });
+  await assert.rejects(transcribeUpload({ questions }, "story.md", "audio/mp4", AUDIO, deps), /late crash/);
+  assert.ok((await audioDirFiles(questions)).includes("story-20261206T113241Z.txt"));
+});
+
+test("busy errors map to 409", () => {
+  assert.equal(statusForVoiceError(BUSY_MESSAGE), 409);
 });

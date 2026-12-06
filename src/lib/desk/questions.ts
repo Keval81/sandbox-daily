@@ -256,6 +256,7 @@ export async function sendTake(
   const by = rawBy.trim();
   if (by === "") throw new Error(BY_REQUIRED);
   const set = await loadPending(roots, doc, now);
+  if (set.questions === null) throw new Error(`questions for ${doc} are not ready yet`);
   const take = text.trim();
   if (take === "") throw new Error(`take for ${doc} is empty`);
   if (by.toLowerCase().startsWith("agent:")) throw new Error(AGENT_ANSWERS);

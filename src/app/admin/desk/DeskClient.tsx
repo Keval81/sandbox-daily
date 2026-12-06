@@ -152,8 +152,7 @@ export function DeskClient({
         ))}
       </div>
 
-      {tab === "questions" ? (
-        <section aria-label="Questions">
+      <section aria-label="Questions" hidden={tab !== "questions"}>
           {questionSets.length === 0 ? (
             <p className="text-sm text-slate-500">No questions waiting.</p>
           ) : (
@@ -168,9 +167,8 @@ export function DeskClient({
               ))}
             </ul>
           )}
-        </section>
-      ) : (
-    <div className="space-y-8">
+      </section>
+    <div className="space-y-8" hidden={tab !== "brief"}>
       <form ref={formRef} onSubmit={submit} className="space-y-4">
         <div role="group" aria-label="Brief type" className="grid grid-cols-2 gap-2">
           {(["story", "spotlight"] as const).map((option) => (
@@ -350,7 +348,6 @@ export function DeskClient({
         )}
       </section>
     </div>
-      )}
     </div>
   );
 }

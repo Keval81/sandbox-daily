@@ -5,9 +5,12 @@ import {
   canRecord,
   formatElapsed,
   hasUnsavedText,
+  isTooLate,
   httpErrorMessage,
   mergeTranscript,
   networkErrorMessage,
+  sendHttpErrorMessage,
+  sendNetworkErrorMessage,
   takeErrorMessage,
 } from "./take";
 
@@ -71,4 +74,28 @@ test("networkErrorMessage speaks plainly and keeps the recording promise", () =>
 test("httpErrorMessage says what failed when the response has no readable error", () => {
   assert.equal(httpErrorMessage(413), "The server refused that upload (413). Your recording is saved, try again.");
   assert.equal(httpErrorMessage(502), "The server had a problem (502). Your recording is saved, try again.");
+});
+
+test("sendNetworkErrorMessage says the take is still on the card", () => {
+  assert.equal(sendNetworkErrorMessage(), "Couldn't reach the Mac. Your take is still here, try again.");
+});
+
+test("sendHttpErrorMessage never mentions a recording", () => {
+  assert.equal(sendHttpErrorMessage(502), "The server had a problem (502). Your take is still here, try again.");
+  assert.equal(sendHttpErrorMessage(413), "The server refused that request (413). Your take is still here, try again.");
+  assert.ok(!/recording/i.test(sendHttpErrorMessage(500)));
+});
+
+test("a set that timed out while recording reads as too late", () => {
+  assert.equal(
+    takeErrorMessage(400, "no questions waiting for story.md"),
+    "Too late: this story was written without your view",
+  );
+});
+
+test("isTooLate matches both too-late shapes and nothing else", () => {
+  assert.equal(isTooLate(409, "already written without your view: x"), true);
+  assert.equal(isTooLate(400, "no questions waiting for story.md"), true);
+  assert.equal(isTooLate(409, "Still transcribing your last note, try again in a couple of minutes"), false);
+  assert.equal(isTooLate(400, "take for a.md is empty"), false);
 });

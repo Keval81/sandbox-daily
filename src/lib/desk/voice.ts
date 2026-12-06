@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
-import os from "node:os";
 import path from "node:path";
 import { assertDocName, getPendingQuestions } from "./questions";
 
@@ -12,7 +11,8 @@ export const WHISPER_TIMEOUT_REASON = "took longer than 6 minutes";
 const STALE_LOCK_MS = 10 * 60_000;
 
 export const DISK_FULL_MESSAGE = "Not enough disk space on the Mac to save your note";
-export const BUSY_MESSAGE = "Still transcribing your last note";
+const BUSY_PREFIX = "Still transcribing your last note";
+export const BUSY_MESSAGE = `${BUSY_PREFIX}, try again in a couple of minutes`;
 
 export interface VoiceDeps {
   freeBytes(dir: string): Promise<number>;
@@ -49,11 +49,11 @@ export const audioFileName = (doc: string, now: Date, ext: string): string => {
 
 export const buildWhisperArgs = (audioPath: string, outDir: string, model: string): string[] => [
   audioPath, "--model", model, "--language", "en",
-  "--output_format", "txt", "--output_dir", outDir, "--fp16", "False",
+  "--output_format", "txt", "--output_dir", outDir, "--fp16", "False", "--verbose", "False",
 ];
 
 export const statusForVoiceError = (message: string): 400 | 409 | 507 | null => {
-  if (message === BUSY_MESSAGE) return 409;
+  if (message.startsWith(BUSY_PREFIX)) return 409;
   if (message === DISK_FULL_MESSAGE) return 507;
   if (message.startsWith("unsupported audio type") || message.startsWith("audio is too large")) return 400;
   return null;
@@ -126,22 +126,19 @@ export async function transcribeUpload(
   const audioDir = path.join(roots.questions, "audio");
   const lock = path.join(audioDir, ".transcribing");
   const token = await acquireLock(lock, deps.now());
-  let outDir: string | null = null;
   try {
     const name = audioFileName(doc, deps.now(), ext);
     const audioPath = path.join(audioDir, name);
     await fs.writeFile(audioPath, audio);
-    outDir = await fs.mkdtemp(path.join(os.tmpdir(), "desk-whisper-"));
     const model = process.env.WHISPER_MODEL ?? "base.en";
     try {
-      await deps.runWhisper(buildWhisperArgs(audioPath, outDir, model), WHISPER_TIMEOUT_MS);
-      const text = await fs.readFile(path.join(outDir, `${path.basename(name, `.${ext}`)}.txt`), "utf8");
+      await deps.runWhisper(buildWhisperArgs(audioPath, audioDir, model), WHISPER_TIMEOUT_MS);
+      const text = await fs.readFile(path.join(audioDir, `${path.basename(name, `.${ext}`)}.txt`), "utf8");
       return text.trim();
     } catch (error) {
       throw new Error(`Couldn't transcribe: ${reasonOf(error)}. Your recording is saved, try again.`);
     }
   } finally {
-    if (outDir !== null) await fs.rm(outDir, { recursive: true, force: true });
     await releaseLock(lock, token);
   }
 }

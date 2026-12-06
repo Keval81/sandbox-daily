@@ -339,3 +339,13 @@ test("sendTake reports a take that arrives after the timeout", async () => {
     return true;
   });
 });
+
+test("sendTake refuses while the questions are not ready", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md", { questions: null }));
+  await assert.rejects(
+    sendTake(roots, "story.md", "My take.", "sansan", NOW),
+    /questions for story\.md are not ready yet/
+  );
+  assert.equal(await exists(path.join(roots.questions, "pending", "story.md.json")), true);
+});

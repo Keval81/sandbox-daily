@@ -8,8 +8,11 @@ import {
   formatElapsed,
   hasUnsavedText,
   httpErrorMessage,
+  isTooLate,
   mergeTranscript,
   networkErrorMessage,
+  sendHttpErrorMessage,
+  sendNetworkErrorMessage,
   takeErrorMessage,
 } from "@/lib/desk/take";
 
@@ -31,12 +34,17 @@ const MIME_TYPES = ["audio/mp4", "audio/webm"];
 // Transcription runs ~0.8x the note's length, so the upload must outlive a full 5-minute note.
 const TRANSCRIBE_TIMEOUT_MS = 7 * 60_000;
 
-const errorMessage = async (res: Response): Promise<string> => {
+interface Failure {
+  status: number;
+  error: string | null;
+}
+
+const readFailure = async (res: Response): Promise<Failure> => {
   try {
     const body = (await res.json()) as { error?: string };
-    return body.error ? takeErrorMessage(res.status, body.error) : httpErrorMessage(res.status);
+    return { status: res.status, error: body.error ?? null };
   } catch {
-    return httpErrorMessage(res.status);
+    return { status: res.status, error: null };
   }
 };
 
@@ -143,7 +151,16 @@ export function QuestionCard({
         signal: controller.signal,
       });
       if (!res.ok) {
-        setError(await errorMessage(res));
+        const failure = await readFailure(res);
+        setError(
+          failure.error === null
+            ? httpErrorMessage(failure.status)
+            : takeErrorMessage(failure.status, failure.error),
+        );
+        if (failure.error !== null && isTooLate(failure.status, failure.error)) {
+          setClosed(true);
+          onResolved(set.doc);
+        }
         return;
       }
       const body = (await res.json()) as { transcript?: string };
@@ -194,18 +211,21 @@ export function QuestionCard({
     }
     streamRef.current = stream;
     const chunks: BlobPart[] = [];
+    let failed = false;
     try {
       const recorder = new MediaRecorder(stream, { mimeType });
       recorder.ondataavailable = (event) => {
         if (event.data.size > 0) chunks.push(event.data);
       };
       recorder.onerror = () => {
+        failed = true;
         releaseMic();
         setPhase("idle");
         setError("Recording failed. Try again.");
       };
       recorder.onstop = () => {
         releaseMic();
+        if (failed) return;
         const recorded = new Blob(chunks, { type: mimeType });
         if (recorded.size === 0) {
           setPhase("idle");
@@ -263,8 +283,13 @@ export function QuestionCard({
         body: JSON.stringify(action === "take" ? { doc: set.doc, action, text: take } : { doc: set.doc, action }),
       });
       if (!res.ok) {
-        setError(await errorMessage(res));
-        if (res.status === 409) {
+        const failure = await readFailure(res);
+        setError(
+          failure.error === null
+            ? sendHttpErrorMessage(failure.status)
+            : takeErrorMessage(failure.status, failure.error),
+        );
+        if (failure.status === 409 || (failure.error !== null && isTooLate(failure.status, failure.error))) {
           setClosed(true);
           onResolved(set.doc);
         }
@@ -272,8 +297,8 @@ export function QuestionCard({
       }
       setDone(action);
       onResolved(set.doc);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Network error");
+    } catch {
+      setError(sendNetworkErrorMessage());
     } finally {
       setBusy(false);
     }
