@@ -21,3 +21,17 @@ export const takeErrorMessage = (status: number, error: string): string => {
   }
   return error;
 };
+
+export const hasUnsavedText = (take: string, lastTranscript: string | null): boolean =>
+  take.trim() !== "" && take !== (lastTranscript ?? "");
+
+export const mergeTranscript = (take: string, lastTranscript: string | null, transcript: string): string =>
+  hasUnsavedText(take, lastTranscript) ? `${take.trimEnd()}\n\n${transcript}` : transcript;
+
+export const networkErrorMessage = (): string =>
+  "Couldn't reach the Mac. Your recording is saved, try again.";
+
+export const httpErrorMessage = (status: number): string =>
+  status >= 500
+    ? `The server had a problem (${status}). Your recording is saved, try again.`
+    : `The server refused that upload (${status}). Your recording is saved, try again.`;

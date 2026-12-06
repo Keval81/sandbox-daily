@@ -2,7 +2,16 @@
 import { useEffect, useRef, useState } from "react";
 import type { QuestionSet } from "@/lib/desk/questions";
 import { timeLeft } from "@/lib/desk/questions-request";
-import { RECORDING_CAP_MS, canRecord, formatElapsed, takeErrorMessage } from "@/lib/desk/take";
+import {
+  RECORDING_CAP_MS,
+  canRecord,
+  formatElapsed,
+  hasUnsavedText,
+  httpErrorMessage,
+  mergeTranscript,
+  networkErrorMessage,
+  takeErrorMessage,
+} from "@/lib/desk/take";
 
 const field =
   "w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-3 text-base text-slate-50 placeholder:text-slate-500";
@@ -11,7 +20,7 @@ const secondaryButton =
   "min-h-11 rounded-lg border border-slate-600 px-4 text-base text-slate-100 disabled:opacity-40";
 
 type Action = "take" | "skip";
-type Phase = "idle" | "recording" | "transcribing";
+type Phase = "idle" | "starting" | "recording" | "transcribing";
 
 const CONFIRMATION: Record<Action, string> = {
   take: "Sent. This story will be written with your view.",
@@ -25,9 +34,9 @@ const TRANSCRIBE_TIMEOUT_MS = 7 * 60_000;
 const errorMessage = async (res: Response): Promise<string> => {
   try {
     const body = (await res.json()) as { error?: string };
-    return takeErrorMessage(res.status, body.error ?? `Request failed (${res.status})`);
+    return body.error ? takeErrorMessage(res.status, body.error) : httpErrorMessage(res.status);
   } catch {
-    return `Request failed (${res.status})`;
+    return httpErrorMessage(res.status);
   }
 };
 
@@ -75,6 +84,7 @@ export function QuestionCard({
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const unmountedRef = useRef(false);
+  const lastTranscriptRef = useRef<string | null>(null);
 
   const recordingAllowed = canRecord(set.deadline_at, new Date(nowIso));
   const unavailable =
@@ -138,16 +148,20 @@ export function QuestionCard({
       }
       const body = (await res.json()) as { transcript?: string };
       const transcript = body.transcript ?? "";
-      setTake(transcript);
+      if (transcript.trim() === "") {
+        setError("Nothing was heard in that recording. Try again or type your take.");
+        return;
+      }
+      const previous = lastTranscriptRef.current;
+      setTake((current) => mergeTranscript(current, previous, transcript));
+      lastTranscriptRef.current = transcript;
       setLastTranscript(transcript);
-    } catch (err) {
+    } catch {
       if (unmountedRef.current) return;
       setError(
         controller.signal.aborted
           ? "Transcription took too long. Your recording is on the card, try again."
-          : err instanceof Error
-            ? err.message
-            : "Network error",
+          : networkErrorMessage(),
       );
     } finally {
       clearTimeout(timeout);
@@ -155,15 +169,17 @@ export function QuestionCard({
     }
   }
 
-  async function startRecording() {
+  async function startRecording(replacePrevious: boolean) {
     const mimeType = pickMimeType();
-    if (mimeType === null) return;
+    if (mimeType === null || phase !== "idle") return;
     setError(null);
     setConfirmingRerecord(false);
+    setPhase("starting");
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (err) {
+      setPhase("idle");
       const denied = err instanceof DOMException && err.name === "NotAllowedError";
       if (denied) {
         setMicReason("Microphone access was refused. Allow it in Safari settings, or type your view below.");
@@ -176,29 +192,44 @@ export function QuestionCard({
       stream.getTracks().forEach((track) => track.stop());
       return;
     }
+    streamRef.current = stream;
     const chunks: BlobPart[] = [];
-    const recorder = new MediaRecorder(stream, { mimeType });
-    recorder.ondataavailable = (event) => {
-      if (event.data.size > 0) chunks.push(event.data);
-    };
-    recorder.onerror = () => {
+    try {
+      const recorder = new MediaRecorder(stream, { mimeType });
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunks.push(event.data);
+      };
+      recorder.onerror = () => {
+        releaseMic();
+        setPhase("idle");
+        setError("Recording failed. Try again.");
+      };
+      recorder.onstop = () => {
+        releaseMic();
+        const recorded = new Blob(chunks, { type: mimeType });
+        if (recorded.size === 0) {
+          setPhase("idle");
+          setError("Nothing was recorded. Try again.");
+          return;
+        }
+        setBlob(recorded);
+        void transcribe(recorded);
+      };
+      recorderRef.current = recorder;
+      recorder.start();
+    } catch (err) {
       releaseMic();
       setPhase("idle");
-      setError("Recording failed. Try again.");
-    };
-    recorder.onstop = () => {
-      releaseMic();
-      const recorded = new Blob(chunks, { type: mimeType });
-      if (recorded.size === 0) {
-        setPhase("idle");
-        setError("Nothing was recorded. Try again.");
-        return;
-      }
-      setBlob(recorded);
-      void transcribe(recorded);
-    };
-    streamRef.current = stream;
-    recorderRef.current = recorder;
+      setError(`Couldn't start recording: ${err instanceof Error ? err.message : "unknown error"}`);
+      return;
+    }
+    if (replacePrevious) {
+      setBlob(null);
+      setAudioUrl(null);
+      setTake("");
+      lastTranscriptRef.current = null;
+      setLastTranscript(null);
+    }
     const startedAt = Date.now();
     setElapsedMs(0);
     setPhase("recording");
@@ -207,7 +238,6 @@ export function QuestionCard({
       setElapsedMs(elapsed);
       if (elapsed >= RECORDING_CAP_MS) stopRecording();
     }, 250);
-    recorder.start();
   }
 
   function stopRecording() {
@@ -216,17 +246,11 @@ export function QuestionCard({
   }
 
   function reRecord() {
-    const hasEdits = lastTranscript !== null && take !== lastTranscript;
-    if (hasEdits && !confirmingRerecord) {
+    if (hasUnsavedText(take, lastTranscript) && !confirmingRerecord) {
       setConfirmingRerecord(true);
       return;
     }
-    setBlob(null);
-    setAudioUrl(null);
-    setTake("");
-    setLastTranscript(null);
-    setConfirmingRerecord(false);
-    void startRecording();
+    void startRecording(true);
   }
 
   async function send(action: Action) {
@@ -308,7 +332,7 @@ export function QuestionCard({
               <button
                 type="button"
                 disabled={busyAny || closed}
-                onClick={() => void startRecording()}
+                onClick={() => void startRecording(false)}
                 className="min-h-11 w-full rounded-lg border border-slate-600 px-4 text-base text-slate-100 disabled:opacity-40"
               >
                 ● Record
@@ -366,7 +390,7 @@ export function QuestionCard({
               </div>
               {confirmingRerecord && (
                 <p role="alert" className="text-sm text-amber-300">
-                  You edited the transcript. Re-recording replaces it. Tap Re-record again to confirm.
+                  The take box has text you typed or edited. Re-recording replaces it. Tap Re-record again to confirm.
                 </p>
               )}
             </div>
