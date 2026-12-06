@@ -1,6 +1,6 @@
 import { operatorSurfaceEnabled } from "@/lib/admin/surface";
 import { deskRoots } from "@/lib/desk/paths";
-import { answerQuestions, skipQuestions } from "@/lib/desk/questions";
+import { answerQuestions, sendTake, skipQuestions } from "@/lib/desk/questions";
 import { parseQuestionsRequest, statusForQuestionError } from "@/lib/desk/questions-request";
 
 const OPERATOR = "sansan";
@@ -27,6 +27,8 @@ export async function POST(request: Request): Promise<Response> {
   try {
     if (parsed.action === "answer") {
       await answerQuestions(roots, parsed.doc, parsed.answers, OPERATOR, now);
+    } else if (parsed.action === "take") {
+      await sendTake(roots, parsed.doc, parsed.text, OPERATOR, now);
     } else {
       await skipQuestions(roots, parsed.doc, OPERATOR, now);
     }

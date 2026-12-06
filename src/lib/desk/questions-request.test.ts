@@ -32,7 +32,7 @@ test("rejects a missing or blank doc", () => {
 
 test("rejects an unknown action", () => {
   assert.deepEqual(parseQuestionsRequest({ doc: "a.md", action: "delete" }), {
-    error: 'expected action to be "answer" or "skip", received "delete"',
+    error: 'expected action to be "answer", "skip" or "take", received "delete"',
   });
 });
 
@@ -88,4 +88,21 @@ test("says time is up at or past the deadline", () => {
 
 test("says the deadline is unknown when it cannot be parsed", () => {
   assert.equal(timeLeft("soon", now), "deadline unknown");
+});
+
+test("accepts a take request", () => {
+  assert.deepEqual(parseQuestionsRequest({ doc: "a.md", action: "take", text: "x" }), {
+    doc: "a.md",
+    action: "take",
+    text: "x",
+  });
+});
+
+test("rejects a take whose text is not a string", () => {
+  const parsed = parseQuestionsRequest({ doc: "a.md", action: "take", text: 4 });
+  assert.match("error" in parsed ? parsed.error : "", /expected text to be a string/);
+});
+
+test("maps an empty take to 400", () => {
+  assert.equal(statusForQuestionError("take for a.md is empty"), 400);
 });

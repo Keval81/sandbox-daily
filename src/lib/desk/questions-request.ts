@@ -1,6 +1,7 @@
 export type QuestionsRequest =
   | { doc: string; action: "answer"; answers: string[] }
-  | { doc: string; action: "skip" };
+  | { doc: string; action: "skip" }
+  | { doc: string; action: "take"; text: string };
 
 const show = (value: unknown): string => {
   const text = JSON.stringify(value);
@@ -11,13 +12,17 @@ export const parseQuestionsRequest = (body: unknown): QuestionsRequest | { error
   if (typeof body !== "object" || body === null || Array.isArray(body)) {
     return { error: `expected a JSON object with doc and action, received ${show(body)}` };
   }
-  const { doc, action, answers } = body as Record<string, unknown>;
+  const { doc, action, answers, text } = body as Record<string, unknown>;
   if (typeof doc !== "string" || doc.trim() === "") {
     return { error: `expected doc to be a non-empty string, received ${show(doc)}` };
   }
   if (action === "skip") return { doc, action };
+  if (action === "take") {
+    if (typeof text !== "string") return { error: `expected text to be a string, received ${show(text)}` };
+    return { doc, action, text };
+  }
   if (action !== "answer") {
-    return { error: `expected action to be "answer" or "skip", received ${show(action)}` };
+    return { error: `expected action to be "answer", "skip" or "take", received ${show(action)}` };
   }
   if (!Array.isArray(answers) || !answers.every((a) => typeof a === "string")) {
     return { error: `expected answers to be an array of strings, received ${show(answers)}` };
@@ -30,6 +35,7 @@ const CONFLICT_PREFIX = "already written without your view";
 const CALLER_MISTAKES = [
   "no questions waiting for ",
   "questions for ",
+  "take for ",
   "expected at most ",
   "bad document name",
   "answers for ",

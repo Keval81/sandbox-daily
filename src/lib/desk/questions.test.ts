@@ -9,6 +9,7 @@ import {
   getPendingQuestions,
   listPendingQuestions,
   listUnreadableQuestions,
+  sendTake,
   skipQuestions,
   type QuestionSet,
 } from "./questions";
@@ -281,4 +282,60 @@ test("an agent may relay a skip, through skipQuestions or all-blank answers", as
     assert.equal(done.resolution, "skipped");
     assert.equal(done.resolved_by, "agent:relay");
   }
+});
+
+test("sendTake writes the transcript as the position text and resolves the set as answered", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  await sendTake(roots, "story.md", "My take.", "sansan", NOW);
+
+  const sidecar = JSON.parse(await fs.readFile(path.join(roots.researchDocs, "story.position.json"), "utf8"));
+  assert.deepEqual(sidecar, {
+    by: "sansan",
+    origin: "questions",
+    recorded_at: NOW.toISOString(),
+    text: "My take.",
+    answers: null,
+  });
+  const done = JSON.parse(await fs.readFile(path.join(roots.questions, "done", "story.md.json"), "utf8"));
+  assert.equal(done.resolution, "answered");
+  assert.equal(await exists(path.join(roots.questions, "pending", "story.md.json")), false);
+});
+
+test("sendTake trims the take before saving", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  await sendTake(roots, "story.md", "  My take.  ", "sansan", NOW);
+  const sidecar = JSON.parse(await fs.readFile(path.join(roots.researchDocs, "story.position.json"), "utf8"));
+  assert.equal(sidecar.text, "My take.");
+});
+
+test("sendTake refuses a blank take instead of skipping", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  await assert.rejects(sendTake(roots, "story.md", "   ", "sansan", NOW), (error: Error) => {
+    assert.ok(error.message.startsWith("take for "));
+    assert.ok(error.message.endsWith("is empty"));
+    return true;
+  });
+  assert.equal(await exists(path.join(roots.questions, "pending", "story.md.json")), true);
+  assert.equal(await exists(path.join(roots.questions, "done", "story.md.json")), false);
+});
+
+test("sendTake refuses a take from an agent", async () => {
+  const roots = await setup();
+  await put(roots, "pending", makeSet("story.md"));
+  await assert.rejects(
+    sendTake(roots, "story.md", "My take.", "agent:writer", NOW),
+    /answers must be the editor's own words/
+  );
+});
+
+test("sendTake reports a take that arrives after the timeout", async () => {
+  const roots = await setup();
+  await put(roots, "done", makeSet("story.md", { resolution: "timed-out", resolved_at: NOW.toISOString() }));
+  await assert.rejects(sendTake(roots, "story.md", "My take.", "sansan", NOW), (error: Error) => {
+    assert.ok(error.message.startsWith("already written without your view"));
+    return true;
+  });
 });

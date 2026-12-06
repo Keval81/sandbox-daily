@@ -245,3 +245,29 @@ export async function answerQuestions(
     })
   );
 }
+
+export async function sendTake(
+  roots: QuestionRoots,
+  doc: string,
+  text: string,
+  rawBy: string,
+  now: Date
+): Promise<void> {
+  const by = rawBy.trim();
+  if (by === "") throw new Error(BY_REQUIRED);
+  const set = await loadPending(roots, doc, now);
+  const take = text.trim();
+  if (take === "") throw new Error(`take for ${doc} is empty`);
+  if (by.toLowerCase().startsWith("agent:")) throw new Error(AGENT_ANSWERS);
+
+  const sidecar = path.join(roots.researchDocs, `${doc.replace(/\.md$/, "")}.position.json`);
+  await resolve(roots, { ...set, doc }, "answered", by, now, () =>
+    writeJsonAtomic(sidecar, {
+      by,
+      origin: "questions",
+      recorded_at: now.toISOString(),
+      text: take,
+      answers: null,
+    })
+  );
+}
