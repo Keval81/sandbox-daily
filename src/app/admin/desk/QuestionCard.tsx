@@ -1,26 +1,49 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { QuestionSet } from "@/lib/desk/questions";
 import { timeLeft } from "@/lib/desk/questions-request";
+import { RECORDING_CAP_MS, canRecord, formatElapsed, takeErrorMessage } from "@/lib/desk/take";
 
 const field =
   "w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-3 text-base text-slate-50 placeholder:text-slate-500";
 const label = "mb-1 block text-sm text-slate-200";
+const secondaryButton =
+  "min-h-11 rounded-lg border border-slate-600 px-4 text-base text-slate-100 disabled:opacity-40";
 
-type Action = "answer" | "skip";
+type Action = "take" | "skip";
+type Phase = "idle" | "recording" | "transcribing";
 
 const CONFIRMATION: Record<Action, string> = {
-  answer: "Sent. This story will be written with your view.",
+  take: "Sent. This story will be written with your view.",
   skip: "OK. This story will be written without your view.",
 };
+
+const MIME_TYPES = ["audio/mp4", "audio/webm"];
+// Transcription runs ~0.8x the note's length, so the upload must outlive a full 5-minute note.
+const TRANSCRIBE_TIMEOUT_MS = 7 * 60_000;
 
 const errorMessage = async (res: Response): Promise<string> => {
   try {
     const body = (await res.json()) as { error?: string };
-    return body.error ?? `Request failed (${res.status})`;
+    return takeErrorMessage(res.status, body.error ?? `Request failed (${res.status})`);
   } catch {
     return `Request failed (${res.status})`;
   }
+};
+
+const pickMimeType = (): string | null => {
+  if (typeof MediaRecorder === "undefined") return null;
+  return MIME_TYPES.find((type) => MediaRecorder.isTypeSupported(type)) ?? null;
+};
+
+const micUnavailableReason = (): string | null => {
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+    return "Recording isn't available on this page (it needs HTTPS and a microphone). Type your view below.";
+  }
+  if (pickMimeType() === null) {
+    return "This browser can't record audio. Type your view below.";
+  }
+  return null;
 };
 
 export function QuestionCard({
@@ -33,13 +56,178 @@ export function QuestionCard({
   onResolved: (doc: string) => void;
 }) {
   const questions = set.questions ?? [];
-  const [answers, setAnswers] = useState<string[]>(() => questions.map(() => ""));
+  const [take, setTake] = useState("");
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const [blob, setBlob] = useState<Blob | null>(null);
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [lastTranscript, setLastTranscript] = useState<string | null>(null);
+  const [confirmingRerecord, setConfirmingRerecord] = useState(false);
+  const [micReason, setMicReason] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<Action | null>(null);
   // A 409 means the story was already resolved elsewhere: nothing left to send here.
   const [closed, setClosed] = useState(false);
-  const allBlank = answers.every((a) => a.trim() === "");
+
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const unmountedRef = useRef(false);
+
+  const recordingAllowed = canRecord(set.deadline_at, new Date(nowIso));
+  const unavailable =
+    set.questions === null
+      ? null
+      : !recordingAllowed
+        ? "Too close to the deadline to record and transcribe. Type your view below."
+        : micReason;
+  const busyAny = busy || phase !== "idle";
+
+  useEffect(() => {
+    unmountedRef.current = false;
+    setMicReason(micUnavailableReason());
+    return () => {
+      unmountedRef.current = true;
+      if (timerRef.current) clearInterval(timerRef.current);
+      abortRef.current?.abort();
+      const recorder = recorderRef.current;
+      if (recorder && recorder.state !== "inactive") {
+        recorder.onstop = null;
+        recorder.stop();
+      }
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+    };
+  }, []);
+
+  useEffect(() => {
+    if (blob === null) return;
+    const url = URL.createObjectURL(blob);
+    setAudioUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [blob]);
+
+  function releaseMic() {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = null;
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    recorderRef.current = null;
+  }
+
+  async function transcribe(audio: Blob) {
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const timeout = setTimeout(() => controller.abort(), TRANSCRIBE_TIMEOUT_MS);
+    setPhase("transcribing");
+    setError(null);
+    try {
+      const extension = audio.type.includes("mp4") ? "m4a" : "webm";
+      const form = new FormData();
+      form.append("doc", set.doc);
+      form.append("audio", audio, `take.${extension}`);
+      const res = await fetch("/admin/desk/questions/voice", {
+        method: "POST",
+        body: form,
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        setError(await errorMessage(res));
+        return;
+      }
+      const body = (await res.json()) as { transcript?: string };
+      const transcript = body.transcript ?? "";
+      setTake(transcript);
+      setLastTranscript(transcript);
+    } catch (err) {
+      if (unmountedRef.current) return;
+      setError(
+        controller.signal.aborted
+          ? "Transcription took too long. Your recording is on the card, try again."
+          : err instanceof Error
+            ? err.message
+            : "Network error",
+      );
+    } finally {
+      clearTimeout(timeout);
+      if (!unmountedRef.current) setPhase("idle");
+    }
+  }
+
+  async function startRecording() {
+    const mimeType = pickMimeType();
+    if (mimeType === null) return;
+    setError(null);
+    setConfirmingRerecord(false);
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (err) {
+      const denied = err instanceof DOMException && err.name === "NotAllowedError";
+      if (denied) {
+        setMicReason("Microphone access was refused. Allow it in Safari settings, or type your view below.");
+      } else {
+        setError(`Couldn't start the microphone: ${err instanceof Error ? err.message : "unknown error"}`);
+      }
+      return;
+    }
+    if (unmountedRef.current) {
+      stream.getTracks().forEach((track) => track.stop());
+      return;
+    }
+    const chunks: BlobPart[] = [];
+    const recorder = new MediaRecorder(stream, { mimeType });
+    recorder.ondataavailable = (event) => {
+      if (event.data.size > 0) chunks.push(event.data);
+    };
+    recorder.onerror = () => {
+      releaseMic();
+      setPhase("idle");
+      setError("Recording failed. Try again.");
+    };
+    recorder.onstop = () => {
+      releaseMic();
+      const recorded = new Blob(chunks, { type: mimeType });
+      if (recorded.size === 0) {
+        setPhase("idle");
+        setError("Nothing was recorded. Try again.");
+        return;
+      }
+      setBlob(recorded);
+      void transcribe(recorded);
+    };
+    streamRef.current = stream;
+    recorderRef.current = recorder;
+    const startedAt = Date.now();
+    setElapsedMs(0);
+    setPhase("recording");
+    timerRef.current = setInterval(() => {
+      const elapsed = Date.now() - startedAt;
+      setElapsedMs(elapsed);
+      if (elapsed >= RECORDING_CAP_MS) stopRecording();
+    }, 250);
+    recorder.start();
+  }
+
+  function stopRecording() {
+    const recorder = recorderRef.current;
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+  }
+
+  function reRecord() {
+    const hasEdits = lastTranscript !== null && take !== lastTranscript;
+    if (hasEdits && !confirmingRerecord) {
+      setConfirmingRerecord(true);
+      return;
+    }
+    setBlob(null);
+    setAudioUrl(null);
+    setTake("");
+    setLastTranscript(null);
+    setConfirmingRerecord(false);
+    void startRecording();
+  }
 
   async function send(action: Action) {
     setBusy(true);
@@ -48,7 +236,7 @@ export function QuestionCard({
       const res = await fetch("/admin/desk/questions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(action === "answer" ? { doc: set.doc, action, answers } : { doc: set.doc, action }),
+        body: JSON.stringify(action === "take" ? { doc: set.doc, action, text: take } : { doc: set.doc, action }),
       });
       if (!res.ok) {
         setError(await errorMessage(res));
@@ -75,6 +263,9 @@ export function QuestionCard({
     );
   }
 
+  const takeId = `${set.doc}-take`;
+  const retryable = blob !== null && lastTranscript === null && phase === "idle" && error !== null;
+
   return (
     <li className="space-y-4 rounded-lg border border-slate-800 p-4">
       <div className="min-w-0">
@@ -88,26 +279,99 @@ export function QuestionCard({
       {set.questions === null ? (
         <p className="text-sm text-slate-500">Questions are still being prepared.</p>
       ) : (
-        questions.map((question, index) => {
-          const id = `${set.doc}-q${index}`;
-          return (
-            <div key={id}>
-              <label htmlFor={id} className={label}>
-                {question}
-              </label>
-              <textarea
-                id={id}
-                rows={3}
-                value={answers[index] ?? ""}
-                disabled={closed}
-                onChange={(e) =>
-                  setAnswers((current) => current.map((a, i) => (i === index ? e.target.value : a)))
-                }
-                className={field}
-              />
+        <div>
+          <p className={label}>Things worth covering (optional):</p>
+          <ul className="space-y-1 text-sm text-slate-300">
+            {questions.map((question) => (
+              <li key={question} className="break-words">
+                · {question}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {set.questions !== null && (
+        <div className="space-y-3">
+          {unavailable ? (
+            <p className="text-sm text-slate-400">{unavailable}</p>
+          ) : phase === "recording" ? (
+            <button
+              type="button"
+              onClick={stopRecording}
+              className="min-h-11 w-full rounded-lg bg-red-600 px-4 text-base font-medium text-white"
+            >
+              ■ Stop {formatElapsed(elapsedMs)}
+            </button>
+          ) : (
+            blob === null && (
+              <button
+                type="button"
+                disabled={busyAny || closed}
+                onClick={() => void startRecording()}
+                className="min-h-11 w-full rounded-lg border border-slate-600 px-4 text-base text-slate-100 disabled:opacity-40"
+              >
+                ● Record
+              </button>
+            )
+          )}
+
+          {phase === "transcribing" && (
+            <p role="status" className="animate-pulse text-sm text-slate-300">
+              Transcribing…
+            </p>
+          )}
+
+          <div>
+            <label htmlFor={takeId} className={label}>
+              Your take (edit if needed)
+            </label>
+            <textarea
+              id={takeId}
+              rows={6}
+              value={take}
+              disabled={closed || phase === "transcribing"}
+              onChange={(e) => {
+                setTake(e.target.value);
+                setConfirmingRerecord(false);
+              }}
+              className={field}
+            />
+          </div>
+
+          {audioUrl !== null && (
+            <div className="space-y-2">
+              <audio controls src={audioUrl} className="w-full" />
+              <div className="flex flex-wrap gap-2">
+                {retryable && (
+                  <button
+                    type="button"
+                    disabled={busyAny || closed}
+                    onClick={() => blob && void transcribe(blob)}
+                    className={secondaryButton}
+                  >
+                    Try again
+                  </button>
+                )}
+                {!unavailable && phase !== "recording" && (
+                  <button
+                    type="button"
+                    disabled={busyAny || closed}
+                    onClick={reRecord}
+                    className={secondaryButton}
+                  >
+                    Re-record
+                  </button>
+                )}
+              </div>
+              {confirmingRerecord && (
+                <p role="alert" className="text-sm text-amber-300">
+                  You edited the transcript. Re-recording replaces it. Tap Re-record again to confirm.
+                </p>
+              )}
             </div>
-          );
-        })
+          )}
+        </div>
       )}
 
       {error && (
@@ -119,16 +383,16 @@ export function QuestionCard({
       <div className="grid gap-2">
         <button
           type="button"
-          disabled={busy || closed || set.questions === null || allBlank}
-          onClick={() => send("answer")}
+          disabled={busyAny || closed || set.questions === null || take.trim() === ""}
+          onClick={() => void send("take")}
           className="min-h-11 w-full rounded-lg bg-slate-100 px-4 text-base font-medium text-slate-950 disabled:opacity-40"
         >
-          Send answers
+          Send my take
         </button>
         <button
           type="button"
-          disabled={busy || closed}
-          onClick={() => send("skip")}
+          disabled={busyAny || closed}
+          onClick={() => void send("skip")}
           className="min-h-11 w-full rounded-lg border border-slate-600 px-4 text-base text-slate-100 disabled:opacity-40"
         >
           Write without my view
