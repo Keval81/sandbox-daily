@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -61,23 +62,48 @@ export const statusForVoiceError = (message: string): 400 | 409 | 507 | null => 
 const isCode = (error: unknown, code: string): boolean =>
   (error as NodeJS.ErrnoException | undefined)?.code === code;
 
-const acquireLock = async (lock: string, now: Date): Promise<void> => {
-  await fs.mkdir(path.dirname(lock), { recursive: true });
+const createLock = async (lock: string, token: string): Promise<boolean> => {
   try {
-    await fs.writeFile(lock, "", { flag: "wx" });
-    return;
+    await fs.writeFile(lock, token, { flag: "wx" });
+    return true;
   } catch (error) {
-    if (!isCode(error, "EEXIST")) throw error;
-  }
-  const stat = await fs.stat(lock).catch(() => null);
-  if (stat !== null && now.getTime() - stat.mtimeMs < STALE_LOCK_MS) throw new Error(BUSY_MESSAGE);
-  await fs.rm(lock, { force: true });
-  try {
-    await fs.writeFile(lock, "", { flag: "wx" });
-  } catch (error) {
-    if (isCode(error, "EEXIST")) throw new Error(BUSY_MESSAGE);
+    if (isCode(error, "EEXIST")) return false;
     throw error;
   }
+};
+
+// Returns the owner token written into the lock; only the holder of that token may remove it.
+const acquireLock = async (lock: string, now: Date): Promise<string> => {
+  await fs.mkdir(path.dirname(lock), { recursive: true });
+  const token = randomUUID();
+  if (await createLock(lock, token)) return token;
+
+  const stat = await fs.stat(lock).catch(() => null);
+  if (stat !== null && now.getTime() - stat.mtimeMs < STALE_LOCK_MS) throw new Error(BUSY_MESSAGE);
+
+  // rename is atomic: of several racers taking over the same stale lock, one succeeds, the rest get ENOENT.
+  const claimed = `${lock}.stale-${randomUUID()}`;
+  try {
+    await fs.rename(lock, claimed);
+  } catch (error) {
+    if (isCode(error, "ENOENT")) throw new Error(BUSY_MESSAGE);
+    throw error;
+  }
+  const claimedStat = await fs.stat(claimed);
+  if (now.getTime() - claimedStat.mtimeMs < STALE_LOCK_MS) {
+    // Lost the race to a fresh lock: put it back if the slot is still free.
+    await fs.link(claimed, lock).catch(() => undefined);
+    await fs.rm(claimed, { force: true });
+    throw new Error(BUSY_MESSAGE);
+  }
+  await fs.rm(claimed, { force: true });
+  if (!(await createLock(lock, token))) throw new Error(BUSY_MESSAGE);
+  return token;
+};
+
+const releaseLock = async (lock: string, token: string): Promise<void> => {
+  const current = await fs.readFile(lock, "utf8").catch(() => null);
+  if (current === token) await fs.rm(lock, { force: true });
 };
 
 const reasonOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
@@ -99,7 +125,7 @@ export async function transcribeUpload(
 
   const audioDir = path.join(roots.questions, "audio");
   const lock = path.join(audioDir, ".transcribing");
-  await acquireLock(lock, deps.now());
+  const token = await acquireLock(lock, deps.now());
   let outDir: string | null = null;
   try {
     const name = audioFileName(doc, deps.now(), ext);
@@ -116,6 +142,6 @@ export async function transcribeUpload(
     }
   } finally {
     if (outDir !== null) await fs.rm(outDir, { recursive: true, force: true });
-    await fs.rm(lock, { force: true });
+    await releaseLock(lock, token);
   }
 }

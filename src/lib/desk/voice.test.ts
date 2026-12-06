@@ -108,6 +108,26 @@ test("replaces a lock left by a crashed run", async () => {
   assert.equal(transcript, "Hello there.");
 });
 
+test("leaves no lock behind after a successful note", async () => {
+  const { questions } = await setup();
+  await transcribeUpload({ questions }, "story.md", "audio/mp4", AUDIO, fakeDeps());
+  assert.deepEqual(await audioDirFiles(questions), [EXPECTED_AUDIO]);
+});
+
+test("does not delete a lock that another run took over", async () => {
+  const { questions } = await setup();
+  const lock = path.join(questions, "audio", ".transcribing");
+  const deps = fakeDeps({
+    runWhisper: async (args) => {
+      await fs.writeFile(lock, "someone-else");
+      const outDir = args[args.indexOf("--output_dir") + 1];
+      await fs.writeFile(path.join(outDir, "story-20261206T113241Z.txt"), "Hi");
+    },
+  });
+  await transcribeUpload({ questions }, "story.md", "audio/mp4", AUDIO, deps);
+  assert.equal(await fs.readFile(lock, "utf8"), "someone-else");
+});
+
 test("refuses before writing anything when the disk is nearly full", async () => {
   const { questions } = await setup();
   const deps = fakeDeps({ freeBytes: async () => 100 * 1024 * 1024 });
