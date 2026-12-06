@@ -2,10 +2,10 @@
 
 import {
   AlertTriangle,
-  ArrowRight,
   ExternalLink,
   FileText,
   RotateCcw,
+  Share2,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import {
@@ -130,9 +130,12 @@ function ActionButton({
       <form action={moveWorkflowStoryToSocialReady}>
         <input type="hidden" name="articlePath" value={story.articlePath} />
         <input type="hidden" name="vertical" value={story.vertical} />
-        <button className="inline-flex min-h-9 items-center gap-2 rounded-full bg-amber-100 px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-amber-950">
-          <ArrowRight size={14} />
-          Social Ready
+        <button
+          title="Takes the story off the site: no image, no /review. Social posts only."
+          className="inline-flex min-h-9 items-center gap-2 rounded-full bg-amber-100 px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-amber-950"
+        >
+          <Share2 size={14} />
+          Social only · skips site
         </button>
       </form>
     );
