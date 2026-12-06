@@ -5,8 +5,8 @@ import { assertDocName, getPendingQuestions } from "./questions";
 
 export const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
 export const MIN_FREE_BYTES = 500 * 1024 * 1024;
-export const WHISPER_TIMEOUT_MS = 4 * 60_000;
-export const WHISPER_TIMEOUT_REASON = "took longer than 4 minutes";
+export const WHISPER_TIMEOUT_MS = 6 * 60_000;
+export const WHISPER_TIMEOUT_REASON = "took longer than 6 minutes";
 
 const STALE_LOCK_MS = 10 * 60_000;
 
