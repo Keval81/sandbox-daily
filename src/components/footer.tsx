@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/site/publisher";
 
 export function Footer() {
   return (
@@ -26,8 +27,14 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto max-w-[1440px] px-6 mt-12 pt-8 border-t border-grey/20">
-        <p className="font-mono text-meta-sm uppercase tracking-mono-wide text-grey">
-          &copy; 2026 Sandbox Daily
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-meta-sm uppercase tracking-mono-wide text-grey">
+          <p>&copy; 2026 Sandbox Daily</p>
+          <Link href="/about" className="text-cream hover:text-orange transition-colors">About</Link>
+          <Link href="/privacy" className="text-cream hover:text-orange transition-colors">Privacy</Link>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-cream hover:text-orange transition-colors">Contact</a>
+        </div>
+        <p className="mt-4 max-w-[70ch] font-mono text-meta-sm tracking-mono text-grey">
+          Written with AI, approved by a human editor. Illustrations are AI-generated.
         </p>
       </div>
     </footer>

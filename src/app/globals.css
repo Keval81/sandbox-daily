@@ -2076,3 +2076,18 @@ html[data-arrived] .arrival { display: none !important; }
   .markets-ticker__window { overflow-x: auto; }
   .markets-ticker__run[aria-hidden] { display: none; }
 }
+
+/* About / Privacy: plain reading pages. */
+.info-page > * + * { margin-top: 1.1em; }
+.info-page h2 {
+  margin-top: 2.2em;
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+.info-page ul { list-style: disc; padding-left: 1.2em; }
+.info-page li + li { margin-top: 0.4em; }
+.info-page a { text-decoration: underline; text-underline-offset: 4px; }
+.info-page a:hover { text-decoration: none; }
