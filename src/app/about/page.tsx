@@ -52,7 +52,8 @@ export default function AboutPage() {
 
       <h2>Live data</h2>
       <p>
-        <Link href="/pulse">Planet Pulse</Link> draws on public feeds from USGS, NASA and other agencies. Market
+        <Link href="/pulse">Planet Pulse</Link> draws on public feeds from USGS, NASA and other agencies. Its list of active wars is reviewed by hand from
+        published tallies, which are estimates. Market
         prices on the front page may be delayed and are shown for information only. They are not financial advice.
       </p>
 
