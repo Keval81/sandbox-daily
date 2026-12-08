@@ -1,12 +1,15 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { activityLabel } from "@/lib/pulse/hazard-index";
 import type { LayerIndex } from "@/lib/pulse/types";
 
 interface HazardIndexProps {
   index: LayerIndex;
   eventCount: number;
   fireDetections: number;
+  explainOpen: boolean;
+  onExplainToggle: (open: boolean) => void;
 }
 
 /**
@@ -16,7 +19,7 @@ interface HazardIndexProps {
  * a CSS animation over the registered --pulse-pct property, which reduced motion
  * switches off without the number ever changing.
  */
-export function HazardIndex({ index, eventCount, fireDetections }: HazardIndexProps) {
+export function HazardIndex({ index, eventCount, fireDetections, explainOpen, onExplainToggle }: HazardIndexProps) {
   return (
     <div className="pulse-index">
       <div
@@ -34,15 +37,33 @@ export function HazardIndex({ index, eventCount, fireDetections }: HazardIndexPr
       </div>
 
       <div className="pulse-index-meta">
-        <span className="pulse-label">Activity index</span>
+        <span className="pulse-label">Activity index · {activityLabel(index.score)}</span>
         <span className="pulse-index-sub">
           <span className="font-mono">{eventCount}</span> events ·{" "}
           <span className="font-mono">{fireDetections}</span>{" "}
           fire &amp; heat detections
         </span>
-        <p className="pulse-index-note">
-          A rough count-and-size measure of what the feeds report. Not a risk rating.
-        </p>
+        <details
+          className="pulse-explain"
+          open={explainOpen}
+          onToggle={(e) => onExplainToggle(e.currentTarget.open)}
+        >
+          <summary>What does this mean?</summary>
+          <p>
+            One number for how much is happening on the planet right now. It rises with how strong the worst
+            current events are and how many serious ones there are at once.
+          </p>
+          <ul>
+            <li><b>0–24</b> Quiet</li>
+            <li><b>25–49</b> Typical: a normal week</li>
+            <li><b>50–74</b> Busy: several serious events at once</li>
+            <li><b>75–100</b> Exceptional</li>
+          </ul>
+          <p>
+            Earthquakes, storms, floods and declared wildfires count in full. Routine satellite heat detections
+            count for less. It measures activity in the feeds, not danger to you.
+          </p>
+        </details>
       </div>
     </div>
   );

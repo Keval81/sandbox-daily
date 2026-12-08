@@ -17,6 +17,15 @@ export const scoreBand = (score: number): { band: string; color: string } => {
   return { band: "Calm", color: "#56A077" };
 };
 
+/** Plain-language reading of the score, on the same quarters as scoreBand.
+ *  Deliberately not "Severe": the index counts activity, it does not rate risk. */
+export const activityLabel = (score: number): string => {
+  if (score >= 75) return "Exceptional";
+  if (score >= 50) return "Busy";
+  if (score >= 25) return "Typical";
+  return "Quiet";
+};
+
 /**
  * Two terms: intensity (how bad the worst ten are) and breadth (how many
  * significant events there are at all), weighted 62/38. One catastrophic

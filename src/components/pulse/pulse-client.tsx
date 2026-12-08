@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import { activityLabel } from "@/lib/pulse/hazard-index";
 import { PulseGlobe } from "./pulse-globe";
 import { HazardIndex } from "./hazard-index";
 import { LayerPanel } from "./layer-panel";
@@ -257,6 +259,7 @@ export function PulseClient({ snapshot }: PulseClientProps) {
   );
 
   const [hudOpen, setHudOpen] = useState(false);
+  const [explainOpen, setExplainOpen] = useState(false);
 
   const toggleSort = useCallback(
     () => setSort((s) => (s === "recent" ? "severity" : "recent")),
@@ -313,9 +316,15 @@ export function PulseClient({ snapshot }: PulseClientProps) {
               never sit on top of the globe. Desktop CSS hides this row. */}
           <div className="pulse-bar">
             {hazard && (
-              <span className="pulse-bar-score" aria-label={`Activity index ${hazard.score} out of 100`}>
-                <b className="font-mono">{hazard.score}</b>
-                <small>/ 100</small>
+              <span
+                className="pulse-gauge pulse-gauge--mini"
+                role="img"
+                aria-label={`Activity index ${hazard.score} out of 100`}
+                style={{ "--pulse-pct": hazard.score } as CSSProperties}
+              >
+                <span className="pulse-gauge-num">
+                  <b className="font-mono">{hazard.score}</b>
+                </span>
               </span>
             )}
             <button
@@ -327,6 +336,16 @@ export function PulseClient({ snapshot }: PulseClientProps) {
               {hudOpen ? "Close" : active.size > 0 ? `Filters · ${active.size}` : "Filters"}
             </button>
           </div>
+          {hazard && (
+            <button type="button" className="pulse-bar-caption"
+              onClick={() => {
+                setHudOpen(true);
+                setExplainOpen(true);
+              }}
+            >
+              Activity index · {activityLabel(hazard.score)} <span>What is this?</span>
+            </button>
+          )}
           <p className="pulse-sub">
             Earthquakes from the past 7 days and satellite fire and heat detections from the
             past 24 hours.
@@ -337,6 +356,8 @@ export function PulseClient({ snapshot }: PulseClientProps) {
               index={hazard}
               eventCount={snapshot.events.length}
               fireDetections={fireDetections}
+              explainOpen={explainOpen}
+              onExplainToggle={setExplainOpen}
             />
           )}
 

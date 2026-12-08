@@ -797,9 +797,28 @@ body:has(.night-hero) > main#main-content {
 }
 .pulse-btn-events { display: none; }
 .pulse-bar { display: none; align-items: center; gap: var(--space-3); }
-.pulse-bar-score { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
-.pulse-bar-score b { font-size: 1.25rem; font-weight: 500; }
-.pulse-bar-score small { font-size: 12px; color: var(--pulse-meta); }
+.pulse-gauge--mini { width: 44px; height: 44px; }
+.pulse-gauge--mini::before { inset: 4px; }
+.pulse-gauge--mini .pulse-gauge-num b { font-size: 15px; }
+.pulse-bar-caption {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pulse-meta);
+}
+.pulse-bar-caption span { color: var(--pulse-fg); text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; }
+.pulse-explain { margin-top: 4px; font-family: var(--font-family-body); font-size: 13px; line-height: 1.5; color: var(--pulse-meta); }
+.pulse-explain summary { cursor: pointer; color: var(--pulse-fg); text-decoration: underline; text-underline-offset: 3px; min-height: 28px; }
+.pulse-explain p { margin: 8px 0 0; }
+.pulse-explain ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.pulse-explain b { font-family: var(--font-family-mono); font-weight: 500; color: var(--pulse-fg); margin-right: 6px; }
 
 /* ---- detail panel, bottom left ---- */
 
@@ -968,10 +987,15 @@ body:has(.night-hero) > main#main-content {
   .pulse-callsign > .pulse-wordmark { grid-column: 1; order: -2; margin: 0; font-size: 1.0625rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pulse-callsign > .pulse-bar { grid-column: 2; order: -1; display: flex; }
   .pulse-callsign > .pulse-status { margin-top: var(--space-3); }
-  .pulse-hud[data-collapsed="true"] .pulse-callsign > :not(.pulse-wordmark):not(.pulse-bar),
+  .pulse-hud[data-collapsed="true"] .pulse-callsign > :not(.pulse-wordmark):not(.pulse-bar):not(.pulse-bar-caption),
   .pulse-hud[data-collapsed="true"] .pulse-layers { display: none; }
-  /* Open, the gauge already prints the score. */
-  .pulse-hud[data-collapsed="false"] .pulse-bar-score { display: none; }
+  /* Open, the full gauge already prints the score. */
+  .pulse-hud[data-collapsed="false"] .pulse-gauge--mini { display: none; }
+  .pulse-hud[data-collapsed="true"] .pulse-callsign > .pulse-bar-caption {
+    display: block;
+    min-height: 32px;
+    margin-top: 6px;
+  }
 
   .pulse-controls {
     top: auto;
@@ -2140,3 +2164,5 @@ html[data-arrived] .arrival { display: none !important; }
 .info-page li + li { margin-top: 0.4em; }
 .info-page a { text-decoration: underline; text-underline-offset: 4px; }
 .info-page a:hover { text-decoration: none; }
+
+.pulse-index:has(.pulse-explain[open]) { align-items: flex-start; }

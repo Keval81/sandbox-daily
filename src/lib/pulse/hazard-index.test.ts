@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { hazardIndex, scoreBand } from "./hazard-index";
+import { activityLabel, hazardIndex, scoreBand } from "./hazard-index";
 import type { LayerEvent } from "./types";
 
 const WEIGHTS: Record<string, number> = { wildfire: 1, earthquake: 1.15, drought: 0.7, other: 0.6 };
@@ -77,4 +77,12 @@ test("real events still move the score when satellite detections fill the globe"
   const quakes = Array.from({ length: 6 }, (_, i) => ev(i, 0.9, "earthquake"));
   const busy = hazardIndex([...detections, ...quakes], WEIGHTS, AMBIENT).score;
   assert.ok(busy >= quiet + 20, `expected a clear rise, got ${quiet} -> ${busy}`);
+});
+
+test("names the score in plain words, by quarter of the scale", () => {
+  assert.equal(activityLabel(0), "Quiet");
+  assert.equal(activityLabel(24), "Quiet");
+  assert.equal(activityLabel(25), "Typical");
+  assert.equal(activityLabel(50), "Busy");
+  assert.equal(activityLabel(75), "Exceptional");
 });
