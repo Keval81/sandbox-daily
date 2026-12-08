@@ -1983,9 +1983,11 @@ button.night-hero-index-row {
 }
 
 /* Arrival: the front page's entrance curtain. See components/arrival.tsx.
-   Illustrations flick past while one camera move tracks across all of them,
-   the nameplate lifts away, then a soft-edged wipe travelling the same way
-   clears the curtain off the page. ARRIVAL_MS must outlast the last of it. */
+   Illustrations flick past under one camera move; nobody's picture is held.
+   Then the pictures and the dark dissolve together while the nameplate
+   travels to the masthead's exact spot, so the curtain's title becomes the
+   page's. The real masthead waits out of sight until it lands. ARRIVAL_MS
+   must outlast the last of it. */
 .arrival {
   --arrival-ease: cubic-bezier(0.65, 0, 0.35, 1);
   position: fixed;
@@ -1997,22 +1999,17 @@ button.night-hero-index-row {
   background: #14110F;
   color: #EDE4CD;
   cursor: pointer;
-  -webkit-mask-image: linear-gradient(100deg, transparent 0 33.3%, #000 66.6%);
-  mask-image: linear-gradient(100deg, transparent 0 33.3%, #000 66.6%);
-  -webkit-mask-size: 300% 100%;
-  mask-size: 300% 100%;
-  -webkit-mask-position: 100% 0;
-  mask-position: 100% 0;
-  animation:
-    arrival-wipe 900ms var(--arrival-ease) 1450ms forwards,
-    arrival-fade 500ms ease-in 1850ms forwards;
+  animation: arrival-clear 750ms var(--arrival-ease) 950ms forwards;
 }
 html[data-arrived] .arrival { display: none !important; }
+html:not([data-arrived]) .masthead-title { animation: arrival-masthead 1ms steps(1) 1800ms backwards; }
 .arrival-flick {
   position: absolute;
   inset: 0 -9%;
-  will-change: transform;
-  animation: arrival-pan 2400ms cubic-bezier(0.3, 0.3, 0.5, 1) both;
+  will-change: transform, opacity;
+  animation:
+    arrival-pan 1900ms cubic-bezier(0.3, 0.3, 0.5, 1) both,
+    arrival-out 650ms var(--arrival-ease) 950ms forwards;
 }
 .arrival-frame {
   position: absolute;
@@ -2021,13 +2018,14 @@ html[data-arrived] .arrival { display: none !important; }
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  animation: arrival-flick 1ms steps(1) calc(110ms + var(--i) * 58ms) forwards;
+  animation: arrival-flick 1ms steps(1) calc(90ms + var(--i) * 42ms) forwards;
 }
 .arrival-scrim {
   position: absolute;
   inset: 0;
   background:
     radial-gradient(ellipse at center, rgb(20 17 15 / 0.74) 0%, rgb(20 17 15 / 0.42) 58%, rgb(20 17 15 / 0.72) 100%);
+  animation: arrival-out 650ms var(--arrival-ease) 950ms forwards;
 }
 .arrival-inner {
   position: relative;
@@ -2037,17 +2035,21 @@ html[data-arrived] .arrival { display: none !important; }
   gap: 16px;
   padding: 0 20px;
   text-align: center;
-  animation: arrival-lift 420ms var(--arrival-ease) 1300ms forwards;
 }
 .arrival-title {
   font-family: var(--font-family-display);
   font-weight: 900;
-  font-size: clamp(2.6rem, 11vw, 5.5rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 10.4vw, 5.5rem);
+  white-space: nowrap;
+  /* Same leading and tracking as .masthead-title, so the two line up when scaled. */
+  line-height: 0.95;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.6);
-  animation: arrival-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: 0 0;
+  animation:
+    arrival-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    arrival-dock 800ms var(--arrival-ease) 950ms forwards;
 }
 .arrival-title em { color: var(--color-orange); }
 .arrival-line {
@@ -2055,7 +2057,9 @@ html[data-arrived] .arrival { display: none !important; }
   letter-spacing: var(--tracking-mono-wide);
   text-transform: uppercase;
   color: color-mix(in srgb, #EDE4CD 85%, transparent);
-  animation: arrival-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+  animation:
+    arrival-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both,
+    arrival-out 260ms ease-out 900ms forwards;
 }
 @keyframes arrival-flick { to { opacity: 1; } }
 @keyframes arrival-pan {
@@ -2063,12 +2067,21 @@ html[data-arrived] .arrival { display: none !important; }
   to { transform: translate3d(-7%, 0, 0) scale(1); }
 }
 @keyframes arrival-rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes arrival-lift { to { opacity: 0; transform: translateY(-10px); } }
-@keyframes arrival-wipe {
-  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+@keyframes arrival-out { to { opacity: 0; } }
+@keyframes arrival-clear { to { background-color: transparent; } }
+@keyframes arrival-dock {
+  to {
+    transform: translate3d(var(--to-x, 0px), var(--to-y, -12px), 0) scale(var(--to-s, 1));
+    opacity: var(--to-o, 0);
+    color: var(--to-c, #EDE4CD);
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0);
+  }
 }
-@keyframes arrival-fade { to { opacity: 0; visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .arrival { display: none !important; } }
+@keyframes arrival-masthead { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .arrival { display: none !important; }
+  html:not([data-arrived]) .masthead-title { animation: none; }
+}
 
 /* Phone front page: the globe is a strip under the ticker — globe left, live
    count and filters right — so the planet and the lead headline share the
