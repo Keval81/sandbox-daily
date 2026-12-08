@@ -800,6 +800,7 @@ body:has(.night-hero) > main#main-content {
 .pulse-gauge--mini { width: 44px; height: 44px; }
 .pulse-gauge--mini::before { inset: 4px; }
 .pulse-gauge--mini .pulse-gauge-num b { font-size: 15px; }
+.pulse-topics { display: none; }
 .pulse-bar-caption {
   display: none;
   padding: 0;
@@ -996,6 +997,56 @@ body:has(.night-hero) > main#main-content {
     min-height: 32px;
     margin-top: 6px;
   }
+
+  /* Collapsed bar: the score leads, large, with its name beside it. */
+  .pulse-hud[data-collapsed="true"] .pulse-callsign { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .pulse-hud[data-collapsed="true"] .pulse-bar { display: contents; }
+  .pulse-hud[data-collapsed="true"] .pulse-gauge--mini { grid-column: 1; grid-row: 1 / span 2; width: 64px; height: 64px; }
+  .pulse-hud[data-collapsed="true"] .pulse-gauge--mini::before { inset: 5px; }
+  .pulse-hud[data-collapsed="true"] .pulse-gauge--mini .pulse-gauge-num b { font-size: 24px; }
+  .pulse-hud[data-collapsed="true"] .pulse-bar-toggle { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+  .pulse-hud[data-collapsed="true"] .pulse-callsign > .pulse-wordmark { grid-column: 2; grid-row: 1; align-self: end; }
+  .pulse-hud[data-collapsed="true"] .pulse-callsign > .pulse-bar-caption {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    min-height: 0;
+    margin-top: 2px;
+    color: var(--pulse-fg);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .pulse-hud[data-collapsed="true"] .pulse-bar-caption span { display: block; margin-left: 0; color: var(--pulse-meta); }
+
+  /* Topic switches: one small chip per kind of pin, wrapped over
+     the top of the globe so every one is in view. Off chips dim and lose their dot. */
+  .pulse-hud[data-collapsed="true"] .pulse-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .pulse-topic {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 9px;
+    border: 1px solid color-mix(in srgb, var(--pulse-fg) 28%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pulse-bg, #14110F) 78%, transparent);
+    color: var(--pulse-fg);
+    font-family: var(--font-family-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pulse-topic .font-mono { color: var(--pulse-meta); }
+  .pulse-topic-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .pulse-topic[aria-checked="false"] { opacity: 0.45; border-style: dashed; }
+  .pulse-topic[aria-checked="false"] .pulse-topic-dot { background: transparent !important; box-shadow: inset 0 0 0 1px var(--pulse-meta); }
 
   .pulse-controls {
     top: auto;
@@ -2083,32 +2134,48 @@ html:not([data-arrived]) .masthead-title { animation: arrival-masthead 1ms steps
   html:not([data-arrived]) .masthead-title { animation: none; }
 }
 
-/* Phone front page: the globe is a strip under the ticker — globe left, live
-   count and filters right — so the planet and the lead headline share the
-   first screen. */
+/* Phone front page: the lead headline opens the page with a small globe set
+   in the corner beside it, as on desktop. The globe is a way into Planet
+   Pulse here, not a control surface, so the filter list stays off the phone
+   and the whole plate is one tap target. */
+.plate-frame-tap { display: none; }
 @media (max-width: 899px) {
-  .night-hero-body { grid-template-areas: "plate" "lead" "briefs"; row-gap: var(--space-5); padding-top: var(--space-5); }
-  .night-hero-plate-col {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+  .night-hero-body {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    grid-template-areas:
+      "kicker plate"
+      "head   plate"
+      "stand  stand"
+      "figure figure"
+      "briefs briefs";
     column-gap: 14px;
-    row-gap: 2px;
-    align-items: start;
+    row-gap: 0;
+    padding-top: var(--space-5);
   }
-  .night-hero-plate-col .plate-frame { grid-row: 1 / span 2; align-self: center; margin: 0; }
-  .night-hero-planet { width: min(40vw, 190px); }
-  .night-hero-live { text-align: left; }
-  .night-hero-live-line { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .night-hero-index { margin: 0; max-width: none; border: 0; padding: 0; }
-  .night-hero-index-caption, .night-hero-index-more { display: none; }
-  .night-hero-index-row { min-height: 44px; padding: 0; }
-  .night-hero-index-label, .night-hero-index-count { font-size: 12px; letter-spacing: 0.06em; }
-  .night-hero-live-more { display: none; }
-  .night-hero-plate-col { margin-bottom: 22px; }
-  .night-hero-index-row { align-items: center; }
-  .plate-frame-caption { display: none; }
-  .plate-frame-expand { right: 50%; transform: translate(50%, 50%); white-space: nowrap; }
+  .night-hero-lead { display: contents; }
+  .night-hero-kicker { grid-area: kicker; }
+  .night-hero-lead-headline { grid-area: head; }
+  .night-hero-standfirst { grid-area: stand; }
+  .night-hero-lead-figure { grid-area: figure; }
+  .night-hero-body { padding-top: 20px; }
+  .night-hero-standfirst { margin-top: 12px; }
+  .night-hero-lead-figure { margin-top: 14px; }
+  .night-hero-briefs { margin-top: var(--space-6); }
+  .night-hero-plate-col {
+    grid-area: plate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: start;
+    gap: 6px;
+    margin: 0;
+  }
+  .night-hero-plate-col .plate-frame { margin: 0; }
+  .night-hero-planet { width: 104px; }
+  .night-hero-live { text-align: center; }
+  .night-hero-live-line { font-size: 10px; letter-spacing: 0.04em; white-space: nowrap; }
+  .night-hero-live-more, .night-hero-index, .plate-frame-caption, .plate-frame-expand { display: none; }
+  .plate-frame-tap { display: block; position: absolute; inset: 0; z-index: 3; }
 }
 
 /* =========================================================

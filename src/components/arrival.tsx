@@ -97,7 +97,7 @@ export function Arrival({ frames }: { frames: string[] }) {
         <p className="arrival-title">
           Sandbox <em>Daily</em>
         </p>
-        <p className="arrival-line font-mono">Printed nightly · Fact-checked</p>
+        <p className="arrival-line font-mono">The planet, fact-checked</p>
       </div>
     </div>
   );

@@ -14,11 +14,12 @@ export interface HomepageSelection {
 /**
  * The homepage's single selection pass.
  *
- * Three surfaces used to read the article store independently — the hero took
- * the newest 4, the grid the newest 9, each section tile the newest 3 of its
- * own vertical — so the lead story printed three times before a reader had
- * scrolled once. Claiming slugs in one place makes "no repeats" a property of
- * the code rather than a rule every future component has to remember.
+ * One pass decides the hero and every section, so the rule lives in one
+ * place: the LEAD is printed once and never again below the fold, while each
+ * section opens with its own newest story even when the front page also
+ * carries it as a brief. (Sections used to skip all four hero stories; a
+ * reader opening Sport then found yesterday's piece on top and took the
+ * section for stale.)
  *
  * `articles` must arrive newest-first (what getAllArticles returns); the order
  * is preserved, never re-sorted, so the hero's lead stays the newest piece.
@@ -40,7 +41,7 @@ export function selectHomepage(
   const hero = lead
     ? [lead, ...articles.filter((a) => a.slug !== lead.slug).slice(0, HERO_COUNT - 1)]
     : [];
-  for (const a of hero) claimed.add(a.slug);
+  if (lead) claimed.add(lead.slug);
 
   const sections = Object.fromEntries(
     VERTICALS.map((vertical) => [
