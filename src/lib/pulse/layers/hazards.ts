@@ -58,6 +58,9 @@ export const CATEGORY_ORDER = [
   "drought", "landslide", "seaLakeIce", "dustHaze", "other",
 ];
 
+/** Satellite heat detections are mostly routine burning; see hazardIndex. */
+const AMBIENT_SOURCES: Record<string, number> = { FIRMS: 0.35 };
+
 const WEIGHTS = Object.fromEntries(
   Object.entries(HAZARD_CATEGORIES).map(([k, v]) => [k, v.weight])
 );
@@ -189,7 +192,7 @@ export const createHazardsLayer = (fetchImpl: typeof fetch): LayerSource => ({
     };
   },
 
-  index: (events) => hazardIndex(events, WEIGHTS),
+  index: (events) => hazardIndex(events, WEIGHTS, AMBIENT_SOURCES),
 });
 
 export const hazardsLayer = createHazardsLayer(fetch);

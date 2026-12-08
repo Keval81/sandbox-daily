@@ -61,3 +61,20 @@ test("uses site tokens for the calm and high bands", () => {
   assert.equal(scoreBand(10).color, "#56A077");
   assert.equal(scoreBand(60).color, "#E75D31");
 });
+
+const firms = (n: number, severity: number): LayerEvent => ({ ...ev(n, severity), id: `f${n}`, source: "FIRMS" });
+const AMBIENT = { FIRMS: 0.35 };
+
+test("a globe full of routine satellite heat detections does not read as severe", () => {
+  const detections = Array.from({ length: 220 }, (_, i) => firms(i, 1));
+  const idx = hazardIndex(detections, WEIGHTS, AMBIENT);
+  assert.ok(idx.score < 30, `expected < 30, got ${idx.score}`);
+});
+
+test("real events still move the score when satellite detections fill the globe", () => {
+  const detections = Array.from({ length: 220 }, (_, i) => firms(i, 1));
+  const quiet = hazardIndex(detections, WEIGHTS, AMBIENT).score;
+  const quakes = Array.from({ length: 6 }, (_, i) => ev(i, 0.9, "earthquake"));
+  const busy = hazardIndex([...detections, ...quakes], WEIGHTS, AMBIENT).score;
+  assert.ok(busy >= quiet + 20, `expected a clear rise, got ${quiet} -> ${busy}`);
+});
