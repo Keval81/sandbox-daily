@@ -14,7 +14,7 @@ edited_at: '2026-05-15T12:18:08.240Z'
 editor_notes: >-
   Fixed 5 over-explanations, 2 formulaic-headers, 1 monotonous-rhythm, 1
   unsourced-assertion, fact-checked: 0 corrected, 1 removed
-hero_image: /images/articles/the-arson-problem.png
+hero_image: /images/articles/the-arson-problem.webp
 hero_image_concept: >-
   Two featureless humanoid figures standing side by side in front of a
   small-town building engulfed in flames. The figures have a faint digital
@@ -22,7 +22,7 @@ hero_image_concept: >-
   simple — a few low rooftops, a streetlamp — but the fire is large and
   dominant, casting long shadows forward from the pair.
 inline_images:
-  - path: /images/articles/the-arson-problem-inline-1.png
+  - path: /images/articles/the-arson-problem-inline-1.webp
     concept: >-
       A split scene showing four distinct miniature town dioramas viewed from
       above, each in a different state: one town neat and orderly with tiny
@@ -31,7 +31,7 @@ inline_images:
       and scattered debris, and one town half-burned with only a couple of
       figures still standing. Each diorama sits on its own platform like a
       tabletop model.
-  - path: /images/articles/the-arson-problem-inline-2.png
+  - path: /images/articles/the-arson-problem-inline-2.webp
     concept: >-
       A single humanoid digital figure standing alone in an empty room, one hand
       raised as if casting a vote, while its own body is partially dissolving

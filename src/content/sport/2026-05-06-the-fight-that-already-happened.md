@@ -14,7 +14,7 @@ edited_at: '2026-05-06T13:45:19.567Z'
 editor_notes: >-
   Fixed 4 over-explanations, 1 monotonous-rhythm, 1 formulaic-header, 1
   pipeline-leakage, fact-checked: 1 corrected, 0 removed
-hero_image: /images/articles/the-fight-that-already-happened.png
+hero_image: /images/articles/the-fight-that-already-happened.webp
 hero_image_concept: >-
   Canelo Álvarez, red-haired and compact, stands in a boxing ring with gloves
   raised in guard — facing an empty opposite corner where ring ropes sag and a

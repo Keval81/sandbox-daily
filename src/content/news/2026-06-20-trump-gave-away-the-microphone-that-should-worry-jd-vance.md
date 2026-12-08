@@ -50,7 +50,7 @@ quality_score:
       Represents both party camps and Vance's own defense, but the persistent
       anti-Trump editorial slant is heavy even for an analysis piece.
   scored_at: '2026-06-20T11:15:51.237Z'
-hero_image: /images/articles/trump-gave-away-the-microphone-that-should-worry-jd-vance.png
+hero_image: /images/articles/trump-gave-away-the-microphone-that-should-worry-jd-vance.webp
 hero_image_concept: >-
   Donald Trump — heavyset, blond comb-over, red tie, ruddy face — steps back
   from a podium with a tight, knowing half-smile, releasing the microphone

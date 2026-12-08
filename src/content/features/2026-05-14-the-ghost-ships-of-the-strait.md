@@ -14,7 +14,7 @@ edited_at: '2026-05-14T18:39:30.664Z'
 editor_notes: >-
   Fixed 4 over-explanations, 1 monotonous-rhythm, 1 formulaic-header, 1
   unsourced-assertion, fact-checked: 0 corrected, 1 removed
-hero_image: /images/articles/the-ghost-ships-of-the-strait.png
+hero_image: /images/articles/the-ghost-ships-of-the-strait.webp
 hero_image_concept: >-
   A weathered cargo vessel sitting low in calm water, seen from close range at a
   slight angle. An Iranian naval patrol boat pulls alongside it, uniformed
@@ -22,14 +22,14 @@ hero_image_concept: >-
   The cargo ship is nondescript and unmarked, its hull streaked with rust —
   clearly a vessel that does not want to be identified.
 inline_images:
-  - path: /images/articles/the-ghost-ships-of-the-strait-inline-1.png
+  - path: /images/articles/the-ghost-ships-of-the-strait-inline-1.webp
     concept: >-
       A wide view of the Strait of Hormuz at dusk — tankers and cargo ships in a
       crowded shipping lane, their running lights glowing. In the foreground,
       the silhouette of a naval warship watches from a parallel course. The
       narrow waterway is framed by arid coastline on both sides, conveying the
       claustrophobic geography of the chokepoint.
-  - path: /images/articles/the-ghost-ships-of-the-strait-inline-2.png
+  - path: /images/articles/the-ghost-ships-of-the-strait-inline-2.webp
     concept: >-
       A sinking vessel listing sharply to one side in open sea, smoke rising
       from a jagged hole in its hull. A rescue boat approaches with crew members

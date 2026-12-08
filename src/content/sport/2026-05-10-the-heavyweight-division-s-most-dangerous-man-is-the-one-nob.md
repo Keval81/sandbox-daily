@@ -13,7 +13,7 @@ category: sports
 edited_at: '2026-05-10T14:17:59.091Z'
 editor_notes: 'Fixed 5 over-explanations, 1 formulaic-header, 1 monotonous-rhythm'
 hero_image: >-
-  /images/articles/the-heavyweight-division-s-most-dangerous-man-is-the-one-nob.png
+  /images/articles/the-heavyweight-division-s-most-dangerous-man-is-the-one-nob.webp
 hero_image_concept: >-
   Moses Itauma, young and powerfully built with a calm, unflinching stare,
   stands alone in a boxing ring corner, gloves up, shoulders squared. He is

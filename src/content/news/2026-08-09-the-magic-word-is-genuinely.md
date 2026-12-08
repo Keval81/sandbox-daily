@@ -61,7 +61,7 @@ quality_score:
       anti-Netanyahu thesis, treating his security rationale as bad-faith
       trickery with heavy editorializing.
   scored_at: '2026-08-09T13:14:35.112Z'
-hero_image: /images/articles/the-magic-word-is-genuinely-eece2131.png
+hero_image: /images/articles/the-magic-word-is-genuinely-eece2131.webp
 hero_image_concept: >-
   Benjamin Netanyahu stands at a cabinet-room lectern mid-sentence, one finger
   raised in a precise qualifying gesture, jaw set, eyes cool and unblinking.

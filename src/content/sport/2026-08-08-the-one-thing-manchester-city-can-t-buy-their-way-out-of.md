@@ -59,7 +59,7 @@ quality_score:
       editorial flourishes ('faintly ridiculous', 'the joke').
   scored_at: '2026-08-08T06:24:13.891Z'
 hero_image: >-
-  /images/articles/the-one-thing-manchester-city-can-t-buy-their-way-out-of-18e361a0.png
+  /images/articles/the-one-thing-manchester-city-can-t-buy-their-way-out-of-18e361a0.webp
 hero_image_concept: >-
   Rodri stands in a dim Etihad tunnel in Manchester City training kit, jaw set,
   a packed suitcase upright at his feet and one hand resting on the handle,

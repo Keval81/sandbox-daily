@@ -14,21 +14,21 @@ edited_at: '2026-05-12T20:39:39.010Z'
 editor_notes: >-
   Fixed 4 over-explanations, 1 formulaic-header, 1 monotonous-rhythm, 1
   unsourced-assertion, fact-checked: 0 corrected, 1 removed
-hero_image: /images/articles/the-trial-that-wants-to-be-a-movie.png
+hero_image: /images/articles/the-trial-that-wants-to-be-a-movie.webp
 hero_image_concept: >-
   A single defendant seated behind a glass partition in a stark courtroom dock,
   hands clasped, facing a wall of broadcast cameras and bright studio lights
   pointed directly at him. The scene emphasizes the theatrical staging — the
   cameras outnumber the legal officials visible in frame.
 inline_images:
-  - path: /images/articles/the-trial-that-wants-to-be-a-movie-inline-1.png
+  - path: /images/articles/the-trial-that-wants-to-be-a-movie-inline-1.webp
     concept: >-
       A wide shot of a purpose-built military courtroom in Jerusalem, rows of
       empty seats facing a raised judicial bench with Israeli flags flanking
       both sides. Thick cables for camera feeds snake across the floor. The room
       looks more like a television studio than a hall of justice — polished, lit
       from above, waiting for its audience.
-  - path: /images/articles/the-trial-that-wants-to-be-a-movie-inline-2.png
+  - path: /images/articles/the-trial-that-wants-to-be-a-movie-inline-2.webp
     concept: >-
       A tight composition splitting focus between two images of the same glass
       defendant's dock: on one side, a single older man in a suit and headphones

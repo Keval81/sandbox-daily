@@ -69,7 +69,7 @@ quality_score:
       Includes China's rebuttal and concedes the satellite is real and 'not a
       scandal', but leans into confident editorial framing of US motives.
   scored_at: '2026-12-06T11:47:54.714Z'
-hero_image: /images/articles/the-veil-comes-off-right-on-schedule-debc9d1e.png
+hero_image: /images/articles/the-veil-comes-off-right-on-schedule-debc9d1e.webp
 hero_image_concept: >-
   A small boxy satellite with gimbaled thrusters floats in low orbit above the
   curve of the Earth, a thin glowing beam streaking down toward a rocket

@@ -15,7 +15,7 @@ category: news
 edited_at: '2026-06-07T08:53:33.591Z'
 editor_notes: 'Fixed 3 pipeline-leakages, 1 over-explanation, 1 formulaic-header'
 hero_image: >-
-  /images/articles/australia-built-a-shark-safety-system-it-forgot-to-include-t.png
+  /images/articles/australia-built-a-shark-safety-system-it-forgot-to-include-t.webp
 hero_image_concept: >-
   A lone spearfisher in a black wetsuit treads at the choppy ocean surface off
   Perth, speargun in one hand, mask pushed up, glancing tensely over his

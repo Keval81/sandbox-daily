@@ -58,7 +58,7 @@ quality_score:
       Notes Meta's denial and defence, but overall tone is heavily editorial and
       one-sided ('moral theatre', 'congratulating it').
   scored_at: '2026-08-26T15:20:05.538Z'
-hero_image: /images/articles/meta-paid-16-7bn-to-lose-nothing-8a11a763.png
+hero_image: /images/articles/meta-paid-16-7bn-to-lose-nothing-8a11a763.webp
 hero_image_concept: >-
   A sharp-suited corporate lawyer stands at a courtroom lectern signing an
   oversized settlement cheque, calm and unbothered, while behind him a

@@ -7,12 +7,12 @@ tags: [diplomacy, geopolitics, negotiation, conflict, iran]
 category: features
 edited_at: '2026-05-03T19:23:47.595Z'
 editor_notes: Fixed 6 over-explanations, 1 formulaic-header, 1 monotonous-rhythm
-hero_image: /images/articles/diplomacy-with-a-gun-to-your-head.png
+hero_image: /images/articles/diplomacy-with-a-gun-to-your-head.webp
 hero_image_concept: Two massive geometric planes — one dark, one light — face each other across a vast cream void, never touching. Between them, a single thin line traces an indirect, angular path through a small triangular form positioned far below, the line bending sharply at each relay point like a signal refusing the straight route.
 inline_images:
-  - path: /images/articles/diplomacy-with-a-gun-to-your-head-inline-1.png
+  - path: /images/articles/diplomacy-with-a-gun-to-your-head-inline-1.webp
     concept: A cross-section of two concentric circles, the outer one rendered in heavy, authoritative graphite strokes that press inward, the inner one barely visible, thin and contracting. The space between them is filled with dense topographic-style contour lines that tighten like a vise — pressure mapped as terrain.
-  - path: /images/articles/diplomacy-with-a-gun-to-your-head-inline-2.png
+  - path: /images/articles/diplomacy-with-a-gun-to-your-head-inline-2.webp
     concept: 'An architectural blueprint viewed from above: three nodes connected not by direct lines but by an elaborate, absurdly circuitous system of corridors and switchbacks, the path between two adjacent points routed through the entire drawing before arriving one inch from where it began. Most of the cream surface is empty, emphasizing the wasted distance.'
 status: published
 ---

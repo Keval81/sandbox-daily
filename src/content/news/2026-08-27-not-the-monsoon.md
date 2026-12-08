@@ -57,7 +57,7 @@ quality_score:
       Explicitly pre-empts the sneer and credits genuine aid, but carries a
       strong editorial thesis throughout.
   scored_at: '2026-08-27T21:39:34.970Z'
-hero_image: /images/articles/not-the-monsoon-c3b12454.png
+hero_image: /images/articles/not-the-monsoon-c3b12454.webp
 hero_image_concept: >-
   A colossal wall of glacial meltwater and shattered ice erupts down a narrow
   Himalayan gorge, towering over a tiny riverside village of stone homes, tea

@@ -61,7 +61,7 @@ quality_score:
       over-explanation).
   scored_at: '2026-08-24T16:20:34.726Z'
 hero_image: >-
-  /images/articles/the-robot-olympics-beijing-actually-wanted-you-to-see-113e1b24.png
+  /images/articles/the-robot-olympics-beijing-actually-wanted-you-to-see-113e1b24.webp
 hero_image_concept: >-
   A single humanoid robot stands mid-stride on a lacquered indoor arena track,
   one arm raised, its jointed metal body tilting slightly off balance as if

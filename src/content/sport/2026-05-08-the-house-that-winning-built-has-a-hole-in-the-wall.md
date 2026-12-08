@@ -13,7 +13,7 @@ edited_at: '2026-05-08T09:06:57.934Z'
 editor_notes: >-
   Fixed 4 over-explanations, 1 formulaic-header, 1 monotonous-rhythm, 1
   unsourced-assertion, 1 pipeline-leakage
-hero_image: /images/articles/the-house-that-winning-built-has-a-hole-in-the-wall.png
+hero_image: /images/articles/the-house-that-winning-built-has-a-hole-in-the-wall.webp
 hero_image_concept: >-
   Federico Valverde and Aurélien Tchouaméni squared up chest-to-chest in a
   training-ground corridor, both in white Real Madrid training kits, fists

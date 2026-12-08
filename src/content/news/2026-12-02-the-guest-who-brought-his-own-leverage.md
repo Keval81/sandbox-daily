@@ -58,7 +58,7 @@ quality_score:
       Covers both China's and Pyongyang's calculus but leans into a single
       confident narrative with some editorial certainty.
   scored_at: '2026-12-02T18:32:08.950Z'
-hero_image: /images/articles/the-guest-who-brought-his-own-leverage-65e85bd1.png
+hero_image: /images/articles/the-guest-who-brought-his-own-leverage-65e85bd1.webp
 hero_image_concept: >-
   Kim Jong Un and Xi Jinping clasp hands in a firm, camera-ready handshake on a
   vast red carpet inside the Great Hall of the People, both wearing dark suits

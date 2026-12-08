@@ -12,7 +12,7 @@ tags:
 category: news
 edited_at: '2026-05-04T07:49:56.242Z'
 editor_notes: 'Fixed 4 over-explanations, 1 formulaic-header, 1 monotonous-rhythm'
-hero_image: /images/articles/the-liberators-who-never-liberate.png
+hero_image: /images/articles/the-liberators-who-never-liberate.webp
 hero_image_concept: >-
   Donald Trump standing at a podium, jaw set, one hand raised in a commanding
   gesture, his signature red tie and swept-back blond hair unmistakable. Behind

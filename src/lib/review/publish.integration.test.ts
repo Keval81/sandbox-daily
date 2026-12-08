@@ -5,6 +5,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import sharp from "sharp";
 
 const run = promisify(execFile);
 
@@ -158,4 +159,36 @@ test("re-approving does not make a snapshot-only commit", async () => {
   assert.equal(second.alreadyPublished, true);
   const status = await run("git", ["status", "--porcelain"], { cwd: work });
   assert.equal(status.stdout.trim(), "");
+});
+
+test("a PNG hero goes out as a smaller webp and the article points at it", async () => {
+  const { work, remote } = await buildRepo();
+  const hero = await sharp({ create: { width: 3000, height: 1688, channels: 3, background: "#804020" } }).png().toBuffer();
+  await writeFile(path.join(work, "public/images/articles/c-story.png"), hero);
+  await writeFile(
+    path.join(work, "src/content/news/2026-12-08-c-story.md"),
+    '---\ntitle: C\nheroImage: "/images/articles/c-story.png"\n---\nbody\n'
+  );
+
+  const result = await publishIn(work, "news", "2026-12-08-c-story.md", "c-story", "C");
+  assert.equal(result.ok, true, `publish failed: ${result.error}`);
+  assert.equal(result.warning, undefined);
+
+  const files = await run("git", ["ls-tree", "-r", "--name-only", "main"], { cwd: remote });
+  assert.match(files.stdout, /public\/images\/articles\/c-story\.webp/);
+  assert.doesNotMatch(files.stdout, /c-story\.png/);
+  const md = await run("git", ["show", "main:src/content/news/2026-12-08-c-story.md"], { cwd: remote });
+  assert.match(md.stdout, /\/images\/articles\/c-story\.webp/);
+});
+
+test("a hero that cannot be read still publishes, with a warning", async () => {
+  const { work } = await buildRepo();
+  await writeFile(path.join(work, "public/images/articles/d-story.png"), "not an image");
+  await writeFile(
+    path.join(work, "src/content/news/2026-12-08-d-story.md"),
+    '---\ntitle: D\nheroImage: "/images/articles/d-story.png"\n---\nbody\n'
+  );
+  const result = await publishIn(work, "news", "2026-12-08-d-story.md", "d-story", "D");
+  assert.equal(result.ok, true, `publish failed: ${result.error}`);
+  assert.match(result.warning ?? "", /images not shrunk/);
 });

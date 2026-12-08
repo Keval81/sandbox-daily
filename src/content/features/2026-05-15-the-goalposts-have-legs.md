@@ -14,21 +14,21 @@ edited_at: '2026-05-15T09:26:59.400Z'
 editor_notes: >-
   Fixed 4 over-explanations, 1 monotonous-rhythm, 1 unsourced-assertion, 1
   formulaic-header, fact-checked: 0 corrected, 2 removed
-hero_image: /images/articles/the-goalposts-have-legs.png
+hero_image: /images/articles/the-goalposts-have-legs.webp
 hero_image_concept: >-
   A sperm whale seen head-on, mouth slightly open, surrounded by visible
   rippling sound waves emanating outward from its massive squared-off head. The
   whale fills most of the frame, dark ocean behind it, the concentric sound
   pulses radiating forward toward the viewer like a creature mid-sentence.
 inline_images:
-  - path: /images/articles/the-goalposts-have-legs-inline-1.png
+  - path: /images/articles/the-goalposts-have-legs-inline-1.webp
     concept: >-
       An adult female sperm whale swimming closely alongside a smaller calf,
       their bodies nearly touching, in a deep blue-black ocean. The mother's
       head is angled slightly toward the calf as if in instruction. Small
       click-burst patterns ripple in the water between them, suggesting vocal
       transmission from parent to offspring.
-  - path: /images/articles/the-goalposts-have-legs-inline-2.png
+  - path: /images/articles/the-goalposts-have-legs-inline-2.webp
     concept: >-
       A scientist seated at a research station wearing headphones, facing a wall
       of monitors displaying waveform readouts and spectrogram patterns. Through

@@ -14,7 +14,7 @@ edited_at: '2026-05-14T11:40:18.281Z'
 editor_notes: >-
   Fixed 4 over-explanations, 1 monotonous-rhythm, 1 pipeline-leakage, 1
   unsourced-assertion
-hero_image: /images/articles/the-dead-did-more-for-biodiversity-than-the-living.png
+hero_image: /images/articles/the-dead-did-more-for-biodiversity-than-the-living.webp
 hero_image_concept: >-
   A single ground-nesting mining bee emerging from a small tunnel in bare soil,
   with old weathered cemetery headstones softly blurred in the background. The
@@ -22,7 +22,7 @@ hero_image_concept: >-
   folded, pollen visible on her hind legs.
 inline_images:
   - path: >-
-      /images/articles/the-dead-did-more-for-biodiversity-than-the-living-inline-1.png
+      /images/articles/the-dead-did-more-for-biodiversity-than-the-living-inline-1.webp
     concept: >-
       A wide view of an old cemetery lawn on a spring morning, dozens of small
       bees hovering low over patches of bare earth between aged granite
@@ -31,7 +31,7 @@ inline_images:
       surrounded by the quiet activity of thousands of bees going about their
       solitary business.
   - path: >-
-      /images/articles/the-dead-did-more-for-biodiversity-than-the-living-inline-2.png
+      /images/articles/the-dead-did-more-for-biodiversity-than-the-living-inline-2.webp
     concept: >-
       A cross-section cutaway view of cemetery soil showing a single female
       mining bee inside her underground nesting chamber, tending a small pollen

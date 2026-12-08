@@ -12,7 +12,7 @@ tags:
 category: features
 edited_at: '2026-06-11T07:47:27.632Z'
 editor_notes: 'Fixed 2 over-explanations, 1 formulaic-header'
-hero_image: /images/articles/seven-years-to-find-them-four-days-to-bury-them.png
+hero_image: /images/articles/seven-years-to-find-them-four-days-to-bury-them.webp
 hero_image_concept: >-
   A lone Tapanuli orangutan — frizzy coat, broad flat face — clings to a swaying
   rainforest tree trunk as torrential cyclone rain hammers down in sheets.
@@ -21,7 +21,7 @@ hero_image_concept: >-
   tight, staring out, drenched and helpless against the storm.
 inline_images:
   - path: >-
-      /images/articles/seven-years-to-find-them-four-days-to-bury-them-inline-1.png
+      /images/articles/seven-years-to-find-them-four-days-to-bury-them-inline-1.webp
     concept: >-
       The morning after: a humanitarian worker in muddy boots and a rain jacket
       kneels at the edge of a landslide scar in central Tapanuli, where a
@@ -30,7 +30,7 @@ inline_images:
       now silent. Mist hangs low over the broken slope, and the worker's hand
       rests on a fallen trunk.
   - path: >-
-      /images/articles/seven-years-to-find-them-four-days-to-bury-them-inline-2.png
+      /images/articles/seven-years-to-find-them-four-days-to-bury-them-inline-2.webp
     concept: >-
       A surviving Tapanuli orangutan mother with an infant clinging to her side
       moves through a wrecked forest canopy — snapped branches, splintered

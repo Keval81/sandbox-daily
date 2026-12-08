@@ -61,7 +61,7 @@ quality_score:
       Nods to his courage and includes tributes, but the piece is a sustained
       editorial thesis that presses its own frame throughout.
   scored_at: '2026-08-02T12:26:20.760Z'
-hero_image: /images/articles/the-whisper-that-killed-him.png
+hero_image: /images/articles/the-whisper-that-killed-him.webp
 hero_image_concept: >-
   A lone Nepali mountaineer in a heavy summit suit and goggles, ice crusted on
   his beard and hood, stands on a wind-scoured snow ridge high on a Karakoram
@@ -69,14 +69,14 @@ hero_image_concept: >-
   peak rises through streaming spindrift under a hard cobalt sky, prayer flags
   snapping from a marker cairn beside him.
 inline_images:
-  - path: /images/articles/the-whisper-that-killed-him-inline-1.png
+  - path: /images/articles/the-whisper-that-killed-him-inline-1.webp
     concept: >-
       Close over-the-shoulder view of hands in fingerless gloves holding a phone
       inside a yellow expedition tent at base camp, the screen showing a typed
       social-media post about adding a second mountain to the plan. Duffel bags,
       an oxygen-free rack of ice screws and a battered thermos crowd the tent
       floor; low afternoon light glows through the fabric.
-  - path: /images/articles/the-whisper-that-killed-him-inline-2.png
+  - path: /images/articles/the-whisper-that-killed-him-inline-2.webp
     concept: >-
       Wide scene of a rescue on a glacier below the avalanche path: porters and
       climbers in bright down jackets haul a rope-lashed stretcher across broken

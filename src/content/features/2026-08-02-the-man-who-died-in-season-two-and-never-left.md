@@ -58,7 +58,7 @@ quality_score:
       Fair obituary with on-record tribute; some earned editorializing ('the
       obituaries will be wrong') tips toward opinion.
   scored_at: '2026-08-02T12:10:30.256Z'
-hero_image: /images/articles/the-man-who-died-in-season-two-and-never-left.png
+hero_image: /images/articles/the-man-who-died-in-season-two-and-never-left.webp
 hero_image_concept: >-
   A heavyset middle-aged Italian-American man in a loose open-collar bowling
   shirt sits alone at a small round table in a dim New Jersey social club, hands
@@ -67,7 +67,7 @@ hero_image_concept: >-
   lamplight, and an empty chair opposite him.
 inline_images:
   - path: >-
-      /images/articles/the-man-who-died-in-season-two-and-never-left-inline-1.png
+      /images/articles/the-man-who-died-in-season-two-and-never-left-inline-1.webp
     concept: >-
       Night on open water: three men in dark jackets stand on the aft deck of a
       small cabin cruiser, boxing in a fourth heavyset man in a windbreaker who
@@ -75,7 +75,7 @@ inline_images:
       swinging, a distant harbour skyline low on the horizon, coiled rope and
       fishing gear underfoot.
   - path: >-
-      /images/articles/the-man-who-died-in-season-two-and-never-left-inline-2.png
+      /images/articles/the-man-who-died-in-season-two-and-never-left-inline-2.webp
     concept: >-
       A crowded awards-night stage: the full cast of a television drama in
       tuxedos and gowns pressed shoulder to shoulder behind one microphone, a

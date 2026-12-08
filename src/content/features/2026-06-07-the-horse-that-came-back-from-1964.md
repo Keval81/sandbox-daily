@@ -12,7 +12,7 @@ tags:
 category: features
 edited_at: '2026-06-07T08:43:18.889Z'
 editor_notes: Fixed 1 formulaic-header
-hero_image: /images/articles/the-horse-that-came-back-from-1964.png
+hero_image: /images/articles/the-horse-that-came-back-from-1964.webp
 hero_image_concept: >-
   A single muscular racehorse thundering past the finish post at Epsom Downs,
   neck stretched and nostrils flared, the jockey low in racing silks rising in
@@ -20,14 +20,14 @@ hero_image_concept: >-
   hooves, the rolling downs and a blurred grandstand of cheering spectators
   stretching behind under a bright English summer sky.
 inline_images:
-  - path: /images/articles/the-horse-that-came-back-from-1964-inline-1.png
+  - path: /images/articles/the-horse-that-came-back-from-1964-inline-1.webp
     concept: >-
       A worker in a dusty high-visibility vest kneeling at the base of a
       weathered stone bust in a leafy south London park, lifting a small
       corroded metal tin from the freshly dug earth. Inside glint four old coins
       and a yellowed, handwritten note dated 1964; trowel and loose soil
       scattered around, dappled tree shade falling across the dig.
-  - path: /images/articles/the-horse-that-came-back-from-1964-inline-2.png
+  - path: /images/articles/the-horse-that-came-back-from-1964-inline-2.webp
     concept: >-
       Outside a grand casino at night, a lone elated gambler strides through the
       bright doorway clutching cash, while behind him in the dim foreground the

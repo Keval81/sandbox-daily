@@ -14,7 +14,7 @@ edited_at: '2026-05-18T11:31:19.407Z'
 editor_notes: >-
   Fixed 4 over-explanations, 2 pipeline-leakages, 1 monotonous-rhythm, 1
   unsourced-assertion
-hero_image: /images/articles/the-quit-reflex.png
+hero_image: /images/articles/the-quit-reflex.webp
 hero_image_concept: >-
   A person seated at a desk mid-push-back, their chair angled away, palms lifted
   off a scattered set of maths worksheets in a clear gesture of surrender. A
@@ -22,7 +22,7 @@ hero_image_concept: >-
   frustration, but the specific body language of someone who has simply stopped
   trying.
 inline_images:
-  - path: /images/articles/the-quit-reflex-inline-1.png
+  - path: /images/articles/the-quit-reflex-inline-1.webp
     concept: >-
       Split-perspective scene: on the left, a person leans forward comfortably,
       working through a problem on a glowing laptop screen with ease and a
@@ -30,7 +30,7 @@ inline_images:
       desk with only a pencil and paper, slumped, staring blankly at an empty
       page. The contrast between assisted confidence and unassisted paralysis is
       stark.
-  - path: /images/articles/the-quit-reflex-inline-2.png
+  - path: /images/articles/the-quit-reflex-inline-2.webp
     concept: >-
       A home kitchen viewed from behind a lone figure standing frozen at the
       counter, a chef's knife resting unused on a cutting board surrounded by

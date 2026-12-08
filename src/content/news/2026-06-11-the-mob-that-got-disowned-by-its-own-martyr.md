@@ -12,7 +12,7 @@ tags:
 category: news
 edited_at: '2026-06-11T08:00:03.019Z'
 editor_notes: 'Fixed 1 pipeline-leakage, 2 over-explanations, 1 formulaic-header'
-hero_image: /images/articles/the-mob-that-got-disowned-by-its-own-martyr.png
+hero_image: /images/articles/the-mob-that-got-disowned-by-its-own-martyr.webp
 hero_image_concept: >-
   On a rain-slicked Belfast terraced street at night, a weary middle-aged woman
   holds a hand-painted placard reading 'NOT IN HIS NAME', her free palm raised

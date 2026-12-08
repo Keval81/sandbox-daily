@@ -59,7 +59,7 @@ quality_score:
       and the industry-wide editorializing runs slightly ahead of the evidence.
   scored_at: '2026-08-26T15:11:10.104Z'
 hero_image: >-
-  /images/articles/your-ring-is-guessing-about-your-dreams-and-now-there-s-a-la-fde2f87a.png
+  /images/articles/your-ring-is-guessing-about-your-dreams-and-now-there-s-a-la-fde2f87a.webp
 hero_image_concept: >-
   Victoria Song sits cross-legged on a rumpled bed in the small hours, holding a
   smart ring up between thumb and forefinger, eyeing it with wry skepticism, one

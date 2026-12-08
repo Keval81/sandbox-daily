@@ -23,7 +23,7 @@ social_post: >-
   unfriending. You can't beat somebody with nobody. So who is Europe's actual
   alternative?
 packaged_at: '2026-08-02T21:07:18.944Z'
-hero_image: /images/articles/you-can-t-un-elect-a-man-with-a-grudge-and-a-stamp.png
+hero_image: /images/articles/you-can-t-un-elect-a-man-with-a-grudge-and-a-stamp.webp
 status: published
 revision_round: 1
 last_revised_at: '2026-08-02T21:06:51.794Z'

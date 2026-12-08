@@ -23,7 +23,7 @@ social_post: >-
   operation, it was a pitch to Washington about how tightly Russia and Iran now
   work together. Diplomacy by torpedo — smart, or reckless?
 packaged_at: '2026-07-27T08:21:24.339Z'
-hero_image: /images/articles/the-war-nobody-ordered-fought-in-a-sea-nobody-watches.png
+hero_image: /images/articles/the-war-nobody-ordered-fought-in-a-sea-nobody-watches.webp
 hero_image_concept: >-
   A weathered cargo ship listing on open water at dusk, black smoke boiling from
   its midships where a drone strike tore the hull, crew silhouettes scrambling

@@ -59,7 +59,7 @@ quality_score:
       close editorialises heavily ('It is a decision').
   scored_at: '2026-08-11T08:01:58.148Z'
 hero_image: >-
-  /images/articles/london-is-running-out-of-room-at-both-ends-of-life-9b1a1767.png
+  /images/articles/london-is-running-out-of-room-at-both-ends-of-life-9b1a1767.webp
 hero_image_concept: >-
   Hina Bokhari stands among weathered Victorian headstones in a cramped
   inner-London cemetery, one hand resting on a leaning gravestone, expression

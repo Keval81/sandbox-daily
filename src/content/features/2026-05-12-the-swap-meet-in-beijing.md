@@ -14,7 +14,7 @@ edited_at: '2026-05-12T06:11:14.417Z'
 editor_notes: >-
   Fixed 3 over-explanations, 2 formulaic-headers, 1 monotonous-rhythm, 1
   pipeline-leakage
-hero_image: /images/articles/the-swap-meet-in-beijing.png
+hero_image: /images/articles/the-swap-meet-in-beijing.webp
 hero_image_concept: >-
   Donald Trump and Xi Jinping seated across from each other at a polished table
   in a formal Beijing meeting room, each with hands clasped, leaning slightly
@@ -22,14 +22,14 @@ hero_image_concept: >-
   cluster of raw rare-earth minerals, as if placed like chess pieces. US and
   Chinese flags stand behind their respective chairs.
 inline_images:
-  - path: /images/articles/the-swap-meet-in-beijing-inline-1.png
+  - path: /images/articles/the-swap-meet-in-beijing-inline-1.webp
     concept: >-
       A wide view of the Taiwan Strait seen from above, with a US Navy destroyer
       on one side and a Chinese warship on the other, both cutting parallel
       wakes through calm water. The island of Taiwan is visible in the hazy
       middle distance between them. The scene conveys proximity and standoff
       without combat.
-  - path: /images/articles/the-swap-meet-in-beijing-inline-2.png
+  - path: /images/articles/the-swap-meet-in-beijing-inline-2.webp
     concept: >-
       A split composition: on the left, a massive semiconductor fabrication
       facility with robotic arms and glowing wafer trays; on the right, an

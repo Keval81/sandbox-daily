@@ -60,7 +60,7 @@ quality_score:
       unearned editorialising, though rival claims are at least stated.
   scored_at: '2026-07-23T08:15:28.551Z'
 hero_image: >-
-  /images/articles/two-straits-one-chokehold-how-to-strangle-a-country-from-bot.png
+  /images/articles/two-straits-one-chokehold-how-to-strangle-a-country-from-bot.webp
 hero_image_concept: >-
   A massive oil tanker dead-centre in a narrow strait, fire raging on its bow,
   thick black smoke rolling across a darkening sky. Steep rocky headlands press

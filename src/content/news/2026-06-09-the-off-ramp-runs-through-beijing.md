@@ -12,7 +12,7 @@ tags:
 category: news
 edited_at: '2026-06-09T08:20:35.674Z'
 editor_notes: 'Fixed 1 formulaic-header, 3 over-explanations'
-hero_image: /images/articles/the-off-ramp-runs-through-beijing.png
+hero_image: /images/articles/the-off-ramp-runs-through-beijing.webp
 hero_image_concept: >-
   A weary President Trump, red tie and pale suit, sits hunched at a polished
   situation-room table, one hand pressed to his forehead beneath the warm pool

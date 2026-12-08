@@ -12,7 +12,7 @@ tags:
 category: tech
 edited_at: '2026-06-05T09:45:25.979Z'
 editor_notes: 'Fixed 4 over-explanations, 1 monotonous-rhythm'
-hero_image: /images/articles/bitcoin-s-date-with-destiny-has-a-japanese-accent.png
+hero_image: /images/articles/bitcoin-s-date-with-destiny-has-a-japanese-accent.webp
 hero_image_concept: >-
   A massive glowing Bitcoin symbol hovers above a traditional Japanese torii
   gate at dusk, its golden light casting long shadows across a rain-slicked

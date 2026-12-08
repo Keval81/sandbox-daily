@@ -58,7 +58,7 @@ quality_score:
       Represents civilian/military blur but leans alarmist and editorial ('it's
       the plan'), against the source's 'don't oversell' caution.
   scored_at: '2026-08-03T12:11:07.840Z'
-hero_image: /images/articles/the-war-in-space-won-t-have-any-explosions.png
+hero_image: /images/articles/the-war-in-space-won-t-have-any-explosions.webp
 hero_image_concept: >-
   A lone military satellite hangs in low orbit above the curve of Earth, solar
   panels spread wide, its dish antenna tilted downward and gone dead — no
