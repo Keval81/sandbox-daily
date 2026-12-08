@@ -9,7 +9,8 @@ interface HazardIndexProps {
   /** "Activity index", or the topic the reader filtered to. */
   name: string;
   eventCount: number;
-  fireDetections: number;
+  /** Omitted when the score is for a filtered topic: the count would be of other things. */
+  fireDetections?: number;
   explainOpen: boolean;
   onExplainToggle: (open: boolean) => void;
 }
@@ -27,7 +28,7 @@ export function HazardIndex({ index, name, eventCount, fireDetections, explainOp
       <div
         className="pulse-gauge"
         role="img"
-        aria-label={`Activity index ${index.score} out of 100`}
+        aria-label={`${name} ${index.score} out of 100`}
         // Custom properties are not in CSSProperties; the cast is the standard
         // escape hatch and keeps the value typed as a number.
         style={{ "--pulse-pct": index.score } as CSSProperties}
@@ -39,11 +40,14 @@ export function HazardIndex({ index, name, eventCount, fireDetections, explainOp
       </div>
 
       <div className="pulse-index-meta">
-        <span className="pulse-label">{name} · {activityLabel(index.score)}</span>
+        <span className="pulse-label">{name} · {index.label ?? activityLabel(index.score)}</span>
         <span className="pulse-index-sub">
-          <span className="font-mono">{eventCount}</span> events ·{" "}
-          <span className="font-mono">{fireDetections}</span>{" "}
-          fire &amp; heat detections
+          <span className="font-mono">{eventCount}</span> events
+          {fireDetections !== undefined && (
+            <>
+              {" "}· <span className="font-mono">{fireDetections}</span> fire &amp; heat detections
+            </>
+          )}
         </span>
         <details
           className="pulse-explain"
@@ -51,6 +55,10 @@ export function HazardIndex({ index, name, eventCount, fireDetections, explainOp
           onToggle={(e) => onExplainToggle(e.currentTarget.open)}
         >
           <summary>What does this mean?</summary>
+          {index.note ? (
+            <p>{index.note}</p>
+          ) : (
+          <>
           <p>
             One number for how much is happening on the planet right now. It rises with how strong the worst
             current events are and how many serious ones there are at once.
@@ -65,6 +73,8 @@ export function HazardIndex({ index, name, eventCount, fireDetections, explainOp
             Earthquakes, storms, floods and declared wildfires count in full. Routine satellite heat detections
             count for less. It measures activity in the feeds, not danger to you.
           </p>
+          </>
+          )}
         </details>
       </div>
     </div>

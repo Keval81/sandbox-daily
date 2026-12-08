@@ -7,6 +7,8 @@ export interface LayerEvent {
   lat: number;
   lon: number;
   date: string;        // ISO 8601
+  /** For something ongoing rather than observed: the year it began. */
+  since?: string;
   severity: number;    // 0..1
   /**
    * Where `severity` came from. "magnitude" means it was derived from a
@@ -46,6 +48,10 @@ export interface LayerIndex {
   score: number;       // 0..100
   band: string;
   color: string;
+  /** The reading in a plain word, when the layer's is not the activity wording. */
+  label?: string;
+  /** What this score counts, for the explainer. */
+  note?: string;
 }
 
 /** What a normaliser produces: the events it could plot, and the count it could not. */

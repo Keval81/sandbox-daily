@@ -81,14 +81,14 @@ export function DetailPanel({ event, meta, now, onClose }: DetailPanelProps) {
               </dd>
             </div>
             <div className="pulse-mini">
-              <dt className="pulse-label">Magnitude</dt>
+              <dt className="pulse-label">{event.since ? "Toll" : "Magnitude"}</dt>
               <dd className="pulse-mini-v font-mono">{event.magnitude ?? "—"}</dd>
             </div>
           </>
         )}
         <div className="pulse-mini">
-          <dt className="pulse-label">Observed</dt>
-          <dd className="pulse-mini-v">{timeAgo(event.date, now)}</dd>
+          <dt className="pulse-label">{event.since ? "Fighting since" : "Observed"}</dt>
+          <dd className="pulse-mini-v">{event.since ?? timeAgo(event.date, now)}</dd>
         </div>
         <div className="pulse-mini">
           <dt className="pulse-label">Source</dt>

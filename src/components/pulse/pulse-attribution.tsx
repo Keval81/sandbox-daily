@@ -1,3 +1,5 @@
+import { WARS_REVIEWED, WARS_SOURCE_URL } from "@/lib/pulse/layers/wars.data";
+
 const FIRMS_URL = "https://earthdata.nasa.gov/firms";
 
 export function PulseAttribution() {
@@ -12,7 +14,11 @@ export function PulseAttribution() {
         <a href={FIRMS_URL} target="_blank" rel="noopener noreferrer">
           {FIRMS_URL}
         </a>
-        ), part of NASA&rsquo;s ESDIS. Events: NASA EONET. Disaster alerts: GDACS. Near-real-time
+        ), part of NASA&rsquo;s ESDIS. Events: NASA EONET. Disaster alerts: GDACS. Active wars:{" "}
+        <a href={WARS_SOURCE_URL} target="_blank" rel="noopener noreferrer">
+          Wikipedia, List of ongoing armed conflicts
+        </a>{" "}
+        (CC BY-SA 4.0), reviewed by hand, last on {WARS_REVIEWED}; pin positions are ours. Near-real-time
         data, may be incomplete or wrong. Indicative only. Not for emergency or safety use.
       </p>
     </section>

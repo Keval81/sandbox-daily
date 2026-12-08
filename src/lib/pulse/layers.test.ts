@@ -177,6 +177,6 @@ test("the layer carries its own category ordering, so no panel imports it", () =
   }
 });
 
-test("the registry exposes the hazards and news layers, hazards first", () => {
-  assert.deepEqual(PULSE_LAYERS.map((l) => l.id), ["hazards", "news"]);
+test("the registry exposes hazards first, then wars and headlines", () => {
+  assert.deepEqual(PULSE_LAYERS.map((l) => l.id), ["hazards", "conflict", "news"]);
 });

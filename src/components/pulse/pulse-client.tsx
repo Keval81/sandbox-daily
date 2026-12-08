@@ -151,8 +151,8 @@ export function PulseClient({ snapshot }: PulseClientProps) {
   // A filter narrows the score to the chosen topics; with none it is the
   // layer's own overall index.
   const topic = useMemo(
-    () => (indexLayer ? topicIndex(snapshot.events, indexLayer.id, indexLayer.categories, active) : null),
-    [indexLayer, snapshot.events, active]
+    () => topicIndex(snapshot.events, snapshot.layers.filter((l) => l.live), active),
+    [snapshot.events, snapshot.layers, active]
   );
   const hazard = topic ? topic.index : indexLayer?.index ?? null;
   const scoreName = topic?.topic ?? "Activity index";
@@ -327,7 +327,7 @@ export function PulseClient({ snapshot }: PulseClientProps) {
               <span
                 className="pulse-gauge pulse-gauge--mini"
                 role="img"
-                aria-label={`Activity index ${hazard.score} out of 100`}
+                aria-label={`${scoreName} ${hazard.score} out of 100`}
                 style={{ "--pulse-pct": hazard.score } as CSSProperties}
               >
                 <span className="pulse-gauge-num">
@@ -351,20 +351,20 @@ export function PulseClient({ snapshot }: PulseClientProps) {
                 setExplainOpen(true);
               }}
             >
-              {scoreName} · {activityLabel(hazard.score)} <span>What is this?</span>
+              {scoreName} · {hazard.label ?? activityLabel(hazard.score)} <span>What is this?</span>
             </button>
           )}
           <p className="pulse-sub">
-            Earthquakes from the past 7 days and satellite fire and heat detections from the
-            past 24 hours.
+            Earthquakes from the past 7 days, satellite fire and heat detections from the past 24
+            hours, and the wars being fought now.
           </p>
 
           {hazard && (
             <HazardIndex
               index={hazard}
               name={scoreName}
-              eventCount={snapshot.events.length}
-              fireDetections={fireDetections}
+              eventCount={topic ? visible.length : snapshot.events.length}
+              fireDetections={topic ? undefined : fireDetections}
               explainOpen={explainOpen}
               onExplainToggle={setExplainOpen}
             />

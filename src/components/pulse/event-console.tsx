@@ -64,7 +64,7 @@ export function EventConsole({
                   <span className="pulse-ev-dot" style={{ background: meta?.color }} />
                   <span className="pulse-ev-title">{e.title}</span>
                   <span className="pulse-ev-meta">
-                    {meta?.label} · {regionOf(e.lat, e.lon).label} · {timeAgo(e.date, now)}
+                    {meta?.label} · {regionOf(e.lat, e.lon).label} · {e.since ? `since ${e.since}` : timeAgo(e.date, now)}
                   </span>
                 </button>
               </li>
