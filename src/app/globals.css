@@ -2069,7 +2069,12 @@ html:not([data-arrived]) .masthead-title { animation: arrival-masthead 1ms steps
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  animation: arrival-flick 1ms steps(1) calc(90ms + var(--i) * 42ms) forwards;
+  animation: arrival-flick 1ms steps(1) calc(60ms + var(--i) * 40ms) forwards;
+}
+.arrival-frame--end {
+  object-fit: contain;
+  padding: 6vh 0;
+  background: #14110F;
 }
 .arrival-scrim {
   position: absolute;
