@@ -1,7 +1,8 @@
 import { execFile } from "node:child_process";
-import { readdir, readFile } from "node:fs/promises";
+import { copyFile, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
+import { EVENTS_FILE } from "@/lib/radar/paths";
 
 const run = promisify(execFile);
 
@@ -56,6 +57,35 @@ export function referencedImages(markdown: string): string[] {
   return [...new Set(names)];
 }
 
+const RADAR_SNAPSHOT = "src/lib/radar/events.snapshot.json";
+
+/**
+ * Copies the live radar feed over the bundled snapshot and stages it.
+ *
+ * The deployed site can only read the committed snapshot, and hides the wire
+ * once it is two days old. Refreshing it by hand was forgotten for six days in
+ * December 2026 and the ticker vanished from the live homepage; every publish
+ * already deploys, so the wire now rides along. Best-effort: a missing or
+ * empty feed must never stop a story going out.
+ */
+async function stageFreshRadarSnapshot(repo: string, liveFeed: string): Promise<void> {
+  try {
+    const feed = JSON.parse(await readFile(liveFeed, "utf-8")) as { generated_at?: unknown; events?: unknown };
+    const usable =
+      typeof feed.generated_at === "string" &&
+      Number.isFinite(Date.parse(feed.generated_at)) &&
+      Array.isArray(feed.events) &&
+      feed.events.length > 0;
+    if (!usable) return;
+    const snapshot = path.join(repo, RADAR_SNAPSHOT);
+    await stat(snapshot);
+    await copyFile(liveFeed, snapshot);
+    await git(repo, ["add", "--", RADAR_SNAPSHOT]);
+  } catch {
+    return;
+  }
+}
+
 /** Headline first, because `git log --oneline` is how this history gets read. */
 export function commitMessage(title: string, vertical: string): string {
   const subject = title.replace(/\s+/g, " ").trim();
@@ -91,7 +121,8 @@ export async function publishArticle(
   title: string,
   /** Explicit rather than read from module scope, so the integration test can
    *  point the whole path at a throwaway repo with its own local remote. */
-  repo: string = DEFAULT_REPO
+  repo: string = DEFAULT_REPO,
+  liveRadarFeed: string = EVENTS_FILE
 ): Promise<PublishResult> {
   try {
     const images = await readdir(path.join(repo, "public/images/articles")).catch(() => [] as string[]);
@@ -106,6 +137,8 @@ export async function publishArticle(
     if (staged.stdout.trim() === "") {
       return { ok: true, alreadyPublished: true };
     }
+
+    await stageFreshRadarSnapshot(repo, liveRadarFeed);
 
     await git(repo, ["commit", "-m", commitMessage(title, vertical)]);
     const sha = (await git(repo, ["rev-parse", "--short", "HEAD"])).stdout.trim();

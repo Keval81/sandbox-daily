@@ -107,3 +107,55 @@ test("a remote that has moved on is rebased onto, not failed", async () => {
   assert.match(files.stdout, /2026-08-02-d\.md/);
   assert.match(files.stdout, /elsewhere\.txt/, "the other author's work must survive");
 });
+
+const SNAPSHOT = "src/lib/radar/events.snapshot.json";
+const feed = (generatedAt: string, events: unknown[] = [{ title: "A headline" }]) =>
+  JSON.stringify({ generated_at: generatedAt, events });
+
+const repoWithSnapshot = async () => {
+  const built = await buildRepo();
+  await mkdir(path.join(built.work, "src/lib/radar"), { recursive: true });
+  await writeFile(path.join(built.work, SNAPSHOT), feed("2026-12-02T15:00:00.000Z"));
+  await run("git", ["add", "--", SNAPSHOT], { cwd: built.work });
+  await run("git", ["commit", "-m", "snapshot"], { cwd: built.work });
+  await run("git", ["push", "origin", "main"], { cwd: built.work });
+  const live = path.join(built.root, "events.json");
+  return { ...built, live };
+};
+
+test("publishing carries a fresh radar snapshot so the live wire never goes stale", async () => {
+  const { work, remote, live } = await repoWithSnapshot();
+  await writeFile(live, feed("2026-12-08T09:00:00.000Z"));
+  await writeFile(path.join(work, "src/content/news/2026-12-08-e.md"), "---\ntitle: E\n---\nbody\n");
+
+  const result = await publishArticle("news", "2026-12-08-e.md", "e", "E", work, live);
+  assert.equal(result.ok, true, `publish failed: ${result.error}`);
+
+  const shipped = await run("git", ["show", `main:${SNAPSHOT}`], { cwd: remote });
+  assert.match(shipped.stdout, /2026-12-08T09:00:00\.000Z/);
+});
+
+test("a missing or empty live feed leaves the committed snapshot alone and still publishes", async () => {
+  const { work, remote, live } = await repoWithSnapshot();
+  await writeFile(live, feed("2026-12-08T09:00:00.000Z", []));
+  await writeFile(path.join(work, "src/content/news/2026-12-08-f.md"), "---\ntitle: F\n---\nbody\n");
+
+  const result = await publishArticle("news", "2026-12-08-f.md", "f", "F", work, live);
+  assert.equal(result.ok, true, `publish failed: ${result.error}`);
+
+  const shipped = await run("git", ["show", `main:${SNAPSHOT}`], { cwd: remote });
+  assert.match(shipped.stdout, /2026-12-02T15:00:00\.000Z/);
+});
+
+test("re-approving does not make a snapshot-only commit", async () => {
+  const { work, live } = await repoWithSnapshot();
+  await writeFile(live, feed("2026-12-08T09:00:00.000Z"));
+  await writeFile(path.join(work, "src/content/news/2026-12-08-g.md"), "---\ntitle: G\n---\nbody\n");
+  await publishArticle("news", "2026-12-08-g.md", "g", "G", work, live);
+
+  await writeFile(live, feed("2026-12-08T10:00:00.000Z"));
+  const second = await publishArticle("news", "2026-12-08-g.md", "g", "G", work, live);
+  assert.equal(second.alreadyPublished, true);
+  const status = await run("git", ["status", "--porcelain"], { cwd: work });
+  assert.equal(status.stdout.trim(), "");
+});
