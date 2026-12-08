@@ -70,7 +70,7 @@ quality_score:
       Gives the AfD's self-framing real space, but the essayistic verdict leans
       into editorializing against one side.
   scored_at: '2026-12-08T11:18:31.922Z'
-hero_image: /images/articles/a-firewall-made-of-paper-50cc8626.png
+hero_image: /images/articles/a-firewall-made-of-paper-50cc8626.webp
 hero_image_concept: >-
   Ulrich Siegmund and Friedrich Merz stand in tense opposition inside the
   Magdeburg state parliament chamber, Siegmund triumphant with a clenched

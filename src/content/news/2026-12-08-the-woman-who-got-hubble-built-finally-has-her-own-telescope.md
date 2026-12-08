@@ -89,7 +89,7 @@ quality_score:
       flex' and 'slightly absurd' editorialise beyond the evidence.
   scored_at: '2026-12-08T11:20:48.178Z'
 hero_image: >-
-  /images/articles/the-woman-who-got-hubble-built-finally-has-her-own-telescope-55d2c72b.png
+  /images/articles/the-woman-who-got-hubble-built-finally-has-her-own-telescope-55d2c72b.webp
 hero_image_concept: >-
   Nancy Grace Roman stands in a NASA clean-room observatory, arms spread wide in
   a sweeping gesture, looking up with proud, delighted awe. Behind her, a huge

@@ -65,7 +65,7 @@ quality_score:
       editorializing ('costume', market 'verdict') beyond the page evidence.
   scored_at: '2026-12-08T11:22:20.229Z'
 hero_image: >-
-  /images/articles/spacex-was-never-going-to-save-tesla-and-the-market-knew-it-6e7f4fa7.png
+  /images/articles/spacex-was-never-going-to-save-tesla-and-the-market-knew-it-6e7f4fa7.webp
 hero_image_concept: >-
   Elon Musk stands center-frame on a dark trading floor mezzanine, arms crossed,
   looking down with a tight unreadable expression. Behind him, a huge wall of
