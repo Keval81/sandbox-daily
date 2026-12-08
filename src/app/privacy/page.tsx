@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { InfoPage } from "@/components/info-page";
-import { CONTACT_EMAIL, PUBLISHER_NAME, SUBSCRIBE_ENABLED } from "@/lib/site/publisher";
+import { CONTACT_EMAIL, INFO_PAGES_ENABLED, PUBLISHER_NAME, SUBSCRIBE_ENABLED } from "@/lib/site/publisher";
 
 export const metadata: Metadata = {
   title: "Privacy — Sandbox Daily",
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
+  if (!INFO_PAGES_ENABLED) notFound();
   return (
     <InfoPage kicker="Privacy" title="What we keep, and what we don't.">
       <p>

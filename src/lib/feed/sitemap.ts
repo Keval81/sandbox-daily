@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import type { Article } from "../types";
+import { INFO_PAGES_ENABLED } from "../site/publisher";
 
 const SECTIONS = ["news", "tech", "sport", "features", "pulse"];
-const INFO_PAGES = ["about", "privacy"];
+const INFO_PAGES = INFO_PAGES_ENABLED ? ["about", "privacy"] : [];
 
 export function sitemapEntries(base: string, articles: Article[]): MetadataRoute.Sitemap {
   return [

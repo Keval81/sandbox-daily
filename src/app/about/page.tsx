@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { InfoPage } from "@/components/info-page";
-import { CONTACT_EMAIL } from "@/lib/site/publisher";
+import { CONTACT_EMAIL, INFO_PAGES_ENABLED } from "@/lib/site/publisher";
 
 export const metadata: Metadata = {
   title: "About — Sandbox Daily",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  if (!INFO_PAGES_ENABLED) notFound();
   return (
     <InfoPage kicker="About" title="A newspaper written with AI, edited by a person.">
       <p>
