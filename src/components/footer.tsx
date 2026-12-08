@@ -40,17 +40,17 @@ export function Footer() {
         <p className="mt-4 max-w-[70ch] font-mono text-meta-sm tracking-mono text-grey">
           Written with AI, approved by a human editor. Illustrations are AI-generated.
         </p>
-        <p className="mt-4 font-mono text-meta-sm uppercase tracking-mono-wide text-grey">
-          Made in partnership with{" "}
-          <a
-            href="https://digitalinroads.com"
-            target="_blank"
-            rel="noopener"
-            className="text-cream hover:text-orange transition-colors"
-          >
-            Digital Inroads
-          </a>
-        </p>
+        <a
+          href="https://digitalinroads.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Made in partnership with Digital Inroads"
+          className="mt-6 inline-flex items-center gap-3 font-mono text-meta-sm uppercase tracking-mono-wide text-grey opacity-85 transition-opacity hover:opacity-100"
+        >
+          <span>Made in partnership with</span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a 6 KB SVG wordmark; nothing for the optimiser to do */}
+          <img src="/images/brand/digital-inroads-logo.svg" alt="Digital Inroads" className="h-6 w-auto" />
+        </a>
       </div>
     </footer>
   );
