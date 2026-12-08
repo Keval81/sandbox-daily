@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 
 /** Must outlast the CSS: the flick, the hold and the lift in globals.css. */
-const ARRIVAL_MS = 2400;
+const ARRIVAL_MS = 2000;
 
 const markArrived = (): void => {
   document.documentElement.dataset.arrived = "1";
@@ -14,12 +14,12 @@ const markArrived = (): void => {
 // Inline, not in the stylesheet: if the stylesheet is late or stale these
 // would otherwise render as a stack of pictures on top of the page.
 const CURTAIN: CSSProperties = { position: "fixed", inset: 0, zIndex: 1000, background: "#14110F" };
-const FLICK: CSSProperties = { position: "relative" };
-const FRAME: CSSProperties = { position: "absolute", opacity: 0 };
+const FILL: CSSProperties = { position: "absolute", inset: 0 };
+const FRAME: CSSProperties = { ...FILL, width: "100%", height: "100%", objectFit: "cover", opacity: 0 };
 
 /**
- * The front page's entrance: the day's illustrations flick past under the
- * nameplate, then the curtain lifts. Once per tab — the pre-paint script in
+ * The front page's entrance: the day's illustrations flick past across the
+ * whole screen behind the nameplate, then the curtain fades into the page. Once per tab — the pre-paint script in
  * layout.tsx hides it on a repeat visit and under reduced motion, and the CSS
  * lifts it on its own, so a failed script never leaves the page covered.
  */
@@ -38,24 +38,28 @@ export function Arrival({ frames }: { frames: string[] }) {
 
   return (
     <div className="arrival" aria-hidden onClick={finish} style={CURTAIN}>
+      {frames.length > 0 && (
+        <div className="arrival-flick" style={FILL}>
+          {frames.map((src, i) => (
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              width={960}
+              height={540}
+              // Half the viewport on purpose: each frame is on screen for a
+              // fraction of a second behind a scrim, so sharpness is wasted
+              // and ten full-width images would hold up the first paint.
+              sizes="50vw"
+              loading="eager"
+              className="arrival-frame"
+              style={{ ...FRAME, "--i": i } as CSSProperties}
+            />
+          ))}
+        </div>
+      )}
+      <div className="arrival-scrim" style={FILL} />
       <div className="arrival-inner">
-        {frames.length > 0 && (
-          <div className="arrival-flick" style={FLICK}>
-            {frames.map((src, i) => (
-              <Image
-                key={src}
-                src={src}
-                alt=""
-                width={480}
-                height={270}
-                sizes="240px"
-                loading="eager"
-                className="arrival-frame"
-                style={{ ...FRAME, "--i": i } as CSSProperties}
-              />
-            ))}
-          </div>
-        )}
         <p className="arrival-title">
           Sandbox <em>Daily</em>
         </p>

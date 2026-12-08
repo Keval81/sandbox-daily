@@ -256,6 +256,8 @@ export function PulseClient({ snapshot }: PulseClientProps) {
     [active, selected]
   );
 
+  const [hudOpen, setHudOpen] = useState(false);
+
   const toggleSort = useCallback(
     () => setSort((s) => (s === "recent" ? "severity" : "recent")),
     []
@@ -286,7 +288,11 @@ export function PulseClient({ snapshot }: PulseClientProps) {
         )}
       </div>
 
-      <div className="pulse-hud" data-console-open={consoleOpen ? "true" : "false"}>
+      <div
+        className="pulse-hud"
+        data-console-open={consoleOpen ? "true" : "false"}
+        data-collapsed={hudOpen ? "false" : "true"}
+      >
         <section className="pulse-panel pulse-callsign" aria-label="Feed status">
           {/* "as of", not a bare timestamp: generatedAt is when the snapshot was
               assembled, and the upstream responses behind it are cached for up to
@@ -303,6 +309,24 @@ export function PulseClient({ snapshot }: PulseClientProps) {
           <h1 className="pulse-wordmark">
             Planet<span>·</span>Pulse
           </h1>
+          {/* Phone only: the HUD is a one-line bar until opened, so the panels
+              never sit on top of the globe. Desktop CSS hides this row. */}
+          <div className="pulse-bar">
+            {hazard && (
+              <span className="pulse-bar-score" aria-label={`Activity index ${hazard.score} out of 100`}>
+                <b className="font-mono">{hazard.score}</b>
+                <small>/ 100</small>
+              </span>
+            )}
+            <button
+              type="button"
+              className="pulse-btn pulse-bar-toggle"
+              aria-expanded={hudOpen}
+              onClick={() => setHudOpen((o) => !o)}
+            >
+              {hudOpen ? "Close" : active.size > 0 ? `Filters · ${active.size}` : "Filters"}
+            </button>
+          </div>
           <p className="pulse-sub">
             Earthquakes from the past 7 days and satellite fire and heat detections from the
             past 24 hours.

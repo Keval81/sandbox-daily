@@ -15,7 +15,7 @@ type Status = "idle" | "submitting" | "done" | "error";
 
 function SubscribeForm({
   vertical,
-  headline = "Intelligence, Delivered",
+  headline = "The Edition, In Your Inbox",
   subtext = "The sharpest analysis across News, Tech and Sport. Join the list for the newsletter launch.",
 }: SubscribeStripProps) {
   const config = verticals[vertical ?? "news"];
