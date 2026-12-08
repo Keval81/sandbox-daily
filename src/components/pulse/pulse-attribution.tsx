@@ -18,7 +18,8 @@ export function PulseAttribution() {
         <a href={WARS_SOURCE_URL} target="_blank" rel="noopener noreferrer">
           Wikipedia, List of ongoing armed conflicts
         </a>{" "}
-        (CC BY-SA 4.0), reviewed by hand, last on {WARS_REVIEWED}; pin positions are ours. Near-real-time
+        (CC BY-SA 4.0), with the Gaza toll from the Gaza Health Ministry; reviewed by hand, last on{" "}
+        {WARS_REVIEWED}. War tolls are estimates and yearly figures count direct violent deaths only; pin positions are ours. Near-real-time
         data, may be incomplete or wrong. Indicative only. Not for emergency or safety use.
       </p>
     </section>

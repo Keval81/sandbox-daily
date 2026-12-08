@@ -24,6 +24,38 @@ test("each war becomes one pinned event in its tier's category", async () => {
   assert.match(events[0].magnitude ?? "", /53,367/);
 });
 
+test("a war with a running total leads with it and keeps the latest year as context", async () => {
+  const war: ActiveWar = { ...WAR, since: 2014, total: "369,028–827,000+", deathsYear: 2025 };
+  const [event] = (await createConflictLayer([war], REVIEWED, at(1)).fetch()).events;
+  assert.equal(event.magnitude, "369,028–827,000+ deaths since 2014");
+  assert.match(event.caveat ?? "", /53,367 deaths in 2025/);
+  assert.match(event.caveat ?? "", /counted differently from war to war/);
+  assert.doesNotMatch(event.caveat ?? "", /hunger and disease are not counted/);
+});
+
+test("a war can name its own source and add a note", async () => {
+  const war: ActiveWar = {
+    ...WAR, total: "74,800+", note: "Independent studies put it higher.",
+    source: { label: "Gaza Health Ministry", url: "https://example.org/gaza" },
+  };
+  const [event] = (await createConflictLayer([war], REVIEWED, at(1)).fetch()).events;
+  assert.equal(event.source, "Gaza Health Ministry");
+  assert.equal(event.url, "https://example.org/gaza");
+  assert.match(event.caveat ?? "", /Independent studies put it higher\./);
+  assert.match(event.caveat ?? "", /hunger and disease are not counted/);
+});
+
+test("Gaza has its own pin, with a toll counted from the start of the war", () => {
+  const gaza = ACTIVE_WARS.find((w) => w.id === "gaza");
+  assert.ok(gaza && gaza.total && gaza.source);
+  assert.equal(gaza.since, 2023);
+  assert.match(gaza.name, /Gaza/);
+});
+
+test("every war but the one the source cannot total carries a running total", () => {
+  assert.deepEqual(ACTIVE_WARS.filter((w) => !w.total).map((w) => w.id), ["venezuela"]);
+});
+
 test("a deadlier war carries a higher severity, and it is a measured reading", async () => {
   const minor: ActiveWar = { ...WAR, id: "haiti", tier: "minor", deaths: 3252 };
   const { events } = await createConflictLayer([WAR, minor], REVIEWED, at(1)).fetch();

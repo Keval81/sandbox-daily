@@ -96,6 +96,8 @@ export function DetailPanel({ event, meta, now, onClose }: DetailPanelProps) {
         </div>
       </dl>
 
+      {event.caveat && <p className="pulse-detail-caveat">{event.caveat}</p>}
+
       {isHeatDetection && (
         <p className="pulse-detail-caveat">
           Satellite heat detection. Can include gas flares, volcanoes and farm burning.

@@ -9,6 +9,8 @@ export interface LayerEvent {
   date: string;        // ISO 8601
   /** For something ongoing rather than observed: the year it began. */
   since?: string;
+  /** What the figures leave out, shown under them. */
+  caveat?: string;
   severity: number;    // 0..1
   /**
    * Where `severity` came from. "magnitude" means it was derived from a
