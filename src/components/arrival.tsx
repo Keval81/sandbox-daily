@@ -5,9 +5,9 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 
 /** Must outlast the CSS: the flick, the hold and the lift in globals.css. */
-const ARRIVAL_MS = 1950;
+const ARRIVAL_MS = 2300;
 /** Second aim, by which time the webfont has swapped in. */
-const DOCK_MEASURE_MS = 850;
+const DOCK_MEASURE_MS = 1100;
 
 /** Aims the curtain's nameplate at the page's own masthead, so one becomes
  *  the other. Without a masthead to land on the CSS falls back to a fade. */
@@ -42,8 +42,10 @@ const FRAME: CSSProperties = { ...FILL, width: "100%", height: "100%", objectFit
 
 /**
  * The front page's entrance: the day's illustrations flick past across the
- * whole screen behind the nameplate while the camera tracks across them, then
- * the pictures dissolve and the nameplate travels up to become the masthead. Once per tab — the pre-paint script in
+ * whole screen behind the nameplate while the camera tracks across them. The
+ * pictures then drop away to a plain title card (the intro never rests on a
+ * picture), the dark dissolves, the page rises in beneath it and the
+ * nameplate travels up to become the masthead. Once per tab — the pre-paint script in
  * layout.tsx hides it on a repeat visit and under reduced motion, and the CSS
  * lifts it on its own, so a failed script never leaves the page covered.
  */
@@ -90,14 +92,6 @@ export function Arrival({ frames }: { frames: string[] }) {
               style={{ ...FRAME, "--i": i } as CSSProperties}
             />
           ))}
-          {/* The last picture, the one the curtain dissolves from, is always
-              the planet: never a person, whatever the day's articles show. */}
-          <img
-            src="/images/pulse-globe-poster.webp"
-            alt=""
-            className="arrival-frame arrival-frame--end"
-            style={{ ...FRAME, objectFit: "contain", background: "#14110F", "--i": frames.length } as CSSProperties}
-          />
         </div>
       )}
       <div className="arrival-scrim" style={FILL} />
