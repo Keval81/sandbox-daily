@@ -6,6 +6,8 @@ import type { LayerIndex } from "@/lib/pulse/types";
 
 interface HazardIndexProps {
   index: LayerIndex;
+  /** "Activity index", or the topic the reader filtered to. */
+  name: string;
   eventCount: number;
   fireDetections: number;
   explainOpen: boolean;
@@ -19,7 +21,7 @@ interface HazardIndexProps {
  * a CSS animation over the registered --pulse-pct property, which reduced motion
  * switches off without the number ever changing.
  */
-export function HazardIndex({ index, eventCount, fireDetections, explainOpen, onExplainToggle }: HazardIndexProps) {
+export function HazardIndex({ index, name, eventCount, fireDetections, explainOpen, onExplainToggle }: HazardIndexProps) {
   return (
     <div className="pulse-index">
       <div
@@ -37,7 +39,7 @@ export function HazardIndex({ index, eventCount, fireDetections, explainOpen, on
       </div>
 
       <div className="pulse-index-meta">
-        <span className="pulse-label">Activity index · {activityLabel(index.score)}</span>
+        <span className="pulse-label">{name} · {activityLabel(index.score)}</span>
         <span className="pulse-index-sub">
           <span className="font-mono">{eventCount}</span> events ·{" "}
           <span className="font-mono">{fireDetections}</span>{" "}

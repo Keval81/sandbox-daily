@@ -4,7 +4,7 @@ import { normaliseUsgs } from "../normalise-usgs";
 import { normaliseGdacs } from "../normalise-gdacs";
 import { normaliseFirms } from "../normalise-firms";
 import { mergeLayers } from "../merge";
-import { hazardIndex } from "../hazard-index";
+import { HAZARD_AMBIENT, hazardIndex } from "../hazard-index";
 import { REVALIDATE_SECONDS } from "../freshness";
 
 const EONET_URL = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=7";
@@ -57,9 +57,6 @@ export const CATEGORY_ORDER = [
   "wildfire", "volcano", "earthquake", "severeStorm", "flood",
   "drought", "landslide", "seaLakeIce", "dustHaze", "other",
 ];
-
-/** Satellite heat detections are mostly routine burning; see hazardIndex. */
-const AMBIENT_SOURCES: Record<string, number> = { FIRMS: 0.35 };
 
 const WEIGHTS = Object.fromEntries(
   Object.entries(HAZARD_CATEGORIES).map(([k, v]) => [k, v.weight])
@@ -192,7 +189,7 @@ export const createHazardsLayer = (fetchImpl: typeof fetch): LayerSource => ({
     };
   },
 
-  index: (events) => hazardIndex(events, WEIGHTS, AMBIENT_SOURCES),
+  index: (events) => hazardIndex(events, WEIGHTS, HAZARD_AMBIENT),
 });
 
 export const hazardsLayer = createHazardsLayer(fetch);

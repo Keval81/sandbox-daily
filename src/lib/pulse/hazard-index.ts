@@ -9,6 +9,9 @@ const BREADTH_SCALE = 20;     // significant events needed before breadth satura
 // ordinary week's hundred-odd M4.5+ quakes saturated breadth on their own.
 const SIGNIFICANT = 0.69;
 
+/** Satellite heat detections are mostly routine burning; see hazardIndex. */
+export const HAZARD_AMBIENT: Record<string, number> = { FIRMS: 0.35 };
+
 /** Ported from the prototype (lines 235–245); band colours rebound to site tokens. */
 export const scoreBand = (score: number): { band: string; color: string } => {
   if (score >= 75) return { band: "Severe", color: "#FF2D55" };

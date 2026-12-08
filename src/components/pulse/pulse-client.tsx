@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { activityLabel } from "@/lib/pulse/hazard-index";
+import { topicIndex } from "@/lib/pulse/topic-index";
 import { PulseGlobe } from "./pulse-globe";
 import { HazardIndex } from "./hazard-index";
 import { LayerPanel } from "./layer-panel";
@@ -147,7 +148,14 @@ export function PulseClient({ snapshot }: PulseClientProps) {
   // Only a live layer may publish an index: hazardIndex scores an empty list 0,
   // which bands as a green "Calm" — a fabricated reading over a dead feed.
   const indexLayer = snapshot.layers.find((l) => l.live && l.index !== null) ?? null;
-  const hazard = indexLayer?.index ?? null;
+  // A filter narrows the score to the chosen topics; with none it is the
+  // layer's own overall index.
+  const topic = useMemo(
+    () => (indexLayer ? topicIndex(snapshot.events, indexLayer.id, indexLayer.categories, active) : null),
+    [indexLayer, snapshot.events, active]
+  );
+  const hazard = topic ? topic.index : indexLayer?.index ?? null;
+  const scoreName = topic?.topic ?? "Activity index";
   // The gauge's sub-stat is read off the layer that published the gauge — counts
   // are keyed by layer, so a bare "wildfire" would tally nothing. "wildfire" is
   // the internal id of the Fires & heat category.
@@ -343,7 +351,7 @@ export function PulseClient({ snapshot }: PulseClientProps) {
                 setExplainOpen(true);
               }}
             >
-              Activity index · {activityLabel(hazard.score)} <span>What is this?</span>
+              {scoreName} · {activityLabel(hazard.score)} <span>What is this?</span>
             </button>
           )}
           <p className="pulse-sub">
@@ -354,6 +362,7 @@ export function PulseClient({ snapshot }: PulseClientProps) {
           {hazard && (
             <HazardIndex
               index={hazard}
+              name={scoreName}
               eventCount={snapshot.events.length}
               fireDetections={fireDetections}
               explainOpen={explainOpen}
