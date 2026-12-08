@@ -2,8 +2,13 @@ import { writeFile, mkdir, rename, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { RESEARCH_LEADS_DIR, RADAR_STATE_FILE } from "@/lib/radar/paths";
 import { readEvents } from "@/lib/radar/events";
+import { operatorSurfaceEnabled } from "@/lib/admin/surface";
 
 export async function POST(req: Request): Promise<Response> {
+  if (!operatorSurfaceEnabled()) {
+    return Response.json({ error: "Not found" }, { status: 404 });
+  }
+
   const { event_id } = (await req.json()) as { event_id?: string };
   if (!event_id) return Response.json({ error: "event_id required" }, { status: 400 });
 
