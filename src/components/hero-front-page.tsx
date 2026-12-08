@@ -293,6 +293,11 @@ export function HeroFrontPage({
         <div className="night-hero-lead-col">
           {lead && (
             <article className="night-hero-lead">
+              {/* Phone only: a floated, circle-shaped placeholder the lead's
+                  text wraps around. The globe itself is laid over it, so the
+                  headline and standfirst run round the planet the way type
+                  runs round a cut-out in print. */}
+              <span className="night-hero-wrap" aria-hidden />
               <p className="night-hero-kicker">THE LEAD</p>
               <h2 className="night-hero-lead-headline">
                 <Link href={lead.href}>{lead.title}</Link>
