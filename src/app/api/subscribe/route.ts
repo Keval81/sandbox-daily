@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { recordSubscriber } from "@/lib/subscribe/store";
 import { readSubscribeBody } from "@/lib/subscribe/validate";
+import { SUBSCRIBE_ENABLED } from "@/lib/site/publisher";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  if (!SUBSCRIBE_ENABLED) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
   const body: unknown = await request.json().catch(() => null);
   const parsed = readSubscribeBody(body);
   if ("error" in parsed) {

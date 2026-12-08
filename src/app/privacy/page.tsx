@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { InfoPage } from "@/components/info-page";
-import { CONTACT_EMAIL, PUBLISHER_NAME } from "@/lib/site/publisher";
+import { CONTACT_EMAIL, PUBLISHER_NAME, SUBSCRIBE_ENABLED } from "@/lib/site/publisher";
 
 export const metadata: Metadata = {
   title: "Privacy — Sandbox Daily",
@@ -20,16 +20,28 @@ export default function PrivacyPage() {
       <ul>
         <li>No advertising, no ad trackers, no cookies.</li>
         <li>No accounts. You can read everything without telling us who you are.</li>
-        <li>If you subscribe, we keep your email address until you ask us to remove it.</li>
+        {SUBSCRIBE_ENABLED && <li>If you subscribe, we keep your email address until you ask us to remove it.</li>}
       </ul>
 
-      <h2>If you subscribe</h2>
-      <p>
-        We store the email address you give us and which sign-up form you used. We use it only to send you Sandbox
-        Daily by email. We do not sell it or share it with anyone else. We rely on your consent, which you can
-        withdraw at any time: email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> from that address and we
-        will delete it.
-      </p>
+      {SUBSCRIBE_ENABLED ? (
+        <>
+          <h2>If you subscribe</h2>
+          <p>
+            We store the email address you give us and which sign-up form you used. We use it only to send you Sandbox
+            Daily by email. We do not sell it or share it with anyone else. We rely on your consent, which you can
+            withdraw at any time: email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> from that address and we
+            will delete it.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>Email sign-ups</h2>
+          <p>
+            If you gave us your email address while the sign-up form was open, we still hold it and nothing has been
+            sent to it. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will delete it.
+          </p>
+        </>
+      )}
 
       <h2>Likes and view counts</h2>
       <p>
@@ -51,7 +63,7 @@ export default function PrivacyPage() {
           your IP address, to deliver pages and keep the service secure.
         </li>
         <li>
-          <strong>Supabase</strong> stores the subscriber list and the like and view counts.
+          <strong>Supabase</strong> stores the like and view counts, and any email addresses given to us.
         </li>
       </ul>
       <p>

@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { type Vertical } from "@/lib/types";
 import { verticals } from "@/lib/verticals";
+import { SUBSCRIBE_ENABLED } from "@/lib/site/publisher";
 
 interface SubscribeStripProps {
   vertical?: Vertical;
@@ -12,7 +13,7 @@ interface SubscribeStripProps {
 
 type Status = "idle" | "submitting" | "done" | "error";
 
-export function SubscribeStrip({
+function SubscribeForm({
   vertical,
   headline = "Intelligence, Delivered",
   subtext = "The sharpest analysis across News, Tech and Sport. Join the list for the newsletter launch.",
@@ -113,4 +114,9 @@ export function SubscribeStrip({
       </div>
     </section>
   );
+}
+
+export function SubscribeStrip(props: SubscribeStripProps) {
+  if (!SUBSCRIBE_ENABLED) return null;
+  return <SubscribeForm {...props} />;
 }
