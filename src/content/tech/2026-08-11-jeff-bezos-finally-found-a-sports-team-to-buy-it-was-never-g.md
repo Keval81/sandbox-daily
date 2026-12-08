@@ -62,7 +62,7 @@ quality_score:
       though thesis is confidently one-sided with no club voice.
   scored_at: '2026-08-11T07:33:23.190Z'
 hero_image: >-
-  /images/articles/jeff-bezos-finally-found-a-sports-team-to-buy-it-was-never-g-308a5771.png
+  /images/articles/jeff-bezos-finally-found-a-sports-team-to-buy-it-was-never-g-308a5771.webp
 hero_image_concept: >-
   Jeff Bezos stands pitchside inside a packed English football stadium at dusk,
   arms folded, chin lifted in cool appraisal as he studies the empty pitch

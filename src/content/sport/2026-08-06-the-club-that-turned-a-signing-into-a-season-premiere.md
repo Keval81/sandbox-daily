@@ -19,7 +19,7 @@ social_post: >-
   beside the point. Is the announcement now the product?
 packaged_at: '2026-08-06T16:26:39.339Z'
 hero_image: >-
-  /images/articles/the-club-that-turned-a-signing-into-a-season-premiere-559fd789.png
+  /images/articles/the-club-that-turned-a-signing-into-a-season-premiere-559fd789.webp
 hero_image_concept: >-
   Mohamed Salah, with newly short-cropped hair, stands centre-pitch at Papara
   Park during his signing ceremony, grinning wide as he hoists a Trabzonspor

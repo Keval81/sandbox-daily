@@ -59,7 +59,7 @@ quality_score:
       Allegations properly hedged with 'allegedly,' but heavy authorial
       editorializing and no voice for Iran/Foxtrot tilt the balance.
   scored_at: '2026-08-02T12:41:40.172Z'
-hero_image: /images/articles/uber-but-for-murder.png
+hero_image: /images/articles/uber-but-for-murder.webp
 hero_image_concept: >-
   A hooded teenager sits on the edge of a rumpled bed in a cheap Scandinavian
   hotel room, face lit from below by the phone in his hands as an encrypted chat
@@ -67,14 +67,14 @@ hero_image_concept: >-
   grey Stockholm apartment blocks and wet street lamps at dusk, radiator,
   plastic kettle, discarded trainers on worn carpet.
 inline_images:
-  - path: /images/articles/uber-but-for-murder-inline-1.png
+  - path: /images/articles/uber-but-for-murder-inline-1.webp
     concept: >-
       A Swedish police cordon on a residential street at night: uniformed
       officers in blue-and-yellow chequered vests stringing tape across the
       pavement outside a doorway, a forensic case open on the ground, blue
       lights washing the brick facade. Neighbours watch from balconies above; a
       bicycle lies toppled, autumn leaves and rain on the tarmac.
-  - path: /images/articles/uber-but-for-murder-inline-2.png
+  - path: /images/articles/uber-but-for-murder-inline-2.webp
     concept: >-
       A Tehran apartment interior at night, high above the city: a man in a dark
       tracksuit stands at a wide window with his back to us, phone pressed to

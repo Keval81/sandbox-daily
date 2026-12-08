@@ -20,6 +20,7 @@ export function ReviewActionBar({ vertical, slug, title }: Props) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<"approved" | "rejected" | null>(null);
+  const [warning, setWarning] = useState<string | null>(null);
 
   async function act(action: "approve" | "reject") {
     setError(null);
@@ -40,7 +41,7 @@ export function ReviewActionBar({ vertical, slug, title }: Props) {
         const body = (await res.json()) as {
           ok?: boolean;
           error?: string;
-          published?: { ok: boolean; commit?: string; alreadyPublished?: boolean; error?: string };
+          published?: { ok: boolean; commit?: string; alreadyPublished?: boolean; warning?: string; error?: string };
         };
         if (!res.ok || !body.ok) {
           setError(body.error ?? `${action} failed (HTTP ${res.status})`);
@@ -52,6 +53,7 @@ export function ReviewActionBar({ vertical, slug, title }: Props) {
           );
           return;
         }
+        setWarning(body.published?.warning ?? null);
         setDone(action === "approve" ? "approved" : "rejected");
         // Give the success banner a beat to register, then jump back to /review.
         setTimeout(() => router.push("/review"), 1200);
@@ -69,7 +71,7 @@ export function ReviewActionBar({ vertical, slug, title }: Props) {
             ✓ {done === "approved" ? "Approved and pushed — live in ~3 min" : "Rejected and moved to discard folder"}
           </p>
           <p className="font-mono text-meta-sm uppercase tracking-mono-wide opacity-70">
-            Returning to queue…
+            {warning ?? "Returning to queue…"}
           </p>
         </div>
       </div>

@@ -60,7 +60,7 @@ quality_score:
       heavy, unearned editorializing against one side.
   scored_at: '2026-08-10T09:51:43.824Z'
 hero_image: >-
-  /images/articles/hamas-wants-the-rulebook-enforced-read-that-twice-a9c6a868.png
+  /images/articles/hamas-wants-the-rulebook-enforced-read-that-twice-a9c6a868.webp
 hero_image_concept: >-
   Benjamin Netanyahu stands at a podium in a wood-panelled Jerusalem cabinet
   room, palm raised flat in a hard refusal, jaw set. Behind him on a

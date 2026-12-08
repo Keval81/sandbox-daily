@@ -56,7 +56,7 @@ quality_score:
       Mirrors both governments' needs evenhandedly but is an opinion piece with
       heavy, sometimes unearned editorial flourish.
   scored_at: '2026-08-02T16:13:11.353Z'
-hero_image: /images/articles/two-meetings-zero-deals-grading-the-madman-theory.png
+hero_image: /images/articles/two-meetings-zero-deals-grading-the-madman-theory.webp
 hero_image_concept: >-
   Donald Trump stands at a White House lectern mid-sentence, one hand raised in
   a flat stopping gesture, jaw set, while Mohammed bin Salman leans in from the

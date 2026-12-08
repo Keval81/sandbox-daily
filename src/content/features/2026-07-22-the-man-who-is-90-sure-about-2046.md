@@ -23,11 +23,11 @@ social_post: >-
   every miss a "structural break" can't really be falsified. Physics, or a
   horoscope with an R²?
 packaged_at: '2026-07-23T08:08:08.355Z'
-hero_image: /images/articles/the-man-who-is-90-sure-about-2046.png
+hero_image: /images/articles/the-man-who-is-90-sure-about-2046.webp
 hero_image_concept: '>-'
 inline_images:
-  - path: /images/articles/the-man-who-is-90-sure-about-2046-inline-1.png
-  - path: /images/articles/the-man-who-is-90-sure-about-2046-inline-2.png
+  - path: /images/articles/the-man-who-is-90-sure-about-2046-inline-1.webp
+  - path: /images/articles/the-man-who-is-90-sure-about-2046-inline-2.webp
 status: published
 revision_round: 1
 last_revised_at: '2026-07-23T08:07:37.156Z'

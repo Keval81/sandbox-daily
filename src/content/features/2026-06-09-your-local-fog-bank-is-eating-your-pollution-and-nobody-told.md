@@ -13,7 +13,7 @@ category: features
 edited_at: '2026-06-09T07:51:46.863Z'
 editor_notes: 'Fixed 1 pipeline-leakage, 1 formulaic-header'
 hero_image: >-
-  /images/articles/your-local-fog-bank-is-eating-your-pollution-and-nobody-told.png
+  /images/articles/your-local-fog-bank-is-eating-your-pollution-and-nobody-told.webp
 hero_image_concept: >-
   A thick, low radiation fog bank swallowing a small still valley town at dawn —
   rooftops, a church steeple and bare trees half-dissolving into the grey wall
@@ -22,7 +22,7 @@ hero_image_concept: >-
   living mass pressing down over the quiet streets.
 inline_images:
   - path: >-
-      /images/articles/your-local-fog-bank-is-eating-your-pollution-and-nobody-told-inline-1.png
+      /images/articles/your-local-fog-bank-is-eating-your-pollution-and-nobody-told-inline-1.webp
     concept: >-
       A field researcher in a heavy coat and headlamp crouched in a damp
       Pennsylvania meadow at night, holding a fog-water collection canister with
@@ -30,7 +30,7 @@ inline_images:
       sampling instruments, and the beam of the headlamp cutting a cone through
       the swirling fog.
   - path: >-
-      /images/articles/your-local-fog-bank-is-eating-your-pollution-and-nobody-told-inline-2.png
+      /images/articles/your-local-fog-bank-is-eating-your-pollution-and-nobody-told-inline-2.webp
     concept: >-
       An extreme close-up imagining the inside of one fog droplet as a vast
       spherical ocean: a glistening water-world filled with countless rod-shaped

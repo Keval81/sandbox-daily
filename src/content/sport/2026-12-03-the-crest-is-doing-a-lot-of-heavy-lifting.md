@@ -17,7 +17,7 @@ social_post: >-
   crest, and the crest doesn't play. Does the pedigree actually save them, or
   just delay the drop?
 packaged_at: '2026-12-03T17:08:11.548Z'
-hero_image: /images/articles/the-crest-is-doing-a-lot-of-heavy-lifting-f4a9d76c.png
+hero_image: /images/articles/the-crest-is-doing-a-lot-of-heavy-lifting-f4a9d76c.webp
 hero_image_concept: >-
   Mauricio Pochettino in a black Manchester United club coat stands alone in the
   away technical area at St James' Park, mid-kick, a tray of plastic water

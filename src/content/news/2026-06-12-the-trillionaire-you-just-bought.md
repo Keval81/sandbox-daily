@@ -12,7 +12,7 @@ tags:
 category: news
 edited_at: '2026-06-12T20:11:40.681Z'
 editor_notes: 'Fixed 2 over-explanations, 1 pipeline-leakage, 1 formulaic-header'
-hero_image: /images/articles/the-trillionaire-you-just-bought.png
+hero_image: /images/articles/the-trillionaire-you-just-bought.webp
 hero_image_concept: >-
   Elon Musk — middle-aged, broad-shouldered, short dark hair, smirking with
   triumphant confidence — stands at the Nasdaq podium in a dark suit, one hand

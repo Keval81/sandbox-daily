@@ -58,7 +58,7 @@ quality_score:
       Holds uncertainty loosely and fairly weighs the Ukraine angle, but the
       recurring 'everyone with a keyboard' sneer edges into editorialising.
   scored_at: '2026-08-02T12:28:55.748Z'
-hero_image: /images/articles/the-man-at-the-door.png
+hero_image: /images/articles/the-man-at-the-door.webp
 hero_image_concept: >-
   Sergei Sobyanin stands at a bank of microphones on a Moscow street, jaw set,
   one hand raised mid-sentence as he condemns the attack. Behind him a cordoned

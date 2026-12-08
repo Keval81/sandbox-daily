@@ -60,7 +60,7 @@ quality_score:
       them mockingly ('theatre', 'spy-thriller') with heavy unearned
       editorializing.
   scored_at: '2026-08-07T06:56:42.900Z'
-hero_image: /images/articles/two-orders-one-old-grudge-80ea3a46.png
+hero_image: /images/articles/two-orders-one-old-grudge-80ea3a46.webp
 hero_image_concept: >-
   Donald Trump seated at the Resolute Desk in the Oval Office, holding a freshly
   signed executive order aloft with a sly, satisfied smirk, pen still gripped in

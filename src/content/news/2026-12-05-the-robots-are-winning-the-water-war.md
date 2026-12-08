@@ -58,7 +58,7 @@ quality_score:
       Lays out all three competing accounts even-handedly, though 'quiet
       scandal' and editorial asides lean beyond the evidence.
   scored_at: '2026-12-05T17:59:01.765Z'
-hero_image: /images/articles/the-robots-are-winning-the-water-war-56d9f44a.png
+hero_image: /images/articles/the-robots-are-winning-the-water-war-56d9f44a.webp
 hero_image_concept: >-
   Donald Trump at a podium before a bank of microphones, one hand raised
   mid-sentence with a firm, reassuring expression, as if saying the pilot is in

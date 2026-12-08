@@ -12,7 +12,7 @@ tags:
 category: news
 edited_at: '2026-06-11T07:58:14.564Z'
 editor_notes: Fixed 3 over-explanations
-hero_image: /images/articles/the-body-count-is-also-a-battlefield.png
+hero_image: /images/articles/the-body-count-is-also-a-battlefield.webp
 hero_image_concept: >-
   Attaullah Tarar, dark-haired and suited Pakistani minister, and Zabihullah
   Mujahid, the Taliban spokesman with his grey-streaked beard, black turban and

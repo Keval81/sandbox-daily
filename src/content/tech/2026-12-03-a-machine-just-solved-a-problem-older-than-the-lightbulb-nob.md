@@ -64,7 +64,7 @@ quality_score:
       flourishes like 'memo from the future' edge into editorialising.
   scored_at: '2026-12-03T19:36:25.622Z'
 hero_image: >-
-  /images/articles/a-machine-just-solved-a-problem-older-than-the-lightbulb-nob-b27ac674.png
+  /images/articles/a-machine-just-solved-a-problem-older-than-the-lightbulb-nob-b27ac674.webp
 hero_image_concept: >-
   A lone mathematician in a rumpled cardigan stands dwarfed before a towering
   wall of a chalkboard in a cramped university office, chalk dust hanging in the

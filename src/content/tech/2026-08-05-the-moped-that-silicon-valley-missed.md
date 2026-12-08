@@ -58,7 +58,7 @@ quality_score:
       Airs the scaling risk and names competitors, but leans into a one-sided
       pro-founder narrative with jabs at 'richer strangers.'
   scored_at: '2026-08-05T13:53:10.769Z'
-hero_image: /images/articles/the-moped-that-silicon-valley-missed-e44ab187.png
+hero_image: /images/articles/the-moped-that-silicon-valley-missed-e44ab187.webp
 hero_image_concept: >-
   A young self-employed rider sits astride a sturdy electric moped, delivery
   crates strapped to its rear rack, pausing confidently at the mouth of a narrow

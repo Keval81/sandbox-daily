@@ -14,20 +14,20 @@ edited_at: '2026-05-04T11:08:07.300Z'
 editor_notes: >-
   Fixed 5 over-explanations, 1 pipeline-leakage, 1 monotonous-rhythm,
   fact-checked: 2 corrected, 0 removed
-hero_image: /images/articles/the-20-metre-octopus-we-almost-never-found.png
+hero_image: /images/articles/the-20-metre-octopus-we-almost-never-found.webp
 hero_image_concept: >-
   A massive octopus, roughly 20 metres long, suspended in dark Cretaceous ocean
   water, its enormous beak visible and open as thick tentacles trail behind it.
   A mosasaur of comparable size swims in the mid-distance for scale, dwarfed
   slightly by the cephalopod.
 inline_images:
-  - path: /images/articles/the-20-metre-octopus-we-almost-never-found-inline-1.png
+  - path: /images/articles/the-20-metre-octopus-we-almost-never-found-inline-1.webp
     concept: >-
       A palaeontologist's gloved hands holding a single dark, curved fossil beak
       fragment the size of a fist over a laboratory tray. Behind the hands, a
       row of similar fossil beaks — 27 in total — are laid out on a white
       surface under bright examination lights, each tagged and numbered.
-  - path: /images/articles/the-20-metre-octopus-we-almost-never-found-inline-2.png
+  - path: /images/articles/the-20-metre-octopus-we-almost-never-found-inline-2.webp
     concept: >-
       The giant cephalopod on the Cretaceous seafloor, its powerful tentacles
       wrapped around and crushing a large ammonite with a coiled shell. Broken

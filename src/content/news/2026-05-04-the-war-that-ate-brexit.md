@@ -14,7 +14,7 @@ edited_at: '2026-05-04T07:48:49.157Z'
 editor_notes: >-
   Fixed 5 over-explanations, 2 formulaic-headers, 1 monotonous-rhythm, 1
   unsourced-assertion, fact-checked: 0 corrected, 2 removed
-hero_image: /images/articles/the-war-that-ate-brexit.png
+hero_image: /images/articles/the-war-that-ate-brexit.webp
 hero_image_concept: >-
   British Prime Minister Keir Starmer, a tall man with close-cropped greying
   hair in a dark suit, stands at a podium positioned between a large Union Jack

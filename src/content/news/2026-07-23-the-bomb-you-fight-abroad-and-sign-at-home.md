@@ -58,7 +58,7 @@ quality_score:
       Nods to sceptics-of-sceptics and decades-long caveats, but the tone
       editorialises heavily against the deal throughout.
   scored_at: '2026-07-23T08:11:49.864Z'
-hero_image: /images/articles/the-bomb-you-fight-abroad-and-sign-at-home.png
+hero_image: /images/articles/the-bomb-you-fight-abroad-and-sign-at-home.webp
 hero_image_concept: >-
   Two suited figures at a polished treaty table — one American diplomat, one
   Saudi official in white thobe and ghutra — hands clasped over a signed

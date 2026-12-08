@@ -12,7 +12,7 @@ tags:
 category: tech
 edited_at: '2026-06-13T17:32:38.399Z'
 editor_notes: 'Fixed 4 over-explanations, 1 formulaic-header'
-hero_image: /images/articles/the-day-your-chatbot-became-a-munition.png
+hero_image: /images/articles/the-day-your-chatbot-became-a-munition.webp
 hero_image_concept: >-
   A single heavy wooden military shipping crate sits center-stage on a dim
   government loading dock, its lid pried ajar to reveal a glowing rounded chat

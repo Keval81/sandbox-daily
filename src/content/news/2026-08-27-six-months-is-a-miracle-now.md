@@ -58,7 +58,7 @@ quality_score:
       Holds triumph and grim reality in tension honestly; sharp editorial
       phrasing ('a graveyard') is mostly earned by the evidence.
   scored_at: '2026-08-27T21:44:50.804Z'
-hero_image: /images/articles/six-months-is-a-miracle-now-1decba49.png
+hero_image: /images/articles/six-months-is-a-miracle-now-1decba49.webp
 hero_image_concept: >-
   A single oversized capsule pill falls through the narrow neck of a towering
   hourglass, its upper bulb holding only a thin last layer of sand. The

@@ -14,7 +14,7 @@ edited_at: '2026-05-16T08:47:19.137Z'
 editor_notes: >-
   Fixed 5 over-explanations, 1 formulaic-header, 1 monotonous-rhythm, 1
   unsourced-assertion, fact-checked: 0 corrected, 1 removed
-hero_image: /images/articles/the-season-liverpool-forgot-how-to-be-liverpool.png
+hero_image: /images/articles/the-season-liverpool-forgot-how-to-be-liverpool.webp
 hero_image_concept: >-
   Virgil van Dijk and Mohamed Salah seen from behind, walking side by side away
   from camera toward the dark Anfield tunnel after defeat, shoulders slumped.

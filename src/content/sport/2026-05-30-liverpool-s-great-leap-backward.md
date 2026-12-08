@@ -6,7 +6,7 @@ word_count: 1332
 category: sports
 edited_at: '2026-05-30T14:31:17.061Z'
 editor_notes: null
-hero_image: /images/articles/liverpool-s-great-leap-backward.png
+hero_image: /images/articles/liverpool-s-great-leap-backward.webp
 hero_image_concept: >-
   Arne Slot, tall and lean with short light-brown hair and a gaunt clean-shaven
   face, walks away toward the left edge of the frame with slumped shoulders and

@@ -15,7 +15,7 @@ editor_notes: >-
   Fixed 4 over-explanations, 1 monotonous-rhythm, 1 formulaic-header,
   fact-checked: 1 corrected, 2 removed
 hero_image: >-
-  /images/articles/britain-s-top-general-just-said-the-quiet-part-out-loud-now-.png
+  /images/articles/britain-s-top-general-just-said-the-quiet-part-out-loud-now-.webp
 hero_image_concept: >-
   A British four-star general in full dress uniform stands at a BBC radio
   microphone inside a wood-panelled broadcasting studio, jaw set, eyes steely

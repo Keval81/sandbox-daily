@@ -13,7 +13,7 @@ category: sports
 edited_at: '2026-06-07T11:08:37.496Z'
 editor_notes: Fixed 3 over-explanations
 hero_image: >-
-  /images/articles/iran-got-their-players-they-just-can-t-bring-the-people-who-.png
+  /images/articles/iran-got-their-players-they-just-can-t-bring-the-people-who-.webp
 hero_image_concept: >-
   An Iranian footballer in a national-team jersey strides forward through a
   turnstile gate, kit bag on his shoulder, head up and confident; just behind

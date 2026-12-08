@@ -60,7 +60,7 @@ quality_score:
       Scrupulous on presumption of innocence, but the piece is a one-sided
       polemic against a strawman 'certain kind of person' by design.
   scored_at: '2026-07-06T10:14:41.193Z'
-hero_image: /images/articles/what-actually-happened.png
+hero_image: /images/articles/what-actually-happened.webp
 hero_image_concept: >-
   Over a commuter's shoulder on a crowded morning train, a thumb hovers
   mid-swipe on a smartphone showing a local news story — police tape across a
@@ -69,7 +69,7 @@ hero_image_concept: >-
   and rows of other passengers each bowed over their own phones, already
   scrolling past.
 inline_images:
-  - path: /images/articles/what-actually-happened-inline-1.png
+  - path: /images/articles/what-actually-happened-inline-1.webp
     concept: >-
       Wide view of Stanton Moor in the Peak District: white-suited forensic
       investigators work inside a police cordon beside a small ring of nine
@@ -77,7 +77,7 @@ inline_images:
       Trampled heather, abandoned tents, ribbons tied to branches and the cold
       ashes of a solstice campfire litter the ground, while a lone detective in
       a dark coat surveys it all under a bruised grey sky.
-  - path: /images/articles/what-actually-happened-inline-2.png
+  - path: /images/articles/what-actually-happened-inline-2.webp
     concept: >-
       Inside a cavernous airport arrivals hall, a stern border-control officer
       in a peaked cap sits at a glass customs booth, stamping 'NOT USEFUL'

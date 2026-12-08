@@ -61,7 +61,7 @@ quality_score:
       editorializing ('should terrify,' 'burn down the tollbooth').
   scored_at: '2026-08-06T07:08:49.784Z'
 hero_image: >-
-  /images/articles/meta-s-sharpest-weapon-is-a-coding-robot-it-doesn-t-need-to--d393787a.png
+  /images/articles/meta-s-sharpest-weapon-is-a-coding-robot-it-doesn-t-need-to--d393787a.webp
 hero_image_concept: >-
   Mark Zuckerberg stands at a keynote lectern, one arm raised mid-announcement
   with a knowing half-smile, dwarfed by a towering terminal window behind him

@@ -59,7 +59,7 @@ quality_score:
       Airs the police defence of 2018 handling, but the confident editorial
       framing ('that's precisely the indictment') leans past neutral.
   scored_at: '2026-07-23T07:58:52.059Z'
-hero_image: /images/articles/the-only-witness-that-never-looked-away-was-the-database.png
+hero_image: /images/articles/the-only-witness-that-never-looked-away-was-the-database.webp
 hero_image_concept: >-
   A humming police data centre at night: one old terminal glows on a desk amid
   tall server racks, cables and dust, its screen scrolling fourteen-year-old

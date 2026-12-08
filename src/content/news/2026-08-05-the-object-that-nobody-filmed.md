@@ -58,7 +58,7 @@ quality_score:
       Balances wonder against critique, but 'not a system working, getting
       lucky' editorializing runs ahead of the on-page evidence.
   scored_at: '2026-08-05T13:43:23.635Z'
-hero_image: /images/articles/the-object-that-nobody-filmed-ef13ffbe.png
+hero_image: /images/articles/the-object-that-nobody-filmed-ef13ffbe.webp
 hero_image_concept: >-
   A spent Falcon 9 upper stage — a battered, tumbling metal cylinder with a
   scorched engine bell — slams nose-first into the cratered lunar surface,

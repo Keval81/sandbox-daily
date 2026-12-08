@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { copyFile, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
+import { optimiseArticleImages } from "@/lib/images/optimise";
 import { EVENTS_FILE } from "@/lib/radar/paths";
 
 const run = promisify(execFile);
@@ -20,6 +21,8 @@ export interface PublishResult {
   alreadyPublished?: boolean;
   /** True when the first push was rejected and a rebase got it through. */
   rebased?: boolean;
+  /** Published, but something the operator should know went wrong on the way. */
+  warning?: string;
   error?: string;
 }
 
@@ -125,6 +128,12 @@ export async function publishArticle(
   liveRadarFeed: string = EVENTS_FILE
 ): Promise<PublishResult> {
   try {
+    // A hero that fails to shrink still publishes at full size, and says so.
+    const warning = await optimiseArticleImages(repo, vertical, markdownFilename).then(
+      () => undefined,
+      (err: unknown) => `images not shrunk: ${errText(err).split("\n").pop()}`
+    );
+
     const images = await readdir(path.join(repo, "public/images/articles")).catch(() => [] as string[]);
     const markdown = await readFile(path.join(repo, "src/content", vertical, markdownFilename), "utf-8");
     const paths = stagedPathsFor(vertical, markdownFilename, slug, images, referencedImages(markdown));
@@ -168,7 +177,7 @@ export async function publishArticle(
       }
     }
 
-    return { ok: true, commit: sha, rebased };
+    return { ok: true, commit: sha, rebased, ...(warning ? { warning } : {}) };
   } catch (err) {
     return { ok: false, error: errText(err).split("\n").pop() };
   }

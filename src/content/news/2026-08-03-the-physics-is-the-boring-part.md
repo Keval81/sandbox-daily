@@ -59,7 +59,7 @@ quality_score:
       ('grown-ups', 'religion arguing over scripture') tip toward unearned
       coloring.
   scored_at: '2026-08-03T12:25:59.955Z'
-hero_image: /images/articles/the-physics-is-the-boring-part.png
+hero_image: /images/articles/the-physics-is-the-boring-part.webp
 hero_image_concept: >-
   A lone cryptographer hunched at a cluttered desk in a cold basement lab,
   staring up at a hanging chandelier-like quantum computer — a tiered golden

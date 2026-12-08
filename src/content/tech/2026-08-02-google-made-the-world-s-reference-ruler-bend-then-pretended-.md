@@ -59,7 +59,7 @@ quality_score:
       with heavy prosecutorial editorializing ('It's a press release').
   scored_at: '2026-08-02T20:33:23.270Z'
 hero_image: >-
-  /images/articles/google-made-the-world-s-reference-ruler-bend-then-pretended-.png
+  /images/articles/google-made-the-world-s-reference-ruler-bend-then-pretended-.webp
 hero_image_concept: >-
   A lone figure hunched at a cluttered desk in a dim home office at night, hands
   on a keyboard, staring up at a large monitor filling most of the frame with a

@@ -61,7 +61,7 @@ quality_score:
       megaphone'), tilting the piece.
   scored_at: '2026-12-05T17:56:48.265Z'
 hero_image: >-
-  /images/articles/the-state-built-a-stage-and-then-panicked-about-the-lights-d2622eaa.png
+  /images/articles/the-state-built-a-stage-and-then-panicked-about-the-lights-d2622eaa.webp
 hero_image_concept: >-
   Nidal Hasan seated in a wheelchair, head level and expression stony, facing a
   line of five silhouetted rifle marksmen with raised rifles at the far end of a

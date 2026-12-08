@@ -12,7 +12,7 @@ tags:
 category: features
 edited_at: '2026-06-13T18:00:10.175Z'
 editor_notes: 'Fixed 1 formulaic-header, 1 over-explanation'
-hero_image: /images/articles/the-week-belfast-burned.png
+hero_image: /images/articles/the-week-belfast-burned.webp
 hero_image_concept: >-
   A row of red-brick terraced houses on a narrow Belfast street at night, one
   home in the centre gutted by fire — flames roar from its shattered windows and
@@ -20,14 +20,14 @@ hero_image_concept: >-
   glares across the wet cobbles, an overturned wheelie bin and a scorched car
   slumped at the kerb.
 inline_images:
-  - path: /images/articles/the-week-belfast-burned-inline-1.png
+  - path: /images/articles/the-week-belfast-burned-inline-1.webp
     concept: >-
       A vast crowd of thousands packed into the open plaza before Belfast City
       Hall's domed Edwardian facade on a grey afternoon, fists and homemade
       placards raised above a sea of coats and umbrellas. A long fabric banner
       stretched across the front rank reads 'Riots don't speak for Belfast,'
       smaller signs reading 'Refugees welcome' bobbing behind it.
-  - path: /images/articles/the-week-belfast-burned-inline-2.png
+  - path: /images/articles/the-week-belfast-burned-inline-2.webp
     concept: >-
       Late at night on a smoke-hazed terraced street, a frightened family
       hurries from their damaged home — a mother clutching a small child, an

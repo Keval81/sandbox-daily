@@ -12,7 +12,7 @@ tags:
 category: news
 edited_at: '2026-05-04T07:20:36.340Z'
 editor_notes: 'Fixed 3 over-explanations, 1 pipeline-leakage, 1 monotonous-rhythm'
-hero_image: /images/articles/the-bomb-that-strengthened-the-cage.png
+hero_image: /images/articles/the-bomb-that-strengthened-the-cage.webp
 hero_image_concept: >-
   An Iranian cleric in dark robes standing tall behind prison bars, gripping
   them from the outside — his hands wrapped around the iron, pushing the bars

@@ -12,7 +12,7 @@ tags:
 category: news
 edited_at: '2026-06-09T08:26:10.214Z'
 editor_notes: 'Fixed 2 over-explanations, 2 unsourced-assertions, 1 formulaic-header'
-hero_image: /images/articles/a-war-a-crash-and-a-man-talking-about-basketball.png
+hero_image: /images/articles/a-war-a-crash-and-a-man-talking-about-basketball.webp
 hero_image_concept: >-
   President Trump in his dark suit and long red tie stands at a cluttered
   airport terminal exit, smirking and waving dismissively to off-frame reporters

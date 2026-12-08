@@ -14,7 +14,7 @@ edited_at: '2026-06-04T09:45:01.959Z'
 editor_notes: >-
   Fixed 6 over-explanations, 1 monotonous-rhythm, 1 formulaic-header,
   fact-checked: 1 corrected, 0 removed
-hero_image: /images/articles/you-have-a-passport-the-algorithm-doesn-t-care.png
+hero_image: /images/articles/you-have-a-passport-the-algorithm-doesn-t-care.webp
 hero_image_concept: >-
   Close-up of a young Black or South Asian British woman holding an open
   burgundy UK passport up beside her face, while a smartphone screen in her
@@ -22,7 +22,7 @@ hero_image_concept: >-
   she belongs, and knows it, and is tired of proving it.
 inline_images:
   - path: >-
-      /images/articles/you-have-a-passport-the-algorithm-doesn-t-care-inline-1.png
+      /images/articles/you-have-a-passport-the-algorithm-doesn-t-care-inline-1.webp
     concept: >-
       A street scene outside a mosque at night during the 2024 Southport
       disorder: a line of police in high-visibility vests and riot helmets
@@ -30,7 +30,7 @@ inline_images:
       presses forward from the opposite side. Broken glass on the pavement. The
       mosque's arched doorway is visible behind the police line.
   - path: >-
-      /images/articles/you-have-a-passport-the-algorithm-doesn-t-care-inline-2.png
+      /images/articles/you-have-a-passport-the-algorithm-doesn-t-care-inline-2.webp
     concept: >-
       A British Asian man in a work shirt sitting at a kitchen table in a modest
       UK terraced-house kitchen, scrolling his phone over a cup of tea. The

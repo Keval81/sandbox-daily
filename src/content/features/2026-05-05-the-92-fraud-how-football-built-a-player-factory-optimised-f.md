@@ -17,7 +17,7 @@ editor_notes: >-
   Fixed 4 over-explanations, 1 monotonous-rhythm, 1 formulaic-header, 1
   pipeline-leakage
 hero_image: >-
-  /images/articles/the-92-fraud-how-football-built-a-player-factory-optimised-f.png
+  /images/articles/the-92-fraud-how-football-built-a-player-factory-optimised-f.webp
 hero_image_concept: >-
   A central midfielder in a generic kit, viewed from above on a pitch,
   surrounded by safe sideways passing arrows all curving laterally and backward
@@ -26,7 +26,7 @@ hero_image_concept: >-
   displaying a glowing stat line sits open on the touchline behind him.
 inline_images:
   - path: >-
-      /images/articles/the-92-fraud-how-football-built-a-player-factory-optimised-f-inline-1.png
+      /images/articles/the-92-fraud-how-football-built-a-player-factory-optimised-f-inline-1.webp
     concept: >-
       Kevin De Bruyne mid-stride on a football pitch in Manchester City's
       sky-blue kit, winding up to strike an ambitious diagonal long pass over
@@ -35,7 +35,7 @@ inline_images:
       other midfielders in different club kits stand upright and stationary,
       each cradling the ball safely at their feet, facing sideways.
   - path: >-
-      /images/articles/the-92-fraud-how-football-built-a-player-factory-optimised-f-inline-2.png
+      /images/articles/the-92-fraud-how-football-built-a-player-factory-optimised-f-inline-2.webp
     concept: >-
       A young academy footballer, maybe seventeen, sitting alone in a video
       review room, slumped in a chair facing a large screen that displays a

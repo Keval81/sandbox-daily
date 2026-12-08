@@ -60,7 +60,7 @@ quality_score:
       Holds the plagiarism question open and airs both horns of the university's
       dilemma, but the press's side of the 'hounding' charge goes unrepresented.
   scored_at: '2026-08-17T06:13:22.191Z'
-hero_image: /images/articles/the-verdict-nobody-was-asked-to-deliver-9897580a.png
+hero_image: /images/articles/the-verdict-nobody-was-asked-to-deliver-9897580a.webp
 hero_image_concept: >-
   Jason Arday stands in quiet dignity at the centre of the frame, hands clasped,
   gaze steady and serene, framed behind by the gothic spires and weathered stone
