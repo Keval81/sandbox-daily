@@ -15,6 +15,7 @@ import {
   eventCardsById,
 } from "@/lib/pulse/hero";
 import { verticals } from "@/lib/verticals";
+import { busyPlateKeys } from "@/lib/pulse/busy-keys";
 import type { Marker, PulseSnapshot } from "@/lib/pulse/types";
 import type { Vertical } from "@/lib/types";
 
@@ -171,6 +172,14 @@ export function HeroFrontPage({
   }, [snapshot]);
   const cards = useMemo(() => eventCardsById(snapshot, now), [snapshot, now]);
   const [hiddenKeys, setHiddenKeys] = useState<ReadonlySet<string>>(() => new Set());
+  // On a phone the globe is small, so the kinds with hundreds of pins start
+  // switched off. After mount, not in the initial state: the server cannot
+  // know the screen, and the first client render has to match its HTML.
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 899px)").matches) return;
+    const id = setTimeout(() => setHiddenKeys(busyPlateKeys(plateSummary)), 0);
+    return () => clearTimeout(id);
+  }, [plateSummary]);
   const toggleKey = useCallback((key: string) => {
     setHiddenKeys((prev) => {
       const next = new Set(prev);
@@ -284,6 +293,11 @@ export function HeroFrontPage({
         <div className="night-hero-lead-col">
           {lead && (
             <article className="night-hero-lead">
+              {/* Phone only: a floated, circle-shaped placeholder the lead's
+                  text wraps around. The globe itself is laid over it, so the
+                  headline and standfirst run round the planet the way type
+                  runs round a cut-out in print. */}
+              <span className="night-hero-wrap" aria-hidden />
               <p className="night-hero-kicker">THE LEAD</p>
               <h2 className="night-hero-lead-headline">
                 <Link href={lead.href}>{lead.title}</Link>
