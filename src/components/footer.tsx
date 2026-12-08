@@ -40,6 +40,17 @@ export function Footer() {
         <p className="mt-4 max-w-[70ch] font-mono text-meta-sm tracking-mono text-grey">
           Written with AI, approved by a human editor. Illustrations are AI-generated.
         </p>
+        <p className="mt-4 font-mono text-meta-sm uppercase tracking-mono-wide text-grey">
+          Made in partnership with{" "}
+          <a
+            href="https://digitalinroads.com"
+            target="_blank"
+            rel="noopener"
+            className="text-cream hover:text-orange transition-colors"
+          >
+            Digital Inroads
+          </a>
+        </p>
       </div>
     </footer>
   );

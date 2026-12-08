@@ -40,7 +40,7 @@ test("buildRss caps the feed so it stays a feed, not an archive", () => {
   assert.equal(buildRss("https://example.com", many).match(/<item>/g)?.length, 50);
 });
 
-test("sitemapEntries covers the front page, every section, pulse and every article; info pages wait for the flag", () => {
+test("sitemapEntries covers the front page, every section, pulse, the info pages and every article", () => {
   const urls = sitemapEntries("https://example.com", [article({ slug: "a-story", category: "sport" })]).map((e) => e.url);
   assert.deepEqual(urls, [
     "https://example.com",
@@ -49,6 +49,8 @@ test("sitemapEntries covers the front page, every section, pulse and every artic
     "https://example.com/sport",
     "https://example.com/features",
     "https://example.com/pulse",
+    "https://example.com/about",
+    "https://example.com/privacy",
     "https://example.com/sport/a-story",
   ]);
 });
