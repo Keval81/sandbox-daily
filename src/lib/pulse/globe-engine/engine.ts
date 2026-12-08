@@ -9,6 +9,10 @@ import {
   type EarthTextures, type TextureUrls,
 } from "./textures";
 import { INK, type Rgb } from "./palette";
+import { sphereRes } from "./sphere-res";
+
+const SPHERE_FRAME_BUDGET_MS = 11;
+const MIN_SPHERE_BUDGET = 0.45;
 
 export interface GlobeEngineOptions {
   /** Compact mode: auto-spin, no picking, no hover, no keyboard rotation. */
@@ -89,6 +93,9 @@ export class GlobeEngine {
 
   // sphere raster
   private S = 0; private SHI = 0; private SLO = 0;
+  /** 1 until turning frames run long, then stepped down and left there. */
+  private budget = 1;
+  private slowFrames = 0;
   private sphereImg: ImageData | null = null;
   private dirX: Float32Array | null = null;
   private dirY: Float32Array | null = null;
@@ -197,8 +204,7 @@ export class GlobeEngine {
       this.stars.push([rnd() * this.W, rnd() * this.H, rnd() * 1.4 + 0.2, rnd()]);
     }
 
-    this.SHI = clamp(Math.round(2 * this.R), 96, 460);   // crisp, when idle
-    this.SLO = clamp(Math.round(1.7 * this.R), 96, 360); // still sharp, while moving
+    this.applySphereBudget();
     this.setSphereRes(this.SHI);
     this.sphereDirty = true;
   }
@@ -480,7 +486,12 @@ export class GlobeEngine {
     ctx.fill();
 
     if (this.textures) {
-      if (this.sphereDirty) { this.renderSphere(); this.sphereDirty = false; }
+      if (this.sphereDirty) {
+        const started = performance.now();
+        this.renderSphere();
+        this.sphereDirty = false;
+        this.noteSphereCost(performance.now() - started);
+      }
       ctx.imageSmoothingEnabled = true;
       ctx.globalAlpha = terrainFade(performance.now(), this.terrainArrivedAt);
       ctx.drawImage(this.sphereCanvas, CX - R, CY - R, R * 2, R * 2);
@@ -621,6 +632,26 @@ export class GlobeEngine {
       dirZ[idx] = Math.sqrt(1 - q);
     }
     this.sphereDirty = true;
+  }
+
+  private applySphereBudget(): void {
+    const at = { radius: this.R, dpr: this.DPR, budget: this.budget };
+    this.SHI = sphereRes({ ...at, moving: false });
+    this.SLO = sphereRes({ ...at, moving: true });
+  }
+
+  /**
+   * A turning globe is redrawn every frame, so its raster has to fit a frame.
+   * A few long frames in a row step the turning resolution down for good:
+   * a slower machine gets a softer planet rather than a stuttering one.
+   */
+  private noteSphereCost(ms: number): void {
+    if (this.S !== this.SLO || this.budget <= MIN_SPHERE_BUDGET) return;
+    this.slowFrames = ms > SPHERE_FRAME_BUDGET_MS ? this.slowFrames + 1 : 0;
+    if (this.slowFrames < 6) return;
+    this.slowFrames = 0;
+    this.budget = Math.max(MIN_SPHERE_BUDGET, this.budget * 0.8);
+    this.applySphereBudget();
   }
 
   private renderSphere(): void {

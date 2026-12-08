@@ -300,9 +300,6 @@ export function HeroFrontPage({
                     height={675}
                     sizes="(max-width: 899px) 100vw, 42vw"
                   />
-                  <span className="night-hero-figure-caption font-mono">
-                    {verticals[lead.section].label} · FRONT-PAGE ILLUSTRATION
-                  </span>
                 </Link>
               )}
             </article>
@@ -339,7 +336,7 @@ export function HeroFrontPage({
         <div className="night-hero-plate-col">
           <div className="plate-frame">
             <span className="plate-frame-caption">
-              PLATE 1 — THE WORLD THIS WEEK
+              {status.mode === "live" ? "THE PLANET RIGHT NOW · LIVE" : "THE PLANET · LATEST"}
             </span>
 
             <div className="night-hero-planet" ref={globeRef} onPointerDown={trackPointerOnDown}>
@@ -405,6 +402,9 @@ export function HeroFrontPage({
               </div>
             </div>
 
+            {/* Phone only: the globe is too small to pick pins on, so the whole
+                plate opens Planet Pulse. */}
+            <Link href="/pulse" className="plate-frame-tap" aria-label="Open Planet Pulse" />
             <Link href="/pulse" className="plate-frame-expand">
               Expand <span aria-hidden>↗</span>
             </Link>
@@ -421,8 +421,7 @@ export function HeroFrontPage({
               </p>
             ) : (
               <p className="night-hero-live-line">
-                <span className="night-hero-pip">◌ SNAPSHOT</span>{" "}
-                <span className="font-mono">last checked {formatStamp(status.generatedAt)}</span>
+                <span className="font-mono">Updated {formatStamp(status.generatedAt)}</span>
               </p>
             )}
           </div>

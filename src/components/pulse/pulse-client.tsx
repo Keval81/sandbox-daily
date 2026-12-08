@@ -7,10 +7,12 @@ import { topicIndex } from "@/lib/pulse/topic-index";
 import { PulseGlobe } from "./pulse-globe";
 import { HazardIndex } from "./hazard-index";
 import { LayerPanel } from "./layer-panel";
+import { TopicStrip, type TopicSwitch } from "./topic-strip";
 import { EventConsole, type SortMode } from "./event-console";
 import { DetailPanel, DETAIL_TITLE_ID } from "./detail-panel";
 import { formatStamp } from "./format";
-import { deadSourceLabels, emptySnapshotMessage, freshnessOf, REVALIDATE_SECONDS } from "@/lib/pulse/freshness";
+import { deadSourceLabels, emptySnapshotMessage, freshnessOf, REVALIDATE_SECONDS, visibleLayers } from "@/lib/pulse/freshness";
+import { switchTopic } from "@/lib/pulse/switch-topic";
 import { markerKindOf } from "@/lib/pulse/marker-kind";
 import { categoryKey, eventKey } from "@/lib/pulse/category-key";
 import { useReducedMotion } from "./use-reduced-motion";
@@ -258,6 +260,29 @@ export function PulseClient({ snapshot }: PulseClientProps) {
 
   const resetCategories = useCallback(() => setActive(new Set()), []);
 
+  // One switch per kind of pin with something on the globe, in panel order.
+  const topics: TopicSwitch[] = useMemo(
+    () =>
+      visibleLayers(snapshot.layers).flatMap((layer) =>
+        layer.categoryOrder.flatMap((c) => {
+          const key = categoryKey(layer.id, c);
+          const meta = layer.categories[c];
+          const count = counts[key] ?? 0;
+          return meta && count > 0 ? [{ key, meta, count }] : [];
+        })
+      ),
+    [snapshot.layers, counts]
+  );
+
+  const switchCategory = useCallback(
+    (key: string) => {
+      const next = switchTopic(active, key, topics.map((t) => t.key));
+      setActive(next);
+      if (selected && !matchesFilters(selected, next, query)) setSelectedId(null);
+    },
+    [active, topics, query, selected]
+  );
+
   const handleQuery = useCallback(
     (value: string) => {
       setQuery(value);
@@ -341,7 +366,7 @@ export function PulseClient({ snapshot }: PulseClientProps) {
               aria-expanded={hudOpen}
               onClick={() => setHudOpen((o) => !o)}
             >
-              {hudOpen ? "Close" : active.size > 0 ? `Filters · ${active.size}` : "Filters"}
+              {hudOpen ? "Close" : "Details"}
             </button>
           </div>
           {hazard && (
@@ -398,6 +423,8 @@ export function PulseClient({ snapshot }: PulseClientProps) {
             </p>
           )}
         </section>
+
+        <TopicStrip topics={topics} active={active} onSwitch={switchCategory} />
 
         <LayerPanel
           layers={snapshot.layers}

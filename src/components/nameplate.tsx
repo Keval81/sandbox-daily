@@ -17,8 +17,7 @@ const RAIL_TICK: Record<Vertical, string> = {
 };
 
 /**
- * The printed masthead, top of the front page (Day Edition): ears flanking
- * the nameplate, then the folio line (client — it ticks), then the section
+ * The printed masthead, top of the front page (Day Edition): the nameplate, then the folio line (client — it ticks), then the section
  * rail, closed by the broadsheet double rule. Server component; FolioRow is
  * the one client island inside it.
  */
@@ -32,19 +31,9 @@ export function Nameplate({
   return (
     <header className="masthead">
       <div className="masthead-plate">
-        <p className="masthead-ear masthead-ear--left font-mono">
-          PRINTED
-          <br />
-          NIGHTLY
-        </p>
         <h1 className="masthead-title">
           Sandbox <em>Daily</em>
         </h1>
-        <p className="masthead-ear masthead-ear--right font-mono">
-          THE PLANET,
-          <br />
-          FACT-CHECKED
-        </p>
       </div>
 
       <FolioRow seedEpochMs={folioSeedEpochMs} weather={weather} />

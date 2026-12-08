@@ -35,10 +35,11 @@ const stock = (): Article[] => [
   article("t2", "tech", "2026-07-25"),
 ];
 
-test("no slug is ever printed twice across the whole page", () => {
+test("the lead is never printed again below the fold", () => {
   const { hero, sections } = selectHomepage(stock(), 3);
-  const printed = [...hero, ...Object.values(sections).flat()].map((a) => a.slug);
-  assert.equal(new Set(printed).size, printed.length);
+  const below = Object.values(sections).flat().map((a) => a.slug);
+  assert.ok(!below.includes(hero[0].slug));
+  assert.equal(new Set(below).size, below.length);
 });
 
 test("the hero takes the newest four, in order", () => {
@@ -57,15 +58,15 @@ test("a section never contains another vertical's article", () => {
   }
 });
 
-test("sections skip what the hero already claimed", () => {
+test("each section opens with its newest story, even one the front page carries as a brief", () => {
   const { sections } = selectHomepage(stock(), 3);
   assert.deepEqual(
     sections.news.map((a) => a.slug),
-    ["n3"]
+    ["n2", "n3"]
   );
   assert.deepEqual(
     sections.sport.map((a) => a.slug),
-    ["s2"]
+    ["s1", "s2"]
   );
 });
 
@@ -98,11 +99,10 @@ test("a sport story does not lead just by being newest", () => {
   assert.equal(hero[0].slug, "n1");
 });
 
-test("the sport story it skipped still appears, exactly once, below the lead", () => {
+test("the sport story it skipped is a brief and opens the sport section", () => {
   const { hero, sections } = selectHomepage(sportOnTop(), 3);
-  const printed = [...hero, ...Object.values(sections).flat()].map((a) => a.slug);
-  assert.deepEqual(printed.filter((s) => s === "s0"), ["s0"]);
   assert.ok(hero.slice(1).some((a) => a.slug === "s0"), "expected s0 in the briefs");
+  assert.equal(sections.sport[0].slug, "s0");
 });
 
 test("a flagged sport story leads when nothing eligible is newer", () => {

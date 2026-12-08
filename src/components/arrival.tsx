@@ -90,6 +90,14 @@ export function Arrival({ frames }: { frames: string[] }) {
               style={{ ...FRAME, "--i": i } as CSSProperties}
             />
           ))}
+          {/* The last picture, the one the curtain dissolves from, is always
+              the planet: never a person, whatever the day's articles show. */}
+          <img
+            src="/images/pulse-globe-poster.webp"
+            alt=""
+            className="arrival-frame arrival-frame--end"
+            style={{ ...FRAME, objectFit: "contain", background: "#14110F", "--i": frames.length } as CSSProperties}
+          />
         </div>
       )}
       <div className="arrival-scrim" style={FILL} />
@@ -97,7 +105,7 @@ export function Arrival({ frames }: { frames: string[] }) {
         <p className="arrival-title">
           Sandbox <em>Daily</em>
         </p>
-        <p className="arrival-line font-mono">Printed nightly · Fact-checked</p>
+        <p className="arrival-line font-mono">The planet, fact-checked</p>
       </div>
     </div>
   );
