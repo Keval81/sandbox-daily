@@ -2000,3 +2000,78 @@ html[data-arrived] .arrival { display: none !important; }
   .plate-frame-caption { display: none; }
   .plate-frame-expand { right: 50%; transform: translate(50%, 50%); white-space: nowrap; }
 }
+
+/* =========================================================
+   Markets ticker — the second deck under the PRESS WIRE.
+   Quieter than the wire: smaller type, no Live dot. Direction is carried
+   by the arrow as well as the colour.
+   ========================================================= */
+.markets-ticker {
+  background: var(--color-ink);
+  border-top: 1px solid rgb(245 238 216 / 0.14);
+  overflow: hidden;
+}
+.markets-ticker__inner {
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.markets-ticker__title {
+  flex: none;
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgb(245 238 216 / 0.6);
+}
+.markets-ticker__window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.markets-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 70s linear infinite;
+}
+.markets-ticker__window:hover .markets-ticker__track {
+  animation-play-state: paused;
+}
+.markets-ticker__run {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.markets-ticker__item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-right: 32px;
+  white-space: nowrap;
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.markets-ticker__label {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(245 238 216 / 0.7);
+}
+.markets-ticker__price {
+  color: var(--color-cream);
+  font-weight: 500;
+}
+.markets-ticker__change--up { color: var(--color-accent); }
+.markets-ticker__change--down { color: var(--color-orange); }
+.markets-ticker__change--flat { color: rgb(245 238 216 / 0.7); }
+
+@media (prefers-reduced-motion: reduce) {
+  .markets-ticker__track { animation: none; }
+  .markets-ticker__window { overflow-x: auto; }
+  .markets-ticker__run[aria-hidden] { display: none; }
+}

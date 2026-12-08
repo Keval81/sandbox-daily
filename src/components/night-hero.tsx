@@ -1,6 +1,7 @@
 import { HeroFrontPage, type HeroArticle } from "@/components/hero-front-page";
 import { Nameplate } from "@/components/nameplate";
 import type { WeatherReading } from "@/lib/folio/weather";
+import type { Quote } from "@/lib/markets/quotes";
 import type { PulseSnapshot } from "@/lib/pulse/types";
 
 export type { HeroArticle };
@@ -39,11 +40,13 @@ export function NightHero({
   articles,
   weather,
   wireHeadlines,
+  markets,
 }: {
   snapshot: PulseSnapshot;
   articles: HeroArticle[];
   weather: WeatherReading | null;
   wireHeadlines: string[];
+  markets: Quote[];
 }) {
   // react-hooks/purity flags Date.now() as an impure call "during render"
   // because its analysis has no notion of Server vs. Client Components — it
@@ -66,6 +69,7 @@ export function NightHero({
         seedEpochMs={dataEpochMs}
         nameplate={<Nameplate folioSeedEpochMs={wallEpochMs} weather={weather} />}
         wireHeadlines={wireHeadlines}
+        markets={markets}
       />
       {/* The broadsheet fold: a perforated seam, printed as part of the
          front page's own trailing edge — nested inside .night-hero so its

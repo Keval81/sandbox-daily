@@ -7,6 +7,8 @@ import Image from "next/image";
 import { PulseGlobe } from "@/components/pulse/pulse-globe";
 import { formatStamp } from "@/components/pulse/format";
 import { BreakingTicker } from "@/components/breaking-ticker";
+import { MarketsTicker } from "@/components/markets-ticker";
+import type { Quote } from "@/lib/markets/quotes";
 import {
   deriveHeroStatus,
   markersFromSnapshot,
@@ -96,12 +98,14 @@ export function HeroFrontPage({
   seedEpochMs,
   nameplate,
   wireHeadlines,
+  markets,
 }: {
   snapshot: PulseSnapshot;
   articles: HeroArticle[];
   seedEpochMs: number;
   nameplate: ReactNode;
   wireHeadlines: string[];
+  markets: Quote[];
 }) {
   const globeRef = useRef<HTMLDivElement>(null);
   // Fallback anchor for a touch tap that never fired a preceding hover — a
@@ -274,6 +278,7 @@ export function HeroFrontPage({
     <>
       {nameplate}
       <BreakingTicker headlines={wireHeadlines} front />
+      <MarketsTicker initial={markets} />
 
       <div className="night-hero-body">
         <div className="night-hero-lead-col">

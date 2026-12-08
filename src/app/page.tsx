@@ -5,6 +5,7 @@ import { VerticalStrip } from "@/components/vertical-strip";
 import { SubscribeStrip } from "@/components/subscribe-strip";
 import { getPulseSnapshot } from "@/lib/pulse/snapshot";
 import { getLondonWeather } from "@/lib/folio/weather";
+import { getMarketQuotes } from "@/lib/markets/quotes";
 import { NightHero, type HeroArticle } from "@/components/night-hero";
 import { Arrival } from "@/components/arrival";
 import { arrivalFrames } from "@/lib/homepage/arrival";
@@ -37,10 +38,11 @@ export default async function Home() {
   // its own 30-minute in-process cache (src/lib/folio/weather.ts); a keyless
   // third-party fetch that must never block or fail the page — null (segment
   // omitted downstream) is a legitimate result, not an error to handle here.
-  const [breakingHeadlines, pulse, weather] = await Promise.all([
+  const [breakingHeadlines, pulse, weather, markets] = await Promise.all([
     getTickerHeadlines(),
     getPulseSnapshot(),
     getLondonWeather(),
+    getMarketQuotes(),
   ]);
 
   return (
@@ -52,6 +54,7 @@ export default async function Home() {
         articles={heroArticles}
         weather={weather}
         wireHeadlines={breakingHeadlines}
+        markets={markets}
       />
       {/* The perforated fold itself is inside NightHero now — nested in
          .night-hero so the ink background paints behind its dashes. */}
