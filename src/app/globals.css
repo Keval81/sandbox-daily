@@ -2036,6 +2036,7 @@ html[data-arrived] .arrival { display: none !important; }
   display: flex;
   width: max-content;
   animation: marquee 70s linear infinite;
+  will-change: transform;
 }
 .markets-ticker__window:hover .markets-ticker__track {
   animation-play-state: paused;
