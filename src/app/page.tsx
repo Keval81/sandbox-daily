@@ -47,7 +47,7 @@ export default async function Home() {
 
   return (
     <>
-      <Arrival frames={arrivalFrames(articles, 20)} />
+      <Arrival frames={arrivalFrames(articles, 9)} />
       <GlobeTexturePreload />
       <NightHero
         snapshot={pulse}

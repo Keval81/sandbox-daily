@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OPENER_HEAD_SCRIPT } from "@/lib/homepage/opener";
 import { Playfair_Display, Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
@@ -69,7 +70,7 @@ export default function RootLayout({
             flashes the curtain. `?opener` in the address replays it, for review. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement,k="sd-arrived";if(location.pathname!=="/"||(sessionStorage.getItem(k)&&!/[?&]opener\\b/.test(location.search))||matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.arrived="1"}sessionStorage.setItem(k,"1")}catch(e){document.documentElement.dataset.arrived="1"}`,
+            __html: `try{var d=document.documentElement,k="sd-arrived";if(location.pathname!=="/"||(sessionStorage.getItem(k)&&!/[?&]opener\\b/.test(location.search))||matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.arrived="1"}sessionStorage.setItem(k,"1")}catch(e){document.documentElement.dataset.arrived="1"}${OPENER_HEAD_SCRIPT}`,
           }}
         />
       </head>
