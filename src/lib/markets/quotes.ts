@@ -33,6 +33,18 @@ export const MARKETS_REVALIDATE_SECONDS = 60;
 /** Past this a last-good price is history, not a quote: show nothing instead. */
 export const MARKETS_MAX_STALE_SECONDS = 15 * 60;
 
+/** The homepage is prerendered and regenerated on a timer. Its quotes only
+ *  seed the ticker (the browser refreshes them from /api/markets), so they can
+ *  be as old as the page itself. */
+export const MARKETS_PAGE_REVALIDATE_SECONDS = 600;
+
+/** A `no-store` request inside a prerendered page makes Next throw on every
+ *  regeneration ("Page changed from static to dynamic at runtime"), and the
+ *  page then serves its build-time copy until the next deploy. Only a route
+ *  that is dynamic anyway may use LIVE_FETCH. */
+export const PAGE_FETCH: RequestInit = { next: { revalidate: MARKETS_PAGE_REVALIDATE_SECONDS } };
+export const LIVE_FETCH: RequestInit = { cache: "no-store" };
+
 const TIMEOUT_MS = 5000;
 
 // range=1d makes chartPreviousClose the prior session's close; a longer range
@@ -70,7 +82,8 @@ export function formatChange(changePct: number): string {
  *  in-flight request, in-process cache. */
 export const createMarketsReader = (
   fetchImpl: typeof fetch = fetch,
-  now: () => number = Date.now
+  now: () => number = Date.now,
+  caching: RequestInit = PAGE_FETCH
 ): (() => Promise<Quote[]>) => {
   let cached: { quotes: Quote[]; fetchedAt: number } | null = null;
   let inFlight: Promise<Quote[]> | null = null;
@@ -80,7 +93,7 @@ export const createMarketsReader = (
       const res = await fetchImpl(chartUrl(instrument.symbol), {
         signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { "User-Agent": "Mozilla/5.0" },
-        cache: "no-store",
+        ...caching,
       });
       if (!res.ok) return null;
       const parsed = parseYahooChart(await res.json());
@@ -119,3 +132,4 @@ export const createMarketsReader = (
 };
 
 export const getMarketQuotes = createMarketsReader();
+export const getLiveMarketQuotes = createMarketsReader(fetch, Date.now, LIVE_FETCH);

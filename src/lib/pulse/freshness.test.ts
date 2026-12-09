@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  deadSourceLabels, everySourceDead, freshnessOf, visibleLayers, emptySnapshotMessage, STALE_AFTER_MS,
+  deadSourceLabels, everySourceDead, feedsDown, freshnessOf, visibleLayers, emptySnapshotMessage, STALE_AFTER_MS,
 } from "./freshness";
 import type { PulseLayerSummary, PulseSnapshot } from "./types";
 
@@ -139,4 +139,19 @@ test("is hydration-safe: age is zero when now is seeded from generatedAt", () =>
 test("an unparseable generatedAt does not age a snapshot into Snapshot", () => {
   const broken = { ...snapshot([layer()]), generatedAt: "not a date" };
   assert.equal(freshnessOf(broken, SEEDED).label, "Live");
+});
+
+test("pins keep their colours when the snapshot is only old", () => {
+  const s = snapshot([layer()]);
+  assert.equal(freshnessOf(s, SEEDED + STALE_AFTER_MS + 1).live, false);
+  assert.equal(feedsDown(s), false);
+});
+
+test("pins go grey when the snapshot came from the last-good cache", () => {
+  assert.equal(feedsDown(snapshot([layer()], true)), true);
+});
+
+test("pins go grey when every feed is down", () => {
+  const dead = layer({ live: false, sources: [{ id: "eonet", label: "EONET", live: false }] });
+  assert.equal(feedsDown(snapshot([dead])), true);
 });

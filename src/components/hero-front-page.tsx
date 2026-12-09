@@ -16,6 +16,7 @@ import {
 } from "@/lib/pulse/hero";
 import { verticals } from "@/lib/verticals";
 import { busyPlateKeys } from "@/lib/pulse/busy-keys";
+import { feedsDown } from "@/lib/pulse/freshness";
 import type { Marker, PulseSnapshot } from "@/lib/pulse/types";
 import type { Vertical } from "@/lib/types";
 
@@ -188,11 +189,11 @@ export function HeroFrontPage({
     });
   }, []);
   const markers: Marker[] = useMemo(() => {
-    const all = markersFromSnapshot(snapshot, status.mode === "snapshot");
+    const all = markersFromSnapshot(snapshot, feedsDown(snapshot));
     if (hiddenKeys.size === 0) return all;
     const keyById = new Map(snapshot.events.map((e) => [e.id, `${e.layer}:${e.category}`]));
     return all.filter((m) => !hiddenKeys.has(keyById.get(m.id) ?? ""));
-  }, [snapshot, status.mode, hiddenKeys]);
+  }, [snapshot, hiddenKeys]);
 
   const [hover, setHover] = useState<Anchor | null>(null);
   const [sticky, setSticky] = useState<Anchor | null>(null);

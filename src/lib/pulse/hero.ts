@@ -35,7 +35,7 @@ export const markersFromSnapshot = (snapshot: PulseSnapshot, dimmed: boolean): M
   const { byLayer, liveLayerIds } = layerLookup(snapshot);
   // Full-colour mode must not paint a dead layer's events as live — the stat
   // line's totalEvents already excludes them (deriveHeroStatus above), and a
-  // marker on the globe is itself a claim of liveness. Dimmed (stale-snapshot)
+  // marker on the globe is itself a claim of liveness. Dimmed (feeds-down)
   // mode greys the *whole* snapshot instead, so it keeps every event as-is.
   const events = dimmed ? snapshot.events : snapshot.events.filter((e) => liveLayerIds.has(e.layer));
   return events.map((e) => ({

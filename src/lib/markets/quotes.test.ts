@@ -8,6 +8,9 @@ import {
   INSTRUMENTS,
   MARKETS_REVALIDATE_SECONDS,
   MARKETS_MAX_STALE_SECONDS,
+  MARKETS_PAGE_REVALIDATE_SECONDS,
+  LIVE_FETCH,
+  PAGE_FETCH,
 } from "./quotes";
 
 const chart = (price: unknown, previous: unknown) => ({
@@ -85,4 +88,32 @@ test("serves the last good quotes through an outage, then nothing once they are 
   assert.equal((await reader()).length, INSTRUMENTS.length);
   nowMs = (MARKETS_MAX_STALE_SECONDS + 1) * 1000;
   assert.deepEqual(await reader(), []);
+});
+
+const recordingFetch = (seen: RequestInit[]): typeof fetch =>
+  (async (_url: unknown, init?: RequestInit) => {
+    seen.push(init ?? {});
+    return jsonResponse(chart(110, 100));
+  }) as typeof fetch;
+
+test("the page reader's requests are cacheable, so a prerendered page can regenerate", async () => {
+  const seen: RequestInit[] = [];
+  await createMarketsReader(recordingFetch(seen), () => 0, PAGE_FETCH)();
+  assert.equal(seen.length, INSTRUMENTS.length);
+  for (const init of seen) {
+    assert.notEqual(init.cache, "no-store");
+    assert.deepEqual((init as { next?: unknown }).next, { revalidate: MARKETS_PAGE_REVALIDATE_SECONDS });
+  }
+});
+
+test("the live reader's requests skip the cache", async () => {
+  const seen: RequestInit[] = [];
+  await createMarketsReader(recordingFetch(seen), () => 0, LIVE_FETCH)();
+  for (const init of seen) assert.equal(init.cache, "no-store");
+});
+
+test("a reader built without a caching choice gets the page-safe one", async () => {
+  const seen: RequestInit[] = [];
+  await createMarketsReader(recordingFetch(seen), () => 0)();
+  for (const init of seen) assert.notEqual(init.cache, "no-store");
 });

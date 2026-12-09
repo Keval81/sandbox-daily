@@ -56,6 +56,13 @@ export interface Freshness {
  * Hydration-safe: `now` is seeded from generatedAt, so the age is 0 on both the
  * server render and the first client render, and only the 60s tick can age it.
  */
+/** True when the data itself is suspect: served from the last-good cache, or
+ *  nothing answered. An old page over healthy feeds is not this: its pins are
+ *  still real events, so the globe keeps their colours and only the label
+ *  says Snapshot. */
+export const feedsDown = (snapshot: PulseSnapshot): boolean =>
+  snapshot.stale || everySourceDead(snapshot.layers);
+
 export const freshnessOf = (snapshot: PulseSnapshot, now: number): Freshness => {
   const age = now - Date.parse(snapshot.generatedAt);
   const aged = Number.isFinite(age) && age > STALE_AFTER_MS;
