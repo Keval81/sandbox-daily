@@ -2135,6 +2135,8 @@ button.night-hero-index-row {
 :root {
   --opener-scene-at: 700ms;
   --opener-push: 1000ms;
+  --opener-camera: 1300ms;
+  --opener-camera-ease: cubic-bezier(0.33, 0, 0.1, 1);
   --opener-push-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --opener-settle-at: 1700ms;
   --opener-settle: 700ms;
@@ -2284,9 +2286,10 @@ html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
   flex-direction: column;
   align-items: center;
   transform-origin: 50% 50%;
-  will-change: translate, scale;
+  will-change: translate, scale, rotate;
   animation:
     arrival-title-pull var(--opener-push) var(--opener-push-ease) var(--opener-scene-at) backwards,
+    arrival-title-roll var(--opener-camera) var(--opener-camera-ease) var(--opener-scene-at) backwards,
     arrival-dock var(--opener-settle) var(--opener-ease) var(--opener-settle-at) backwards;
 }
 .arrival-title {
@@ -2330,6 +2333,7 @@ html:not(:has(.masthead .masthead-scene)) .arrival-inner {
   translate: 0 calc(42dvh - var(--opener-title-top));
   animation:
     arrival-title-pull var(--opener-push) var(--opener-push-ease) var(--opener-scene-at) backwards,
+    arrival-title-roll var(--opener-camera) var(--opener-camera-ease) var(--opener-scene-at) backwards,
     arrival-leave var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
 }
 html:not([data-arrived]):not(:has(.masthead .masthead-scene)) main#main-content {
@@ -2356,6 +2360,32 @@ html:not([data-arrived]):not([data-opener]):not(:has(.masthead .masthead-scene))
 /* The camera pushes in: the Earth starts small and low, a touch off-centre,
    and comes up toward you, fast at first and then a long glide to rest. */
 @keyframes arrival-earth { from { transform: translate(3%, 16%) scale(0.56); } }
+/* The camera angle. The shot starts low and canted, looking up at the Earth
+   from one side with the horizon off level, and cranes round to square-on as
+   the scene builds. Hinged on the bottom edge so the ground stays put, and
+   oversized at the start so the tilt never shows the artwork's edge. */
+.arrival-scene .masthead-scene {
+  overflow: visible;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  animation: arrival-camera var(--opener-camera) var(--opener-camera-ease) var(--opener-scene-at) both;
+}
+/* Tilted back, the scene's top edge would cut a hard diagonal across the
+   screen. More of the same night sky above it, so there is no edge to see. */
+.arrival-scene .masthead-scene::before {
+  content: "";
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  bottom: calc(100% - 1px);
+  height: 70%;
+  background: inherit;
+}
+@keyframes arrival-camera {
+  from { transform: perspective(420px) translateY(5%) rotateX(15deg) rotateY(-15deg) rotateZ(-2.6deg) scale(1.1); }
+  to { transform: perspective(420px) translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+}
+@keyframes arrival-title-roll { from { rotate: -2.6deg; } }
 /* Widescreen bars close in as the shot starts and open as it draws away. */
 @keyframes arrival-bars {
   0% { scale: 1 1.36; }
