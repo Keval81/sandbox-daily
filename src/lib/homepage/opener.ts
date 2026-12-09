@@ -4,10 +4,10 @@ export const OPENER = {
   /** First illustration appears. */
   flickAtMs: 60,
   /** The masthead scene takes over from the illustrations, full screen. */
-  sceneAtMs: 780,
+  sceneAtMs: 700,
   /** The scene starts drawing up into the masthead's own spot. */
-  settleAtMs: 1150,
-  settleMs: 800,
+  settleAtMs: 1200,
+  settleMs: 750,
   /** The curtain is removed; must outlast the settle. */
   totalMs: 1950,
   /** Longest the opener waits for its pictures before starting anyway. */
@@ -73,7 +73,8 @@ export const OPENER_PREPAINT_SCRIPT = [
   'd.style.setProperty("--sc-s",String(Math.max(1,h/s)))})()',
 ].join("");
 
-export const SCENE_LAYERS = ["sky", "city", "front"] as const;
+/** Back to front: sky and planet, skyline, dunes, newspaper seller. */
+export const SCENE_LAYERS = ["sky", "city", "dunes", "seller"] as const;
 
 export interface OpenerFrame {
   src: string;

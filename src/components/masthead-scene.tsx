@@ -26,8 +26,8 @@ function Flybys() {
 }
 
 /**
- * The masthead artwork as three stacked planes: sky and planet, skyline,
- * dunes and newspaper seller. The opener builds the same planes from the
+ * The masthead artwork as four stacked planes: sky and planet, skyline,
+ * dunes, and the newspaper seller. The opener builds the same planes from the
  * same files at the same size (openerMarkup), so its scene can shrink into
  * this one and be swapped for it without a jump.
  */

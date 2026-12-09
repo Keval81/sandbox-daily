@@ -126,9 +126,9 @@ test("the opener's markup carries each illustration with its own start time", ()
   assert.ok(html.includes(`animation-delay:${delays[0]}ms`) && html.includes(`animation-delay:${delays[1]}ms`));
 });
 
-test("the opener's markup always carries the three masthead planes and the nameplate", () => {
+test("the opener's markup always carries the four masthead planes and the nameplate", () => {
   const html = openerMarkup([]);
-  for (const layer of ["sky", "city", "front"]) assert.ok(html.includes(`/images/masthead/${layer}.webp`), layer);
+  for (const layer of ["sky", "city", "dunes", "seller"]) assert.ok(html.includes(`/images/masthead/${layer}.webp`), layer);
   assert.ok(html.includes("arrival-title"));
   assert.ok(!html.includes("arrival-flick"));
 });
