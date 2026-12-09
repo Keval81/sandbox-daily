@@ -2061,6 +2061,45 @@ button.night-hero-index-row {
 @media (min-width: 1681px) {
   .masthead-scene-layer { mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
 }
+/* Fly-bys: a satellite crosses every 47s, a saucer every 3 minutes or so.
+   Tiny, dim, constant speed (so linear), and behind the skyline. Not in the
+   opener's copy of the scene, and not at all under reduced motion. */
+.masthead-flyby {
+  position: absolute;
+  top: calc(var(--scene-sky-h) + var(--scene-art-h) * 0.3);
+  left: -24px;
+  opacity: 0;
+  will-change: translate;
+}
+.masthead-flyby--satellite {
+  width: clamp(10px, 1.1vw, 16px);
+  height: auto;
+  rotate: -8deg;
+  animation: flyby-satellite 47s linear 9s infinite;
+}
+.masthead-flyby--saucer {
+  top: calc(var(--scene-sky-h) * 0.7 + var(--scene-art-h) * 0.12);
+  width: clamp(11px, 1.2vw, 18px);
+  height: auto;
+  animation: flyby-saucer 173s linear 64s infinite;
+}
+.arrival-scene .masthead-flyby { display: none; }
+@keyframes flyby-satellite {
+  0% { translate: 0 0; opacity: 0; }
+  1.5%, 36% { opacity: 0.55; }
+  38% { translate: calc(100vw + 48px) calc(var(--scene-art-h) * -0.22); opacity: 0; }
+  100% { translate: calc(100vw + 48px) calc(var(--scene-art-h) * -0.22); opacity: 0; }
+}
+@keyframes flyby-saucer {
+  0% { translate: calc(100vw + 48px) 0; opacity: 0; }
+  0.4%, 3.6% { opacity: 0.6; }
+  2% { translate: 55vw 9px; }
+  4% { translate: 0 -6px; opacity: 0; }
+  100% { translate: 0 -6px; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead-flyby { display: none; }
+}
 /* On the front page the scene bleeds to the screen edges and the nameplate
    is printed over its sky. */
 .masthead-plate:has(.masthead-scene) {
@@ -2094,9 +2133,9 @@ button.night-hero-index-row {
    (html[data-opener], set by the component's inline script). The times must
    match OPENER in lib/homepage/opener.ts (opener.test.ts checks them). */
 :root {
-  --opener-scene-at: 620ms;
-  --opener-settle-at: 1050ms;
-  --opener-settle: 850ms;
+  --opener-scene-at: 780ms;
+  --opener-settle-at: 1150ms;
+  --opener-settle: 800ms;
   --opener-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
   --opener-title-top: clamp(10px, 1.6vw, 22px);
 }
@@ -2111,7 +2150,8 @@ button.night-hero-index-row {
 html[data-arrived] .arrival { display: none !important; }
 html:not([data-opener]) .arrival,
 html:not([data-opener]) .arrival::before,
-html:not([data-opener]) .arrival * { animation-play-state: paused !important; }
+html:not([data-opener]) .arrival *,
+html:not([data-opener]) .arrival *::after { animation-play-state: paused !important; }
 /* The page's own nameplate stays out of sight until the opener's lands on it. */
 html:not([data-arrived]) .masthead-title { visibility: hidden; }
 /* The dark behind the illustrations. Dropped once the scene covers the screen. */
@@ -2123,7 +2163,7 @@ html:not([data-arrived]) .masthead-title { visibility: hidden; }
   background: #14110F;
   will-change: transform;
   animation:
-    arrival-pan 900ms cubic-bezier(0.3, 0.3, 0.5, 1) both,
+    arrival-pan 1060ms cubic-bezier(0.3, 0.3, 0.5, 1) both,
     arrival-out 1ms steps(1) calc(var(--opener-scene-at) + 200ms) forwards;
 }
 .arrival::before {
@@ -2131,8 +2171,25 @@ html:not([data-arrived]) .masthead-title { visibility: hidden; }
   position: absolute;
   inset: 0;
   background: #14110F;
-  animation: arrival-out 1ms steps(1) calc(var(--opener-scene-at) + 200ms) forwards;
+  /* The page is not uncovered cold: as the scene lifts off it, the dark it
+     leaves behind thins out, so the page comes up like a room at dawn. */
+  animation: arrival-out calc(var(--opener-settle) * 0.85) cubic-bezier(0.4, 0, 0.6, 1) var(--opener-settle-at) forwards;
 }
+/* The page is the nearest plane of all. Its blocks ride up behind the scene
+   on the same clock and curve, the lower ones from further away, and all
+   land with it: one move from full-screen artwork to front page. Transform
+   only, backwards fill only, so a page that never runs this is in place. */
+html:not([data-arrived]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body) {
+  animation: arrival-page var(--opener-settle) var(--opener-ease) var(--opener-settle-at) backwards;
+}
+html:not([data-arrived]):not([data-opener]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body) {
+  animation-play-state: paused;
+}
+html:not([data-arrived]) .folio-row { --page-rise: 28px; }
+html:not([data-arrived]) .masthead-rail { --page-rise: 44px; }
+html:not([data-arrived]) .breaking-ticker--front { --page-rise: 62px; }
+html:not([data-arrived]) .markets-ticker { --page-rise: 82px; }
+html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
 .arrival-frame {
   position: absolute;
   inset: 0;
@@ -2164,11 +2221,24 @@ html:not([data-arrived]) .masthead-title { visibility: hidden; }
     arrival-in 180ms ease-out var(--opener-scene-at) forwards,
     arrival-settle var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
 }
+/* A line of first light along the scene's lower edge while it travels. */
+.arrival-scene::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--color-orange);
+  box-shadow: 0 0 22px 3px color-mix(in srgb, var(--color-orange) 60%, transparent);
+  opacity: 0;
+  animation: arrival-glow var(--opener-settle) linear var(--opener-settle-at);
+}
 /* The planes arrive from below, the nearest travelling furthest, and are
    still easing home as the scene draws up, so it is one move, not two. */
 .arrival-scene .masthead-scene-layer {
   will-change: transform;
-  animation: arrival-plane 1280ms cubic-bezier(0.165, 0.84, 0.44, 1) var(--opener-scene-at) both;
+  animation: arrival-plane 1160ms cubic-bezier(0.165, 0.84, 0.44, 1) var(--opener-scene-at) both;
 }
 .arrival-scene .masthead-scene-layer--sky { --plane-y: 16%; --plane-s: 1.14; transform-origin: 50% 100%; }
 .arrival-scene .masthead-scene-layer--city { --plane-y: 34%; --plane-s: 1.06; }
@@ -2223,11 +2293,14 @@ html:not([data-arrived]) .masthead-title { visibility: hidden; }
 }
 @keyframes arrival-rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes arrival-settle { to { scale: 1; } }
+@keyframes arrival-glow { 20%, 70% { opacity: 1; } }
+@keyframes arrival-page { from { transform: translateY(var(--page-rise, 40px)); } }
 @keyframes arrival-plane { from { transform: translateY(var(--plane-y)) scale(var(--plane-s)); } }
 @keyframes arrival-dock { from { translate: 0 calc(42dvh - var(--opener-title-top)); scale: 1.08; } }
 @media (prefers-reduced-motion: reduce) {
   .arrival { display: none !important; }
   html:not([data-arrived]) .masthead-title { visibility: visible; }
+  html:not([data-arrived]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body) { animation: none; }
 }
 
 /* Phone front page: the globe is a round cut-out in the top corner and the

@@ -4,10 +4,10 @@ export const OPENER = {
   /** First illustration appears. */
   flickAtMs: 60,
   /** The masthead scene takes over from the illustrations, full screen. */
-  sceneAtMs: 620,
+  sceneAtMs: 780,
   /** The scene starts drawing up into the masthead's own spot. */
-  settleAtMs: 1050,
-  settleMs: 850,
+  settleAtMs: 1150,
+  settleMs: 800,
   /** The curtain is removed; must outlast the settle. */
   totalMs: 1950,
   /** Longest the opener waits for its pictures before starting anyway. */
