@@ -2285,6 +2285,28 @@ html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
     arrival-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both,
     arrival-out 220ms ease-out calc(var(--opener-settle-at) - 160ms) forwards;
 }
+/* Any page but the front page has no masthead to settle into, so there the
+   scene lifts clean off the top of the screen, the nameplate going with it
+   at the same speed, and the page rises in behind as one piece. */
+html:not(:has(.masthead .masthead-scene)) .arrival-scene {
+  animation:
+    arrival-in 180ms ease-out var(--opener-scene-at) forwards,
+    arrival-lift var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
+}
+html:not(:has(.masthead .masthead-scene)) .arrival-inner {
+  translate: 0 calc(42dvh - var(--opener-title-top));
+  scale: 1.08;
+  animation: arrival-leave var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
+}
+html:not([data-arrived]):not(:has(.masthead .masthead-scene)) main#main-content {
+  --page-rise: 110px;
+  animation: arrival-page var(--opener-settle) var(--opener-ease) var(--opener-settle-at) backwards;
+}
+html:not([data-arrived]):not([data-opener]):not(:has(.masthead .masthead-scene)) main#main-content {
+  animation-play-state: paused;
+}
+@keyframes arrival-lift { to { translate: 0 calc(-100dvh - 60px); } }
+@keyframes arrival-leave { to { translate: 0 calc(-58dvh - 60px - var(--opener-title-top)); } }
 @keyframes arrival-in { to { opacity: 1; } }
 @keyframes arrival-out { to { opacity: 0; } }
 @keyframes arrival-pan {
@@ -2300,7 +2322,7 @@ html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
 @media (prefers-reduced-motion: reduce) {
   .arrival { display: none !important; }
   html:not([data-arrived]) .masthead-title { visibility: visible; }
-  html:not([data-arrived]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body) { animation: none; }
+  html:not([data-arrived]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body, main#main-content) { animation: none; }
 }
 
 /* Phone front page: the globe is a round cut-out in the top corner and the

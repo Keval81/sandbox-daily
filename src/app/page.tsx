@@ -7,8 +7,6 @@ import { getPulseSnapshot } from "@/lib/pulse/snapshot";
 import { getLondonWeather } from "@/lib/folio/weather";
 import { getMarketQuotes } from "@/lib/markets/quotes";
 import { NightHero, type HeroArticle } from "@/components/night-hero";
-import { Arrival } from "@/components/arrival";
-import { arrivalFrames } from "@/lib/homepage/arrival";
 import { GlobeTexturePreload } from "@/components/pulse/globe-texture-preload";
 
 /** Must match REVALIDATE_SECONDS in @/lib/pulse/freshness — Next statically
@@ -47,7 +45,6 @@ export default async function Home() {
 
   return (
     <>
-      <Arrival frames={arrivalFrames(articles, 9)} />
       <GlobeTexturePreload />
       <NightHero
         snapshot={pulse}

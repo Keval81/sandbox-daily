@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { OPENER_HEAD_SCRIPT } from "@/lib/homepage/opener";
+import { OPENER_PREPAINT_SCRIPT } from "@/lib/homepage/opener";
+import { Arrival } from "@/components/arrival";
 import { Playfair_Display, Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
@@ -64,17 +65,12 @@ export default function RootLayout({
             __html: `try{var t=localStorage.getItem("sd-theme");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}`,
           }}
         />
-        {/* Pre-paint arrival stamp: the front page's entrance curtain plays
-            once per tab, only when the tab opens on the front page, and
-            never under reduced motion. Stamped here so a repeat visit never
-            flashes the curtain. `?opener` in the address replays it, for review. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement,k="sd-arrived";if(location.pathname!=="/"||(sessionStorage.getItem(k)&&!/[?&]opener\\b/.test(location.search))||matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.arrived="1"}sessionStorage.setItem(k,"1")}catch(e){document.documentElement.dataset.arrived="1"}${OPENER_HEAD_SCRIPT}`,
-          }}
-        />
+        {/* Pre-paint opener stamp: decides whether this page load opens with
+            the opener, before anything paints. See OPENER_PREPAINT_SCRIPT. */}
+        <script dangerouslySetInnerHTML={{ __html: OPENER_PREPAINT_SCRIPT }} />
       </head>
       <body className="bg-cream text-ink antialiased">
+          <Arrival />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:text-cream focus:px-4 focus:py-2 focus:rounded-sharp font-mono text-meta uppercase tracking-mono-wide"

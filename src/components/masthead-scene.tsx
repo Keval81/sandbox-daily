@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
+import { SCENE_LAYERS } from "@/lib/homepage/opener";
 
-const LAYERS = ["sky", "city", "front"] as const;
 
 /** Now and then something small crosses the sky, behind the skyline: a
  *  satellite on a slow steady pass, and far more rarely a saucer. Meant to
@@ -27,14 +27,14 @@ function Flybys() {
 
 /**
  * The masthead artwork as three stacked planes: sky and planet, skyline,
- * dunes and newspaper seller. The front page's masthead and the opener both
- * render this, with the same files at the same size, so the opener's scene
- * can shrink into the masthead's and be swapped for it without a jump.
+ * dunes and newspaper seller. The opener builds the same planes from the
+ * same files at the same size (openerMarkup), so its scene can shrink into
+ * this one and be swapped for it without a jump.
  */
 export function MastheadScene({ className = "" }: { className?: string }) {
   return (
     <div className={`masthead-scene ${className}`} aria-hidden>
-      {LAYERS.map((layer) => (
+      {SCENE_LAYERS.map((layer) => (
         <Fragment key={layer}>
         <Image
           src={`/images/masthead/${layer}.webp`}
