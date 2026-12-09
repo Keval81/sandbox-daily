@@ -2234,20 +2234,30 @@ html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
   opacity: 0;
   animation: arrival-glow var(--opener-settle) linear var(--opener-settle-at);
 }
-/* The scene is built in front of you, one plane after another: the planet
-   rises, then the land comes up (skyline, then dunes, from wholly out of
-   frame), and last of all the newspaper seller steps up onto the middle
-   dune, just before the scene draws away. The beats are held apart (about
-   half a second each) so each arrival is seen on its own. */
+/* The scene is built as one camera move. It opens close on the Earth, the
+   nameplate large in front of it, and pulls back until the planet sits in
+   the distance. As the pull-back eases off, the land comes up into the
+   foreground from out of frame, slightly oversized and settling to its true
+   size, the way a shot racks into place: skyline a touch behind, dunes in
+   front, and the newspaper seller riding on the dunes as part of them (his
+   plane takes the dunes' exact motion, so he never leaves the ground). */
 .arrival-scene .masthead-scene-layer {
-  will-change: transform, opacity;
-  animation: arrival-plane var(--plane-ms, 760ms) cubic-bezier(0.165, 0.84, 0.44, 1) calc(var(--opener-scene-at) + var(--plane-wait, 0ms)) both;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  animation: arrival-plane var(--plane-ms) var(--plane-ease) calc(var(--opener-scene-at) + var(--plane-wait, 0ms)) both;
 }
-.arrival-scene .masthead-scene-layer--sky { --plane-y: 22%; --plane-s: 1.14; transform-origin: 50% 100%; }
-.arrival-scene .masthead-scene-layer--city { --plane-y: 70%; --plane-s: 1.04; --plane-wait: 450ms; }
-.arrival-scene .masthead-scene-layer--dunes { --plane-y: 100%; --plane-s: 1.02; --plane-wait: 560ms; }
-.arrival-scene .masthead-scene-layer--seller { --plane-y: 34%; --plane-s: 1; --plane-o: 0; --plane-wait: 1000ms; --plane-ms: 520ms; }
-/* The nameplate rests exactly on the masthead's and starts lower and larger. */
+.arrival-scene .masthead-scene-layer--sky {
+  --plane-y: 0%; --plane-s: 1.55; --plane-ms: 820ms; --plane-ease: cubic-bezier(0.45, 0, 0.15, 1);
+}
+.arrival-scene .masthead-scene-layer--city {
+  --plane-y: 78%; --plane-s: 1.07; --plane-ms: 700ms; --plane-wait: 520ms; --plane-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.arrival-scene :is(.masthead-scene-layer--dunes, .masthead-scene-layer--seller) {
+  --plane-y: 100%; --plane-s: 1.12; --plane-ms: 700ms; --plane-wait: 560ms; --plane-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+/* The nameplate rests exactly on the masthead's. It starts lower, and large:
+   it pulls back with the Earth, on the same clock and curve, then travels up
+   with the scene. Two animations on two properties, so neither fights. */
 .arrival-inner {
   position: absolute;
   top: var(--opener-title-top);
@@ -2256,9 +2266,11 @@ html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  transform-origin: 50% 0;
+  transform-origin: 50% 50%;
   will-change: translate, scale;
-  animation: arrival-dock var(--opener-settle) var(--opener-ease) var(--opener-settle-at) backwards;
+  animation:
+    arrival-title-pull 820ms cubic-bezier(0.45, 0, 0.15, 1) var(--opener-scene-at) backwards,
+    arrival-dock var(--opener-settle) var(--opener-ease) var(--opener-settle-at) backwards;
 }
 .arrival-title {
   font-family: var(--font-family-display);
@@ -2299,8 +2311,9 @@ html:not(:has(.masthead .masthead-scene)) .arrival-scene {
 }
 html:not(:has(.masthead .masthead-scene)) .arrival-inner {
   translate: 0 calc(42dvh - var(--opener-title-top));
-  scale: 1.08;
-  animation: arrival-leave var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
+  animation:
+    arrival-title-pull 820ms cubic-bezier(0.45, 0, 0.15, 1) var(--opener-scene-at) backwards,
+    arrival-leave var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
 }
 html:not([data-arrived]):not(:has(.masthead .masthead-scene)) main#main-content {
   --page-rise: 110px;
@@ -2321,8 +2334,9 @@ html:not([data-arrived]):not([data-opener]):not(:has(.masthead .masthead-scene))
 @keyframes arrival-settle { to { scale: 1; } }
 @keyframes arrival-glow { 20%, 70% { opacity: 1; } }
 @keyframes arrival-page { from { transform: translateY(var(--page-rise, 40px)); } }
-@keyframes arrival-plane { from { transform: translateY(var(--plane-y)) scale(var(--plane-s)); opacity: var(--plane-o, 1); } }
-@keyframes arrival-dock { from { translate: 0 calc(42dvh - var(--opener-title-top)); scale: 1.08; } }
+@keyframes arrival-plane { from { transform: translateY(var(--plane-y)) scale(var(--plane-s)); } }
+@keyframes arrival-title-pull { from { scale: 1.14; } }
+@keyframes arrival-dock { from { translate: 0 calc(42dvh - var(--opener-title-top)); } }
 @media (prefers-reduced-motion: reduce) {
   .arrival { display: none !important; }
   html:not([data-arrived]) .masthead-title { visibility: visible; }
