@@ -2033,14 +2033,73 @@ button.night-hero-index-row {
   .plate-frame-expand { padding: 13px var(--space-4); }
 }
 
-/* Arrival: the front page's entrance curtain. See components/arrival.tsx.
-   Illustrations flick past under one camera move, then drop away to a plain
-   title card: the intro never rests on a picture. After a beat the dark
-   dissolves, the page rises in beneath it and the nameplate travels to the
-   masthead's exact spot, so the curtain's title becomes the page's. The real masthead waits out of sight until it lands. ARRIVAL_MS
-   must outlast the last of it. */
+/* Masthead scene: the masthead artwork in three planes (sky and planet,
+   skyline, dunes and newspaper seller). A strip of plain sky sits above the
+   artwork for the nameplate. Each plane is four times as wide as it is tall
+   and centred, so a phone sees the middle of it and a desktop the whole.
+   Shared by the masthead and the opener (components/masthead-scene.tsx). */
+.masthead-scene {
+  --scene-art-h: clamp(190px, 25vw, 420px);
+  --scene-sky-h: clamp(2.2rem, 6vw, 4.6rem);
+  position: relative;
+  height: calc(var(--scene-art-h) + var(--scene-sky-h));
+  overflow: hidden;
+  background: #21211D;
+}
+.masthead-scene-layer {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--scene-art-h) * 4);
+  max-width: none;
+  height: var(--scene-art-h);
+  translate: -50% 0;
+}
+/* The sky plane's top edge melts into the plain sky above it. */
+.masthead-scene-layer--sky { mask-image: linear-gradient(to bottom, transparent, #000 16%); }
+@media (min-width: 1681px) {
+  .masthead-scene-layer { mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+  .masthead-scene-layer--sky {
+    mask-image: linear-gradient(to bottom, transparent, #000 16%), linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-composite: intersect;
+  }
+}
+/* On the front page the scene bleeds to the screen edges and the nameplate
+   is printed over its sky. */
+.masthead-plate:has(.masthead-scene) {
+  display: block;
+  margin: 0 calc(-1 * clamp(20px, 5vw, 56px));
+  padding: 0;
+}
+.masthead:has(.masthead-scene) { padding-top: 0; }
+.masthead-plate:has(.masthead-scene) .masthead-title {
+  position: absolute;
+  top: clamp(10px, 1.6vw, 22px);
+  left: 0;
+  right: 0;
+  /* Shrink-wrapped and centred, so the opener's nameplate has an exact box to land on. */
+  width: fit-content;
+  margin-inline: auto;
+  white-space: nowrap;
+  color: #EDE4CD;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.7);
+}
+
+/* Arrival: the front page's opener. See components/arrival.tsx.
+   Illustrations flick past under one camera move behind the nameplate. The
+   masthead scene then takes the whole screen, its planes rising at their own
+   speeds, and draws up into the masthead's exact spot, where the identical
+   scene is already printed; the nameplate travels with it and the page rises
+   in beneath. Nothing fades. The times below must match OPENER in
+   lib/homepage/opener.ts (opener.test.ts checks them). */
+:root {
+  --opener-scene-at: 620ms;
+  --opener-settle-at: 1050ms;
+  --opener-settle: 850ms;
+  --opener-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --opener-ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+}
 .arrival {
-  --arrival-ease: cubic-bezier(0.65, 0, 0.35, 1);
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -2050,15 +2109,19 @@ button.night-hero-index-row {
   background: #14110F;
   color: #EDE4CD;
   cursor: pointer;
-  animation: arrival-clear 900ms var(--arrival-ease) 1250ms forwards;
+  /* The scene covers the screen at the moment the dark is dropped. */
+  animation: arrival-clear 1ms steps(1) var(--opener-settle-at) forwards;
 }
+.arrival:not([data-aimed]) { animation: arrival-clear 700ms var(--opener-ease) var(--opener-settle-at) forwards; }
 html[data-arrived] .arrival { display: none !important; }
-html:not([data-arrived]) .masthead-title { animation: arrival-masthead 1ms steps(1) 2150ms backwards; }
-/* The page does not just appear behind the dissolving dark: its blocks rise
-   into place a beat apart, top to bottom, so the handover reads as one move.
+html:not([data-arrived]) .masthead-title {
+  animation: arrival-masthead 1ms steps(1) calc(var(--opener-settle-at) + var(--opener-settle)) backwards;
+}
+/* The page does not just appear as the scene draws up: its blocks rise into
+   place a beat apart, top to bottom, so the handover reads as one move.
    Backwards fill only, so a page that never runs this is simply in place. */
 html:not([data-arrived]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body) {
-  animation: arrival-page 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(1300ms + var(--arrival-order, 0) * 70ms) backwards;
+  animation: arrival-page 800ms var(--opener-ease-out) calc(var(--opener-settle-at) + 120ms + var(--arrival-order, 0) * 60ms) backwards;
 }
 html:not([data-arrived]) .masthead-rail { --arrival-order: 1; }
 html:not([data-arrived]) .breaking-ticker--front { --arrival-order: 2; }
@@ -2069,8 +2132,8 @@ html:not([data-arrived]) .night-hero-body { --arrival-order: 4; }
   inset: 0 -9%;
   will-change: transform, opacity;
   animation:
-    arrival-pan 1300ms cubic-bezier(0.3, 0.3, 0.5, 1) both,
-    arrival-out 240ms ease-out 900ms forwards;
+    arrival-pan 900ms cubic-bezier(0.3, 0.3, 0.5, 1) both,
+    arrival-out 1ms steps(1) var(--opener-scene-at) forwards;
 }
 .arrival-frame {
   position: absolute;
@@ -2079,15 +2142,41 @@ html:not([data-arrived]) .night-hero-body { --arrival-order: 4; }
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  animation: arrival-flick 1ms steps(1) calc(60ms + var(--i) * 40ms) forwards;
+  animation: arrival-flick 1ms steps(1) forwards;
 }
 .arrival-scrim {
   position: absolute;
   inset: 0;
   background:
     radial-gradient(ellipse at center, rgb(20 17 15 / 0.74) 0%, rgb(20 17 15 / 0.42) 58%, rgb(20 17 15 / 0.72) 100%);
-  animation: arrival-out 240ms ease-out 900ms forwards;
+  animation: arrival-out 1ms steps(1) var(--opener-scene-at) forwards;
 }
+/* Laid out exactly over the masthead's scene, then blown up from its top
+   edge to cover the screen. The settle is nothing but the blow-up undone. */
+.arrival-scene {
+  position: absolute;
+  top: var(--sc-top, 0px);
+  left: var(--sc-left, 0px);
+  width: var(--sc-w, 100%);
+  transform-origin: 50% 0;
+  scale: var(--sc-s, 1);
+  opacity: 0;
+  will-change: scale, opacity;
+  animation:
+    arrival-flick 1ms steps(1) var(--opener-scene-at) forwards,
+    arrival-settle var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
+}
+/* Hidden, not removed, until aimed: removing it would restart its clock late. */
+.arrival:not([data-aimed]) .arrival-scene { visibility: hidden; }
+/* The planes arrive from below, the nearest travelling furthest, and are
+   still easing home as the scene draws up, so it is one move, not two. */
+.arrival-scene .masthead-scene-layer {
+  will-change: transform;
+  animation: arrival-plane 1280ms cubic-bezier(0.165, 0.84, 0.44, 1) var(--opener-scene-at) both;
+}
+.arrival-scene .masthead-scene-layer--sky { --plane-y: 16%; --plane-s: 1.14; transform-origin: 50% 100%; }
+.arrival-scene .masthead-scene-layer--city { --plane-y: 34%; --plane-s: 1.06; }
+.arrival-scene .masthead-scene-layer--front { --plane-y: 62%; --plane-s: 1.02; }
 .arrival-inner {
   position: relative;
   display: flex;
@@ -2106,11 +2195,11 @@ html:not([data-arrived]) .night-hero-body { --arrival-order: 4; }
   line-height: 0.95;
   letter-spacing: -0.015em;
   text-transform: uppercase;
-  text-shadow: 0 2px 24px rgb(0 0 0 / 0.6);
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.75);
   transform-origin: 0 0;
   animation:
     arrival-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both,
-    arrival-dock 900ms var(--arrival-ease) 1250ms forwards;
+    arrival-dock var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
 }
 .arrival-title em { color: var(--color-orange); }
 .arrival-line {
@@ -2118,9 +2207,10 @@ html:not([data-arrived]) .night-hero-body { --arrival-order: 4; }
   letter-spacing: var(--tracking-mono-wide);
   text-transform: uppercase;
   color: color-mix(in srgb, #EDE4CD 85%, transparent);
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.8);
   animation:
     arrival-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both,
-    arrival-out 300ms ease-out 1150ms forwards;
+    arrival-out 220ms ease-out calc(var(--opener-settle-at) - 120ms) forwards;
 }
 @keyframes arrival-flick { to { opacity: 1; } }
 @keyframes arrival-pan {
@@ -2130,12 +2220,13 @@ html:not([data-arrived]) .night-hero-body { --arrival-order: 4; }
 @keyframes arrival-rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes arrival-out { to { opacity: 0; } }
 @keyframes arrival-clear { to { background-color: transparent; } }
+@keyframes arrival-settle { to { scale: 1; } }
+@keyframes arrival-plane { from { transform: translateY(var(--plane-y)) scale(var(--plane-s)); } }
 @keyframes arrival-dock {
   to {
     transform: translate3d(var(--to-x, 0px), var(--to-y, -12px), 0) scale(var(--to-s, 1));
     opacity: var(--to-o, 0);
-    color: var(--to-c, #EDE4CD);
-    text-shadow: 0 2px 24px rgb(0 0 0 / 0);
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.7);
   }
 }
 @keyframes arrival-masthead { from { opacity: 0; } }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FolioRow } from "@/components/folio-row";
+import { MastheadScene } from "@/components/masthead-scene";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { verticals } from "@/lib/verticals";
 import type { WeatherReading } from "@/lib/folio/weather";
@@ -17,7 +18,8 @@ const RAIL_TICK: Record<Vertical, string> = {
 };
 
 /**
- * The printed masthead, top of the front page (Day Edition): the nameplate, then the folio line (client — it ticks), then the section
+ * The printed masthead, top of the front page (Day Edition): the nameplate
+ * set over its layered artwork, then the folio line (client — it ticks), then the section
  * rail, closed by the broadsheet double rule. Server component; FolioRow is
  * the one client island inside it.
  */
@@ -31,6 +33,7 @@ export function Nameplate({
   return (
     <header className="masthead">
       <div className="masthead-plate">
+        <MastheadScene />
         <h1 className="masthead-title">
           Sandbox <em>Daily</em>
         </h1>
