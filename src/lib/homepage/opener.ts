@@ -6,10 +6,10 @@ export const OPENER = {
   /** The masthead scene takes over from the illustrations, full screen. */
   sceneAtMs: 700,
   /** The scene starts drawing up into the masthead's own spot. */
-  settleAtMs: 1950,
-  settleMs: 750,
+  settleAtMs: 1700,
+  settleMs: 700,
   /** The curtain is removed; must outlast the settle. */
-  totalMs: 2700,
+  totalMs: 2400,
   /** Longest the opener waits for its pictures before starting anyway. */
   maxWaitMs: 600,
 } as const;
@@ -74,6 +74,12 @@ export const OPENER_PREPAINT_SCRIPT = [
 ].join("");
 
 /** Back to front: sky and planet, skyline, dunes, newspaper seller. */
+/**
+ * The flick pictures cover the screen, so on a tall phone they are drawn far
+ * wider than the screen is. Sized for that, short of the very largest file.
+ */
+export const FLICK_SIZES = "(max-aspect-ratio: 16/9) 70vh, 60vw";
+
 export const SCENE_LAYERS = ["sky", "city", "dunes", "seller"] as const;
 
 export interface OpenerFrame {
@@ -99,13 +105,13 @@ export const openerMarkup = (frames: readonly OpenerFrame[]): string => {
   const flick = delays
     .map((delay, i) => {
       const { src, srcSet } = frames[i];
-      const set = srcSet ? ` srcset="${attr(srcSet)}" sizes="60vw"` : "";
+      const set = srcSet ? ` srcset="${attr(srcSet)}" sizes="${FLICK_SIZES}"` : "";
       return `<img class="arrival-frame" alt="" src="${attr(src)}"${set} style="${FRAME};animation-delay:${delay}ms">`;
     })
     .join("");
   const planes = SCENE_LAYERS.map(
     (layer) =>
-      `<img class="masthead-scene-layer masthead-scene-layer--${layer}" alt="" src="/images/masthead/${layer}.webp" width="2000" height="500">`
+      `<img class="masthead-scene-layer masthead-scene-layer--${layer}" alt="" src="/images/masthead/${layer}-4k.webp" width="4096" height="1024">`
   ).join("");
   return [
     flick && `<div class="arrival-flick" style="${PAN}">${flick}</div>`,

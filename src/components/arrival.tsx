@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { getImageProps } from "next/image";
 import { getAllArticles } from "@/lib/articles";
 import { arrivalFrames } from "@/lib/homepage/arrival";
-import { openerBodyScript, openerMarkup } from "@/lib/homepage/opener";
+import { FLICK_SIZES, openerBodyScript, openerMarkup } from "@/lib/homepage/opener";
 
 // Inline, not in the stylesheet: if the stylesheet is late or stale the
 // curtain's pictures would otherwise render stacked on top of the page.
@@ -24,9 +24,7 @@ const CURTAIN: CSSProperties = { position: "fixed", inset: 0, zIndex: 1000 };
  */
 export function Arrival() {
   const frames = arrivalFrames(getAllArticles(), 9).map((src) => {
-    // Half the viewport on purpose: each frame is on screen for a fraction
-    // of a second behind a scrim, so sharpness is wasted.
-    const { props } = getImageProps({ src, alt: "", width: 960, height: 540, sizes: "60vw" });
+    const { props } = getImageProps({ src, alt: "", width: 1920, height: 1080, sizes: FLICK_SIZES });
     return { src: props.src, srcSet: props.srcSet };
   });
   const script = `<script>${openerBodyScript(openerMarkup(frames))}</script>`;

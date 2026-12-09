@@ -2134,10 +2134,10 @@ button.night-hero-index-row {
    match OPENER in lib/homepage/opener.ts (opener.test.ts checks them). */
 :root {
   --opener-scene-at: 700ms;
-  --opener-push: 1150ms;
+  --opener-push: 1000ms;
   --opener-push-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --opener-settle-at: 1950ms;
-  --opener-settle: 750ms;
+  --opener-settle-at: 1700ms;
+  --opener-settle: 700ms;
   --opener-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
   --opener-title-top: clamp(10px, 1.6vw, 22px);
 }
@@ -2267,10 +2267,10 @@ html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
   animation: arrival-earth var(--opener-push) var(--opener-push-ease) var(--opener-scene-at) both;
 }
 .arrival-scene .masthead-scene-layer--city {
-  --plane-y: 78%; --plane-s: 1.07; --plane-ms: 720ms; --plane-wait: 560ms; --plane-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --plane-y: 78%; --plane-s: 1.07; --plane-ms: 650ms; --plane-wait: 470ms; --plane-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 .arrival-scene :is(.masthead-scene-layer--dunes, .masthead-scene-layer--seller) {
-  --plane-y: 100%; --plane-s: 1.12; --plane-ms: 720ms; --plane-wait: 620ms; --plane-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --plane-y: 100%; --plane-s: 1.12; --plane-ms: 650ms; --plane-wait: 520ms; --plane-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 /* The nameplate rests exactly on the masthead's. It starts lower, and large:
    it pulls back with the Earth, on the same clock and curve, then travels up

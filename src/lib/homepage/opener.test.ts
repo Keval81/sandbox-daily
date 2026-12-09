@@ -130,7 +130,7 @@ test("the opener's markup carries each illustration with its own start time", ()
 
 test("the opener's markup always carries the four masthead planes and the nameplate", () => {
   const html = openerMarkup([]);
-  for (const layer of ["sky", "city", "dunes", "seller"]) assert.ok(html.includes(`/images/masthead/${layer}.webp`), layer);
+  for (const layer of ["sky", "city", "dunes", "seller"]) assert.ok(html.includes(`/images/masthead/${layer}-4k.webp`), layer);
   assert.ok(html.includes("arrival-title"));
   assert.ok(!html.includes("arrival-flick"));
 });
