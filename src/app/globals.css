@@ -2134,7 +2134,7 @@ button.night-hero-index-row {
    match OPENER in lib/homepage/opener.ts (opener.test.ts checks them). */
 :root {
   --opener-scene-at: 700ms;
-  --opener-settle-at: 1200ms;
+  --opener-settle-at: 1950ms;
   --opener-settle: 750ms;
   --opener-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
   --opener-title-top: clamp(10px, 1.6vw, 22px);
@@ -2237,16 +2237,16 @@ html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
 /* The scene is built in front of you, one plane after another: the planet
    rises, then the land comes up (skyline, then dunes, from wholly out of
    frame), and last of all the newspaper seller steps up onto the middle
-   dune as the scene is already drawing away. Each is still easing home when
-   the next starts, so it reads as one gathering move, not four. */
+   dune, just before the scene draws away. The beats are held apart (about
+   half a second each) so each arrival is seen on its own. */
 .arrival-scene .masthead-scene-layer {
   will-change: transform, opacity;
   animation: arrival-plane var(--plane-ms, 760ms) cubic-bezier(0.165, 0.84, 0.44, 1) calc(var(--opener-scene-at) + var(--plane-wait, 0ms)) both;
 }
 .arrival-scene .masthead-scene-layer--sky { --plane-y: 22%; --plane-s: 1.14; transform-origin: 50% 100%; }
-.arrival-scene .masthead-scene-layer--city { --plane-y: 70%; --plane-s: 1.04; --plane-wait: 170ms; }
-.arrival-scene .masthead-scene-layer--dunes { --plane-y: 100%; --plane-s: 1.02; --plane-wait: 250ms; }
-.arrival-scene .masthead-scene-layer--seller { --plane-y: 34%; --plane-s: 1; --plane-o: 0; --plane-wait: 560ms; --plane-ms: 560ms; }
+.arrival-scene .masthead-scene-layer--city { --plane-y: 70%; --plane-s: 1.04; --plane-wait: 450ms; }
+.arrival-scene .masthead-scene-layer--dunes { --plane-y: 100%; --plane-s: 1.02; --plane-wait: 560ms; }
+.arrival-scene .masthead-scene-layer--seller { --plane-y: 34%; --plane-s: 1; --plane-o: 0; --plane-wait: 1000ms; --plane-ms: 520ms; }
 /* The nameplate rests exactly on the masthead's and starts lower and larger. */
 .arrival-inner {
   position: absolute;

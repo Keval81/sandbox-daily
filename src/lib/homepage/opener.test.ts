@@ -5,8 +5,10 @@ import { OPENER, OPENER_PREPAINT_SCRIPT, SCENE, flickDelays, openerBodyScript, o
 
 const stylesheet = (): Promise<string> => readFile(new URL("../../app/globals.css", import.meta.url), "utf8");
 
-test("the whole opener runs two seconds or less", () => {
-  assert.ok(OPENER.totalMs <= 2000, `opener runs ${OPENER.totalMs}ms`);
+// The brief asked for two seconds. SanSan chose (9 Dec 2026) a staged build
+// of the scene over that cap; three seconds is the new ceiling.
+test("the whole opener runs three seconds or less", () => {
+  assert.ok(OPENER.totalMs <= 3000, `opener runs ${OPENER.totalMs}ms`);
 });
 
 test("the settle finishes before the opener is cleared away", () => {
