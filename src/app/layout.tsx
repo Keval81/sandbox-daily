@@ -66,10 +66,10 @@ export default function RootLayout({
         {/* Pre-paint arrival stamp: the front page's entrance curtain plays
             once per tab, only when the tab opens on the front page, and
             never under reduced motion. Stamped here so a repeat visit never
-            flashes the curtain. */}
+            flashes the curtain. `?opener` in the address replays it, for review. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement,k="sd-arrived";if(location.pathname!=="/"||sessionStorage.getItem(k)||matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.arrived="1"}sessionStorage.setItem(k,"1")}catch(e){document.documentElement.dataset.arrived="1"}`,
+            __html: `try{var d=document.documentElement,k="sd-arrived";if(location.pathname!=="/"||(sessionStorage.getItem(k)&&!/[?&]opener\\b/.test(location.search))||matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.arrived="1"}sessionStorage.setItem(k,"1")}catch(e){document.documentElement.dataset.arrived="1"}`,
           }}
         />
       </head>
