@@ -1,5 +1,6 @@
 import path from "node:path";
-import { dueXPosts, listXQueue, markXPost, composeXPost } from "../src/lib/social/x-queue";
+import { dueXPosts, listXQueue, markXPost, composeXPost, queuePublishedStory } from "../src/lib/social/x-queue";
+import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
 
 /**
  * The X post queue, from the command line. Whatever does the posting (a
@@ -7,6 +8,7 @@ import { dueXPosts, listXQueue, markXPost, composeXPost } from "../src/lib/socia
  *
  *   npm run social:x -- due                    posts ready to go, as JSON
  *   npm run social:x -- list                   everything, any state
+ *   npm run social:x -- add <vertical> <slug>  queue a story that is already published
  *   npm run social:x -- posted <slug> <postId> record a post that went out
  *   npm run social:x -- failed <slug> <reason> record one that did not
  */
@@ -28,6 +30,12 @@ async function main(): Promise<void> {
     process.stdout.write(`${JSON.stringify(await listXQueue(QUEUE), null, 2)}\n`);
     return;
   }
+  if (command === "add" && slug && rest[0]) {
+    const result = await queuePublishedStory(path.join(process.cwd(), "src/content"), QUEUE, slug, rest[0], PUBLIC_SITE_URL);
+    if (!result.queued) throw new Error(`not queued: ${result.reason}`);
+    process.stdout.write(`queued ${slug}/${rest[0]}\n`);
+    return;
+  }
   if (command === "posted" && slug && rest[0]) {
     await markXPost(QUEUE, slug, { status: "posted", postId: rest[0] });
     return;
@@ -36,7 +44,7 @@ async function main(): Promise<void> {
     await markXPost(QUEUE, slug, { status: "failed", error: rest.join(" ") });
     return;
   }
-  throw new Error(`usage: social-x due | list | posted <slug> <postId> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
+  throw new Error(`usage: social-x due | list | add <vertical> <slug> | posted <slug> <postId> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
 }
 
 main().catch((err: unknown) => {

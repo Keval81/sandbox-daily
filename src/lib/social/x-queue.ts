@@ -1,5 +1,6 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import matter from "gray-matter";
 import { X_CAPTION_LIMIT_WITH_LINK } from "./x-limits";
 
 export { X_CAPTION_LIMIT_WITH_LINK };
@@ -111,4 +112,29 @@ export async function markXPost(
       ? { ...entry, status: "posted", postId: outcome.postId, postedAt: now.toISOString(), error: undefined }
       : { ...entry, status: "failed", error: outcome.error }
   );
+}
+
+/**
+ * Queues a story that went out before the tick box existed, or without it
+ * ticked. Published stories only: a pending one has no page to link to.
+ */
+export async function queuePublishedStory(
+  contentRoot: string,
+  queueDir: string,
+  vertical: string,
+  slug: string,
+  siteUrl: string
+): Promise<EnqueueResult> {
+  const dir = path.join(contentRoot, vertical);
+  const names = await readdir(dir).catch(() => [] as string[]);
+  for (const name of names.filter((n) => n.endsWith(".md"))) {
+    const { data } = matter(await readFile(path.join(dir, name), "utf-8"));
+    if (data.slug !== slug && name.replace(/\.md$/, "") !== slug) continue;
+    if (data.status !== "published") {
+      return { queued: false, reason: `${vertical}/${slug} is ${String(data.status)}, not published` };
+    }
+    const caption = typeof data.social_post === "string" ? data.social_post : "";
+    return enqueueXPost(queueDir, { vertical, slug, caption, siteUrl });
+  }
+  return { queued: false, reason: `no story with slug ${slug} in ${dir}` };
 }

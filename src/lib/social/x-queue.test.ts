@@ -4,7 +4,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { X_CAPTION_LIMIT_WITH_LINK, composeXPost, enqueueXPost, listXQueue, markXPost, dueXPosts } from "./x-queue";
+import { X_CAPTION_LIMIT_WITH_LINK, composeXPost, enqueueXPost, listXQueue, markXPost, dueXPosts, queuePublishedStory } from "./x-queue";
 
 const queueDir = () => mkdtemp(path.join(tmpdir(), "sd-xqueue-"));
 const story = { vertical: "news", slug: "a-story", caption: "Something happened.", siteUrl: "https://sandboxdaily.online" };
@@ -105,4 +105,41 @@ test("the queue is one readable file per story", async () => {
   await enqueueXPost(dir, story);
   const raw = JSON.parse(await readFile(path.join(dir, "a-story.json"), "utf-8"));
   assert.equal(raw.slug, "a-story");
+});
+
+const contentWith = async (frontmatter: string) => {
+  const root = await mkdtemp(path.join(tmpdir(), "sd-xcontent-"));
+  const { mkdir, writeFile } = await import("node:fs/promises");
+  await mkdir(path.join(root, "news"), { recursive: true });
+  await writeFile(path.join(root, "news", "2026-12-08-a-story.md"), `---\nslug: a-story\n${frontmatter}---\n\nbody\n`, "utf-8");
+  return root;
+};
+
+test("a story that is already published can be queued by name", async () => {
+  const dir = await queueDir();
+  const content = await contentWith("status: published\nsocial_post: Already out.\n");
+
+  const result = await queuePublishedStory(content, dir, "news", "a-story", "https://sandboxdaily.online");
+
+  assert.deepEqual(result, { queued: true });
+  assert.equal((await listXQueue(dir))[0].caption, "Already out.");
+});
+
+test("a story still waiting for review cannot be queued by name", async () => {
+  const dir = await queueDir();
+  const content = await contentWith("status: pending\nsocial_post: Not yet.\n");
+
+  const result = await queuePublishedStory(content, dir, "news", "a-story", "https://sandboxdaily.online");
+
+  assert.deepEqual(result, { queued: false, reason: "news/a-story is pending, not published" });
+});
+
+test("queueing a story that does not exist says where it looked", async () => {
+  const dir = await queueDir();
+  const content = await contentWith("status: published\n");
+
+  const result = await queuePublishedStory(content, dir, "news", "ghost", "https://sandboxdaily.online");
+
+  assert.equal(result.queued, false);
+  assert.match((result as { reason: string }).reason, /no story with slug ghost in .*news/);
 });
