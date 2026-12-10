@@ -34,8 +34,12 @@ export function Nameplate({
     <header className="masthead">
       <div className="masthead-plate">
         <MastheadScene />
-        <h1 className="masthead-title">
-          Sandbox <em>Daily</em>
+        <h1 className="masthead-title" aria-label="Sandbox Daily">
+          <span aria-hidden>
+            Sandbo
+            {/* eslint-disable-next-line @next/next/no-img-element -- the opener draws the same file; they must share one cached copy */}
+            <span className="title-x-slot"><img className="title-x" src="/images/masthead/seller-x.webp" alt="" width={451} height={640} /></span> <em>Daily</em>
+          </span>
         </h1>
       </div>
 

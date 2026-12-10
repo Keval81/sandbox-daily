@@ -1,54 +1,49 @@
 /** One clock for the opener, shared by the component, its inline scripts and
  *  (as CSS variables) the stylesheet, so they can never drift apart. Ms. */
 export const OPENER = {
-  /** First illustration appears. */
+  /** First illustration appears, behind the nameplate. */
   flickAtMs: 60,
-  /** The masthead scene takes over from the illustrations, full screen. */
-  sceneAtMs: 700,
-  /** The scene starts drawing up into the masthead's own spot. */
-  settleAtMs: 1700,
-  settleMs: 700,
+  /** The seller throws the paper open and becomes the X: the first motion. */
+  openAtMs: 150,
+  openMs: 420,
+  /** "The planet," comes in under the nameplate. A pause. Then "fact-checked".
+   *  Another pause, both on screen, before anything else moves. */
+  planetAtMs: 600,
+  checkedAtMs: 1100,
+  lineMs: 250,
+  /** The illustrations start to fade, still flicking. */
+  sceneAtMs: 1850,
+  /** The nameplate starts pulling back to the masthead; the page rises in. */
+  settleAtMs: 1850,
+  settleMs: 600,
   /** The curtain is removed; must outlast the settle. */
-  totalMs: 2400,
+  totalMs: 2500,
   /** Longest the opener waits for its pictures before starting anyway. */
   maxWaitMs: 600,
 } as const;
 
-/** The masthead scene's height in CSS pixels: artwork plus the strip of sky
- *  above it. Mirrors --scene-art-h and --scene-sky-h in globals.css. */
-export const SCENE = {
-  art: { minPx: 190, vw: 25, maxPx: 420 },
-  sky: { minPx: 35, vw: 6, maxPx: 74 },
-} as const;
+/** The illustrations and the dark behind them take this share of the settle
+ *  to fade away. Mirrors the 0.7 in .arrival-flick (opener.test.ts checks). */
+export const FLICK_FADE_SHARE = 0.7;
 
-const clamp = (min: number, value: number, max: number): number => Math.min(max, Math.max(min, value));
+/** How long each illustration holds before the next replaces it. */
+export const FLICK_GAP_MS = 90;
 
-export const sceneHeight = (screenWidth: number): number =>
-  clamp(SCENE.art.minPx, (screenWidth * SCENE.art.vw) / 100, SCENE.art.maxPx) +
-  clamp(SCENE.sky.minPx, (screenWidth * SCENE.sky.vw) / 100, SCENE.sky.maxPx);
+/** The flicking runs from the first illustration until they have faded out. */
+const flickWindowMs = (): number => OPENER.settleAtMs + OPENER.settleMs * FLICK_FADE_SHARE - OPENER.flickAtMs;
 
-interface Size {
-  width: number;
-  height: number;
-}
+/** How many different illustrations it takes to flick the whole way without
+ *  showing any of them twice. */
+export const FRAMES_NEEDED = Math.ceil(flickWindowMs() / FLICK_GAP_MS);
 
-/** How much bigger than its resting masthead size the scene must start to
- *  cover the whole screen. */
-export const sceneScale = (screen: Size): number => Math.max(1, screen.height / sceneHeight(screen.width));
-
-const MIN_FRAME_MS = 60;
-
-/** When each illustration flicks on. Drops illustrations rather than showing
- *  any too briefly to register as a picture. */
+/** When each illustration flicks on. Each is shown once. With fewer than
+ *  FRAMES_NEEDED they are spread out to last the distance, never repeated. */
 export const flickDelays = (frameCount: number): number[] => {
-  const window = OPENER.sceneAtMs - OPENER.flickAtMs;
-  const count = Math.min(frameCount, Math.floor(window / MIN_FRAME_MS));
+  const count = Math.min(frameCount, FRAMES_NEEDED);
   if (count <= 0) return [];
-  const gap = Math.floor(window / count);
+  const gap = Math.max(FLICK_GAP_MS, Math.ceil(flickWindowMs() / count));
   return Array.from({ length: count }, (_, i) => OPENER.flickAtMs + i * gap);
 };
-
-const { art, sky } = SCENE;
 
 /** Pages that never open with the opener: the back office and the API. */
 const NO_OPENER = /^\/(admin|review|api)(\/|$)/;
@@ -57,30 +52,26 @@ const NO_OPENER = /^\/(admin|review|api)(\/|$)/;
  *  gets the opener: the first public page of a visit does, whichever page
  *  that is; a later page, the back office and reduced-motion visitors do not
  *  (`?opener` replays it, for review). Stamped here so a page that will not
- *  play it never flashes the curtain. It also tells the stylesheet how far
- *  to blow the scene up, from the screen size alone, so the motion never
- *  waits on (or jumps at) hydration. Same sum as sceneScale. */
+ *  play it never flashes the curtain. */
 export const OPENER_PREPAINT_SCRIPT = [
   "(function(){var d=document.documentElement;",
   'try{var k="sd-arrived";',
   "if(" + String(NO_OPENER) + ".test(location.pathname)",
   "||(sessionStorage.getItem(k)&&!/[?&]opener\\b/.test(location.search))",
   '||matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.arrived="1"}',
-  'sessionStorage.setItem(k,"1")}catch(e){d.dataset.arrived="1"}',
-  "var w=window.innerWidth,h=window.innerHeight,",
-  "c=function(a,v,b){return Math.min(b,Math.max(a,v))},",
-  "s=c(" + art.minPx + ",w*" + art.vw / 100 + "," + art.maxPx + ")+c(" + sky.minPx + ",w*" + sky.vw / 100 + "," + sky.maxPx + ");",
-  'd.style.setProperty("--sc-s",String(Math.max(1,h/s)))})()',
+  'sessionStorage.setItem(k,"1")}catch(e){d.dataset.arrived="1"}})()',
 ].join("");
 
-/** Back to front: sky and planet, skyline, dunes, newspaper seller. */
 /**
  * The flick pictures cover the screen, so on a tall phone they are drawn far
- * wider than the screen is. Sized for that, short of the very largest file.
+ * wider than the screen is. Each is up for under a tenth of a second and
+ * there are dozens, so they are fetched well under full size.
  */
-export const FLICK_SIZES = "(max-aspect-ratio: 16/9) 70vh, 60vw";
+export const FLICK_SIZES = "(max-aspect-ratio: 16/9) 50vh, 45vw";
 
-export const SCENE_LAYERS = ["sky", "city", "dunes", "seller"] as const;
+/** The masthead band, back to front: starry sky, dunes. The newspaper
+ *  seller is not a plane: he stands in the nameplate as its X. */
+export const SCENE_LAYERS = ["stars", "dunes"] as const;
 
 export interface OpenerFrame {
   src: string;
@@ -109,16 +100,11 @@ export const openerMarkup = (frames: readonly OpenerFrame[]): string => {
       return `<img class="arrival-frame" alt="" src="${attr(src)}"${set} style="${FRAME};animation-delay:${delay}ms">`;
     })
     .join("");
-  const planes = SCENE_LAYERS.map(
-    (layer) =>
-      `<img class="masthead-scene-layer masthead-scene-layer--${layer}" alt="" src="/images/masthead/${layer}-4k.webp" width="4096" height="1024">`
-  ).join("");
   return [
     flick && `<div class="arrival-flick" style="${PAN}">${flick}</div>`,
     `<div class="arrival-scrim" style="${FILL}"></div>`,
-    `<div class="arrival-scene"><div class="masthead-scene">${planes}</div></div>`,
-    `<div class="arrival-inner"><p class="arrival-title">Sandbox <em>Daily</em></p>`,
-    `<p class="arrival-line font-mono">The planet, fact-checked</p></div>`,
+    `<div class="arrival-inner"><p class="arrival-title">Sandbo<span class="title-x-slot"><img class="title-x title-x--shut" alt="" src="/images/masthead/seller-shut.webp" width="231" height="668"><img class="title-x" alt="" src="/images/masthead/seller-x.webp" width="451" height="640"></span> <em>Daily</em></p>`,
+    `<p class="arrival-line font-mono"><span class="arrival-line-part arrival-line-part--planet">The planet,</span> <span class="arrival-line-part arrival-line-part--checked">fact-checked</span></p></div>`,
   ]
     .filter(Boolean)
     .join("");

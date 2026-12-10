@@ -1159,6 +1159,33 @@ body:has(.night-hero) > main#main-content {
   color: var(--color-ink);
 }
 .masthead-title em { font-style: italic; color: var(--color-orange); }
+/* The newspaper seller stands in the nameplate as its X: feet on the
+   baseline, paper just clear of the cap line. Sized in em so he tracks the
+   type at every width, in the masthead and in the opener alike. */
+.title-x-slot {
+  position: relative;
+  display: inline-block;
+  margin: -0.3em 0.02em -0.06em 0;
+  vertical-align: -0.06em;
+  line-height: 0;
+}
+.title-x {
+  display: block;
+  width: auto;
+  height: 1.02em;
+  /* Brown suit on a night sky: lifted, and keylined in the nameplate's
+     cream so the crossed limbs read as a letter. */
+  filter: brightness(1.3) saturate(1.1) drop-shadow(0 0 1px #EDE4CD) drop-shadow(0 0 1px #EDE4CD) drop-shadow(0 2px 10px rgb(0 0 0 / 0.55));
+}
+/* The opener's other drawing of him: paper shut overhead, feet together.
+   Same scale, same feet, standing in the same slot. */
+.title-x--shut {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 1.065em;
+  translate: -50% 0;
+}
 
 /* Folio line — date · time · temp, printed directly under the nameplate
    between hairlines (the "under the main header" ask). */
@@ -2033,16 +2060,31 @@ button.night-hero-index-row {
   .plate-frame-expand { padding: 13px var(--space-4); }
 }
 
-/* Masthead scene: the masthead artwork in four planes (sky and planet,
-   skyline, dunes, newspaper seller). A strip of plain sky sits above the
-   artwork for the nameplate. Each plane is four times as wide as it is tall
-   and centred, so a phone sees the middle of it and a desktop the whole.
-   Shared by the masthead and the opener (components/masthead-scene.tsx). */
+/* Masthead scene: a thin band of night sky and dunes behind the nameplate.
+   The newspaper seller stands in the nameplate as its X, and the dunes are
+   placed so their highest crest comes up exactly under his feet: the scene
+   is only as tall as the nameplate plus the sand below that crest. Each
+   plane is four times as wide as it is tall. The title's size and top are
+   variables here because the sand is positioned from them; they mirror
+   .masthead-title's own font-size at both breakpoints. */
+:root {
+  --title-fs: clamp(2.8rem, 7.5vw, 5.5rem);
+  --title-top: clamp(10px, 1.6vw, 22px);
+}
+@media (max-width: 899px) {
+  :root { --title-fs: clamp(2rem, 10.4vw, 3.4rem); }
+}
 .masthead-scene {
   --scene-art-h: clamp(190px, 25vw, 420px);
-  --scene-sky-h: clamp(35px, 6vw, 74px);
+  /* The dunes are drawn larger than the sky: more sand under him, and width
+     to spare once they are slid sideways to put the crest under his feet. */
+  --scene-dune-h: calc(var(--scene-art-h) * 1.3);
+  /* Where his feet come down: one em under the title's top, less a hair so
+     they sink into the sand rather than hover on its outline. */
+  --scene-feet-y: calc(var(--title-top) + var(--title-fs) * 0.985);
   position: relative;
-  height: calc(var(--scene-art-h) + var(--scene-sky-h));
+  /* The crest is 78.1% of the way down the dunes artwork. */
+  height: calc(var(--scene-feet-y) + var(--scene-dune-h) * 0.219);
   overflow: hidden;
   background: #21211D;
 }
@@ -2055,18 +2097,22 @@ button.night-hero-index-row {
   height: var(--scene-art-h);
   translate: -50% 0;
 }
-/* The sky plane's top edge melts into the plain sky above it: the fade is
-   in the file's own alpha, so nothing has to be masked while it moves. Only
-   screens wider than the artwork need its ends softened. */
+/* The crest is 12.9% of the artwork's width right of its centre; the X is
+   0.523em right of the title's. Slide the sand so one is under the other. */
+.masthead-scene-layer--dunes {
+  width: calc(var(--scene-dune-h) * 4);
+  height: var(--scene-dune-h);
+  translate: calc(-50% - var(--scene-dune-h) * 0.5156 + var(--title-fs) * 0.523) 0;
+}
 @media (min-width: 1681px) {
   .masthead-scene-layer { mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
 }
 /* Fly-bys: a satellite crosses every 47s, a saucer every 3 minutes or so.
-   Tiny, dim, constant speed (so linear), and behind the skyline. Not in the
-   opener's copy of the scene, and not at all under reduced motion. */
+   Tiny, dim, constant speed (so linear), behind the dunes and the nameplate.
+   Not at all under reduced motion. */
 .masthead-flyby {
   position: absolute;
-  top: calc(var(--scene-sky-h) + var(--scene-art-h) * 0.3);
+  top: calc(var(--scene-feet-y) * 0.55);
   left: -24px;
   opacity: 0;
   will-change: translate;
@@ -2078,17 +2124,16 @@ button.night-hero-index-row {
   animation: flyby-satellite 47s linear 9s infinite;
 }
 .masthead-flyby--saucer {
-  top: calc(var(--scene-sky-h) * 0.7 + var(--scene-art-h) * 0.12);
+  top: calc(var(--scene-feet-y) * 0.3);
   width: clamp(11px, 1.2vw, 18px);
   height: auto;
   animation: flyby-saucer 173s linear 64s infinite;
 }
-.arrival-scene .masthead-flyby { display: none; }
 @keyframes flyby-satellite {
   0% { translate: 0 0; opacity: 0; }
   1.5%, 36% { opacity: 0.55; }
-  38% { translate: calc(100vw + 48px) calc(var(--scene-art-h) * -0.22); opacity: 0; }
-  100% { translate: calc(100vw + 48px) calc(var(--scene-art-h) * -0.22); opacity: 0; }
+  38% { translate: calc(100vw + 48px) calc(var(--scene-feet-y) * -0.3); opacity: 0; }
+  100% { translate: calc(100vw + 48px) calc(var(--scene-feet-y) * -0.3); opacity: 0; }
 }
 @keyframes flyby-saucer {
   0% { translate: calc(100vw + 48px) 0; opacity: 0; }
@@ -2110,7 +2155,7 @@ button.night-hero-index-row {
 .masthead:has(.masthead-scene) { padding-top: 0; }
 .masthead-plate:has(.masthead-scene) .masthead-title {
   position: absolute;
-  top: clamp(10px, 1.6vw, 22px);
+  top: var(--title-top);
   left: 0;
   right: 0;
   /* Shrink-wrapped and centred, so the opener's nameplate has an exact box to land on. */
@@ -2121,27 +2166,31 @@ button.night-hero-index-row {
   text-shadow: 0 2px 18px rgb(0 0 0 / 0.7);
 }
 
-/* Arrival: the front page's opener. See components/arrival.tsx.
-   Illustrations flick past under one camera move behind the nameplate. The
-   masthead scene then takes the whole screen, its planes rising at their own
-   speeds, and draws up into the masthead's exact spot, where the identical
-   scene is already printed, uncovering the page as it goes; the nameplate
-   travels with it. Nothing fades out.
+/* Arrival: the opener. See components/arrival.tsx.
+   It opens on the nameplate, large in the middle of the screen, with the
+   seller throwing his paper open to become its X. "The planet," fades in
+   beneath, then "fact-checked". Illustrations flick past behind all of it, a new one every time, without a pause.
+   Then the dark thins, the nameplate pulls back and docks on the masthead's
+   own, the page rises in beneath, and the dunes come up to meet his feet.
    Built to stay smooth: every moving part animates only transform, scale,
    translate or opacity; every position comes from the screen size, never
    from a measurement; and nothing starts until the pictures are decoded
    (html[data-opener], set by the component's inline script). The times must
    match OPENER in lib/homepage/opener.ts (opener.test.ts checks them). */
 :root {
-  --opener-scene-at: 700ms;
-  --opener-push: 1000ms;
-  --opener-camera: 1300ms;
-  --opener-camera-ease: cubic-bezier(0.33, 0, 0.1, 1);
-  --opener-push-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --opener-settle-at: 1700ms;
-  --opener-settle: 700ms;
+  --opener-open-at: 150ms;
+  --opener-open: 420ms;
+  --opener-planet-at: 600ms;
+  --opener-checked-at: 1100ms;
+  --opener-line: 250ms;
+  --opener-scene-at: 1850ms;
+  --opener-settle-at: 1850ms;
+  --opener-settle: 600ms;
   --opener-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
-  --opener-title-top: clamp(10px, 1.6vw, 22px);
+  --opener-title-zoom: 1.3;
+}
+@media (max-width: 899px) {
+  :root { --opener-title-zoom: 1.08; }
 }
 .arrival {
   position: fixed;
@@ -2154,53 +2203,43 @@ button.night-hero-index-row {
 html[data-arrived] .arrival { display: none !important; }
 html:not([data-opener]) .arrival,
 html:not([data-opener]) .arrival::before,
-html:not([data-opener]) .arrival *,
-html:not([data-opener]) .arrival *::after { animation-play-state: paused !important; }
+html:not([data-opener]) .arrival * { animation-play-state: paused !important; }
 /* The page's own nameplate stays out of sight until the opener's lands on it. */
 html:not([data-arrived]) .masthead-title { visibility: hidden; }
-/* The dark behind the illustrations. Dropped once the scene covers the screen. */
-.arrival-flick,
-.arrival-scrim { animation: arrival-out 1ms steps(1) calc(var(--opener-scene-at) + 200ms) forwards; }
+/* The illustrations and their scrim thin out with the dark behind them,
+   still flicking as they go. */
 .arrival-flick {
   position: absolute;
   inset: 0 -9%;
   background: #14110F;
-  will-change: transform;
+  will-change: transform, opacity;
   animation:
-    arrival-pan 1060ms cubic-bezier(0.3, 0.3, 0.5, 1) both,
-    arrival-out 1ms steps(1) calc(var(--opener-scene-at) + 200ms) forwards;
+    arrival-pan 2500ms linear both,
+    arrival-out calc(var(--opener-settle) * 0.7) cubic-bezier(0.4, 0, 0.6, 1) var(--opener-settle-at) forwards;
 }
-.arrival::after {
-  content: "";
+.arrival-scrim {
   position: absolute;
   inset: 0;
-  z-index: 3;
-  pointer-events: none;
   background:
-    linear-gradient(#000, #000) top / 100% 9dvh no-repeat,
-    linear-gradient(#000, #000) bottom / 100% 9dvh no-repeat;
-  scale: 1 1.36;
-  will-change: scale;
-  animation: arrival-bars calc(var(--opener-settle-at) + var(--opener-settle) - var(--opener-scene-at)) cubic-bezier(0.45, 0, 0.2, 1) var(--opener-scene-at) both;
+    radial-gradient(ellipse at center, rgb(20 17 15 / 0.74) 0%, rgb(20 17 15 / 0.42) 58%, rgb(20 17 15 / 0.72) 100%);
+  animation: arrival-out calc(var(--opener-settle) * 0.7) cubic-bezier(0.4, 0, 0.6, 1) var(--opener-settle-at) forwards;
 }
-html:not([data-opener]) .arrival::after { animation-play-state: paused; }
 .arrival::before {
   content: "";
   position: absolute;
   inset: 0;
   background: #14110F;
-  /* The page is not uncovered cold: as the scene lifts off it, the dark it
-     leaves behind thins out, so the page comes up like a room at dawn. */
+  /* The page is not uncovered cold: the dark thins out, so the page comes
+     up like a room at dawn. */
   animation: arrival-out calc(var(--opener-settle) * 0.85) cubic-bezier(0.4, 0, 0.6, 1) var(--opener-settle-at) forwards;
 }
-/* The page is the nearest plane of all. Its blocks ride up behind the scene
-   on the same clock and curve, the lower ones from further away, and all
-   land with it: one move from full-screen artwork to front page. Transform
-   only, backwards fill only, so a page that never runs this is in place. */
+/* The page's blocks ride up on the same clock and curve, the lower ones
+   from further away. Transform only, backwards fill only, so a page that
+   never runs this is in place. */
 html:not([data-arrived]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body) {
   animation: arrival-page var(--opener-settle) var(--opener-ease) var(--opener-settle-at) backwards;
 }
-html:not([data-arrived]):not([data-opener]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body) {
+html:not([data-arrived]):not([data-opener]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body, .masthead-scene-layer--dunes) {
   animation-play-state: paused;
 }
 html:not([data-arrived]) .folio-row { --page-rise: 28px; }
@@ -2208,6 +2247,10 @@ html:not([data-arrived]) .masthead-rail { --page-rise: 44px; }
 html:not([data-arrived]) .breaking-ticker--front { --page-rise: 62px; }
 html:not([data-arrived]) .markets-ticker { --page-rise: 82px; }
 html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
+/* The sand comes up from under the band to meet his feet as he lands. */
+html:not([data-arrived]) .masthead .masthead-scene-layer--dunes {
+  animation: arrival-dune var(--opener-settle) cubic-bezier(0.165, 0.84, 0.44, 1) var(--opener-settle-at) backwards;
+}
 .arrival-frame {
   position: absolute;
   inset: 0;
@@ -2215,88 +2258,29 @@ html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
   height: 100%;
   object-fit: cover;
   opacity: 0;
+  /* Each picture comes up once, over the one before, at the time its markup
+     gives it. There are enough to keep coming until they have faded out. */
   animation: arrival-in 1ms steps(1) forwards;
 }
-.arrival-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at center, rgb(20 17 15 / 0.74) 0%, rgb(20 17 15 / 0.42) 58%, rgb(20 17 15 / 0.72) 100%);
-}
-/* Laid out exactly where the masthead's scene sits, then blown up from its
-   top edge to cover the screen (--sc-s, set before first paint by the head
-   script). The settle is nothing but the blow-up undone. */
-.arrival-scene {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  transform-origin: 50% 0;
-  scale: var(--sc-s, 3);
-  opacity: 0;
-  will-change: scale, opacity;
-  animation:
-    arrival-in 180ms ease-out var(--opener-scene-at) forwards,
-    arrival-settle var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
-}
-/* A line of first light along the scene's lower edge while it travels. */
-.arrival-scene::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: var(--color-orange);
-  box-shadow: 0 0 22px 3px color-mix(in srgb, var(--color-orange) 60%, transparent);
-  opacity: 0;
-  animation: arrival-glow var(--opener-settle) linear var(--opener-settle-at);
-}
-/* The scene is built as one camera move, shot like film. Widescreen bars
-   close in, and the camera pushes in on the Earth: it comes up from small
-   and low toward you, the nameplate growing with it, quick at first and
-   then a long glide to rest. As the push eases off, the land comes up into the
-   foreground from out of frame, slightly oversized and settling to its true
-   size, the way a shot racks into place: skyline a touch behind, dunes in
-   front, and the newspaper seller riding on the dunes as part of them (his
-   plane takes the dunes' exact motion, so he never leaves the ground). */
-.arrival-scene .masthead-scene-layer {
-  transform-origin: 50% 100%;
-  will-change: transform;
-  animation: arrival-plane var(--plane-ms) var(--plane-ease) calc(var(--opener-scene-at) + var(--plane-wait, 0ms)) both;
-}
-.arrival-scene .masthead-scene-layer--sky {
-  animation: arrival-earth var(--opener-push) var(--opener-push-ease) var(--opener-scene-at) both;
-}
-.arrival-scene .masthead-scene-layer--city {
-  --plane-y: 78%; --plane-s: 1.07; --plane-ms: 650ms; --plane-wait: 470ms; --plane-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-.arrival-scene :is(.masthead-scene-layer--dunes, .masthead-scene-layer--seller) {
-  --plane-y: 100%; --plane-s: 1.12; --plane-ms: 650ms; --plane-wait: 520ms; --plane-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-/* The nameplate rests exactly on the masthead's. It starts lower, and large:
-   it pulls back with the Earth, on the same clock and curve, then travels up
-   with the scene. Two animations on two properties, so neither fights. */
+/* The nameplate rests exactly on the masthead's. It starts in the middle of
+   the screen, larger, and pulls back to its place. */
 .arrival-inner {
   position: absolute;
-  top: var(--opener-title-top);
+  top: var(--title-top);
   left: 0;
   right: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   transform-origin: 50% 50%;
-  will-change: translate, scale, rotate;
-  animation:
-    arrival-title-pull var(--opener-push) var(--opener-push-ease) var(--opener-scene-at) backwards,
-    arrival-title-roll var(--opener-camera) var(--opener-camera-ease) var(--opener-scene-at) backwards,
-    arrival-dock var(--opener-settle) var(--opener-ease) var(--opener-settle-at) backwards;
+  will-change: translate, scale;
+  animation: arrival-dock var(--opener-settle) var(--opener-ease) var(--opener-settle-at) backwards;
 }
 .arrival-title {
   font-family: var(--font-family-display);
   font-weight: 900;
   /* Same size, leading and tracking as .masthead-title at every width. */
-  font-size: clamp(2.8rem, 7.5vw, 5.5rem);
+  font-size: var(--title-fs);
   white-space: nowrap;
   line-height: 0.95;
   letter-spacing: -0.015em;
@@ -2304,37 +2288,46 @@ html:not([data-arrived]) .night-hero-body { --page-rise: 120px; }
   text-shadow: 0 2px 18px rgb(0 0 0 / 0.7);
   animation: arrival-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-@media (max-width: 899px) {
-  .arrival-title { font-size: clamp(2rem, 10.4vw, 3.4rem); }
-}
 .arrival-title em { font-style: italic; color: var(--color-orange); }
+/* The seller starts with the paper shut overhead. First thing, he dips and
+   the open-armed drawing springs out of the shut one from his feet: two
+   frames, and the nameplate has its X. */
+.arrival-title { --x-at: var(--opener-open-at); }
+.arrival-title .title-x {
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+.arrival-title .title-x--shut {
+  animation: arrival-shut 110ms ease-in var(--x-at) forwards;
+}
+.arrival-title .title-x:not(.title-x--shut) {
+  animation: arrival-open calc(var(--opener-open) - 80ms) cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--x-at) + 80ms) backwards;
+}
 .arrival-line {
   position: absolute;
-  top: calc(100% + 14px);
-  font-size: 12px;
-  letter-spacing: var(--tracking-mono-wide);
+  top: calc(100% + clamp(12px, 1.6vw, 20px));
+  font-size: clamp(12px, 1.7vw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: color-mix(in srgb, #EDE4CD 85%, transparent);
-  text-shadow: 0 1px 10px rgb(0 0 0 / 0.8);
-  animation:
-    arrival-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both,
-    arrival-out 220ms ease-out calc(var(--opener-settle-at) - 160ms) forwards;
+  color: #fff;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.9), 0 0 2px rgb(0 0 0 / 0.8);
+  animation: arrival-out 220ms ease-out var(--opener-settle-at) forwards;
 }
-/* Any page but the front page has no masthead to settle into, so there the
-   scene lifts clean off the top of the screen, the nameplate going with it
-   at the same speed, and the page rises in behind as one piece. */
-html:not(:has(.masthead .masthead-scene)) .arrival-scene {
-  animation:
-    arrival-in 180ms ease-out var(--opener-scene-at) forwards,
-    arrival-lift var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
+/* The line arrives in two beats, each held: the claim, then the promise. */
+.arrival-line-part {
+  display: inline-block;
+  animation: arrival-rise var(--opener-line) cubic-bezier(0.16, 1, 0.3, 1) var(--opener-planet-at) both;
 }
+.arrival-line-part--checked { animation-delay: var(--opener-checked-at); }
+/* Any page but the front page has no masthead to land on, so there the
+   nameplate lifts off the top of the screen and the page rises in as one
+   piece. */
 html:not(:has(.masthead .masthead-scene)) .arrival-inner {
-  translate: 0 calc(42dvh - var(--opener-title-top));
-  animation:
-    arrival-title-pull var(--opener-push) var(--opener-push-ease) var(--opener-scene-at) backwards,
-    arrival-title-roll var(--opener-camera) var(--opener-camera-ease) var(--opener-scene-at) backwards,
-    arrival-leave var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
+  translate: 0 calc(42dvh - var(--title-top));
+  scale: var(--opener-title-zoom);
+  animation: arrival-leave var(--opener-settle) var(--opener-ease) var(--opener-settle-at) forwards;
 }
 html:not([data-arrived]):not(:has(.masthead .masthead-scene)) main#main-content {
   --page-rise: 110px;
@@ -2343,60 +2336,40 @@ html:not([data-arrived]):not(:has(.masthead .masthead-scene)) main#main-content 
 html:not([data-arrived]):not([data-opener]):not(:has(.masthead .masthead-scene)) main#main-content {
   animation-play-state: paused;
 }
-@keyframes arrival-lift { to { translate: 0 calc(-100dvh - 60px); } }
-@keyframes arrival-leave { to { translate: 0 calc(-58dvh - 60px - var(--opener-title-top)); } }
+@keyframes arrival-leave { to { translate: 0 calc(-58dvh - 60px - var(--title-top)); } }
 @keyframes arrival-in { to { opacity: 1; } }
 @keyframes arrival-out { to { opacity: 0; } }
+/* The camera never sits still: one slow, wide sweep over the pictures, a
+   little over half a loop, flat on, no tilt, easing back as it goes. Even
+   steps round the arc, played linearly, so it reads as one smooth pass.
+   Oversized throughout so the slide never shows a picture's edge. */
 @keyframes arrival-pan {
-  from { transform: translate3d(7%, 0, 0) scale(1.07); }
-  to { transform: translate3d(-7%, 0, 0) scale(1); }
+  0.00% { transform: translate3d(-14.26%, 4.72%, 0) scale(1.450); }
+  8.33% { transform: translate3d(-15.56%, 1.60%, 0) scale(1.442); }
+  16.67% { transform: translate3d(-15.31%, -1.58%, 0) scale(1.433); }
+  25.00% { transform: translate3d(-13.59%, -4.50%, 0) scale(1.425); }
+  33.33% { transform: translate3d(-10.61%, -6.89%, 0) scale(1.417); }
+  41.67% { transform: translate3d(-6.70%, -8.54%, 0) scale(1.408); }
+  50.00% { transform: translate3d(-2.27%, -9.31%, 0) scale(1.400); }
+  58.33% { transform: translate3d(2.23%, -9.15%, 0) scale(1.392); }
+  66.67% { transform: translate3d(6.36%, -8.11%, 0) scale(1.383); }
+  75.00% { transform: translate3d(9.72%, -6.32%, 0) scale(1.375); }
+  83.33% { transform: translate3d(12.03%, -3.98%, 0) scale(1.367); }
+  91.67% { transform: translate3d(13.09%, -1.35%, 0) scale(1.358); }
+  100.00% { transform: translate3d(12.84%, 1.32%, 0) scale(1.350); }
 }
-@keyframes arrival-rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes arrival-settle { to { scale: 1; } }
-@keyframes arrival-glow { 20%, 70% { opacity: 1; } }
+@keyframes arrival-rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes arrival-page { from { transform: translateY(var(--page-rise, 40px)); } }
-@keyframes arrival-plane { from { transform: translateY(var(--plane-y)) scale(var(--plane-s)); } }
-@keyframes arrival-title-pull { from { scale: 0.86; } }
-/* The camera pushes in: the Earth starts small and low, a touch off-centre,
-   and comes up toward you, fast at first and then a long glide to rest. */
-@keyframes arrival-earth { from { transform: translate(3%, 16%) scale(0.56); } }
-/* The camera angle. The shot starts low and canted, looking up at the Earth
-   from one side with the horizon off level, and cranes round to square-on as
-   the scene builds. Hinged on the bottom edge so the ground stays put, and
-   oversized at the start so the tilt never shows the artwork's edge. */
-.arrival-scene .masthead-scene {
-  overflow: visible;
-  transform-origin: 50% 100%;
-  will-change: transform;
-  animation: arrival-camera var(--opener-camera) var(--opener-camera-ease) var(--opener-scene-at) both;
+@keyframes arrival-dune { from { transform: translateY(24%); } }
+@keyframes arrival-shut { to { opacity: 0; transform: scaleY(0.93); } }
+@keyframes arrival-open { from { opacity: 0; transform: scaleX(0.45) scaleY(1.04); } }
+@keyframes arrival-dock {
+  from { translate: 0 calc(42dvh - var(--title-top)); scale: var(--opener-title-zoom); }
 }
-/* Tilted back, the scene's top edge would cut a hard diagonal across the
-   screen. More of the same night sky above it, so there is no edge to see. */
-.arrival-scene .masthead-scene::before {
-  content: "";
-  position: absolute;
-  left: -60%;
-  right: -60%;
-  bottom: calc(100% - 1px);
-  height: 70%;
-  background: inherit;
-}
-@keyframes arrival-camera {
-  from { transform: perspective(420px) translateY(5%) rotateX(15deg) rotateY(-15deg) rotateZ(-2.6deg) scale(1.1); }
-  to { transform: perspective(420px) translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
-}
-@keyframes arrival-title-roll { from { rotate: -2.6deg; } }
-/* Widescreen bars close in as the shot starts and open as it draws away. */
-@keyframes arrival-bars {
-  0% { scale: 1 1.36; }
-  16%, 62% { scale: 1 1; }
-  100% { scale: 1 1.36; }
-}
-@keyframes arrival-dock { from { translate: 0 calc(42dvh - var(--opener-title-top)); } }
 @media (prefers-reduced-motion: reduce) {
   .arrival { display: none !important; }
   html:not([data-arrived]) .masthead-title { visibility: visible; }
-  html:not([data-arrived]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body, main#main-content) { animation: none; }
+  html:not([data-arrived]) :is(.folio-row, .masthead-rail, .breaking-ticker--front, .markets-ticker, .night-hero-body, main#main-content, .masthead-scene-layer--dunes) { animation: none; }
 }
 
 /* Phone front page: the globe is a round cut-out in the top corner and the

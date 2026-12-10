@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { OPENER, OPENER_PREPAINT_SCRIPT, SCENE, flickDelays, openerBodyScript, openerMarkup, sceneHeight, sceneScale } from "./opener";
+import { FLICK_FADE_SHARE, FLICK_GAP_MS, FRAMES_NEEDED, OPENER, OPENER_PREPAINT_SCRIPT, flickDelays, openerBodyScript, openerMarkup } from "./opener";
 
 const stylesheet = (): Promise<string> => readFile(new URL("../../app/globals.css", import.meta.url), "utf8");
 
@@ -15,9 +15,37 @@ test("the settle finishes before the opener is cleared away", () => {
   assert.ok(OPENER.settleAtMs + OPENER.settleMs <= OPENER.totalMs);
 });
 
-test("the masthead scene arrives only after the last illustration has flicked past", () => {
-  const delays = flickDelays(12);
-  assert.ok(delays[delays.length - 1] < OPENER.sceneAtMs);
+test("with enough illustrations a new one flashes up right until they have faded out", () => {
+  const delays = flickDelays(FRAMES_NEEDED + 20);
+  const fadedAt = OPENER.settleAtMs + OPENER.settleMs * FLICK_FADE_SHARE;
+  assert.equal(delays.length, FRAMES_NEEDED);
+  assert.equal(delays[1] - delays[0], FLICK_GAP_MS);
+  assert.ok(delays[delays.length - 1] + FLICK_GAP_MS >= fadedAt);
+});
+
+test("with few illustrations they are spread to last the distance, not repeated", () => {
+  const delays = flickDelays(5);
+  const fadedAt = OPENER.settleAtMs + OPENER.settleMs * FLICK_FADE_SHARE;
+  assert.equal(delays.length, 5);
+  assert.ok(delays[4] + (delays[1] - delays[0]) >= fadedAt);
+});
+
+test("no illustration is shown twice", () => {
+  const frames = Array.from({ length: FRAMES_NEEDED }, (_, i) => ({ src: `/f${i}.webp` }));
+  const html = openerMarkup(frames);
+  for (const { src } of frames) assert.equal(html.split(`src="${src}"`).length - 1, 1, src);
+  assert.ok(!html.includes("infinite") && !html.includes("arrival-cycle"));
+});
+
+test("the tagline gets two beats: each half is held alone before the next thing moves", () => {
+  assert.ok(OPENER.checkedAtMs - (OPENER.planetAtMs + OPENER.lineMs) >= 250, "pause after The planet");
+  assert.ok(OPENER.settleAtMs - (OPENER.checkedAtMs + OPENER.lineMs) >= 500, "pause after fact-checked");
+});
+
+test("the beats come in order: paper opens, the planet, fact-checked, then the page", () => {
+  assert.ok(OPENER.openAtMs + OPENER.openMs <= OPENER.planetAtMs);
+  assert.ok(OPENER.planetAtMs + OPENER.lineMs <= OPENER.checkedAtMs);
+  assert.ok(OPENER.checkedAtMs + OPENER.lineMs <= OPENER.settleAtMs);
 });
 
 test("illustrations flick past in order, evenly spaced", () => {
@@ -27,23 +55,8 @@ test("illustrations flick past in order, evenly spaced", () => {
   assert.ok(gaps.every((g) => g === gaps[0] && g > 0));
 });
 
-test("drops illustrations rather than flashing any for under 60ms", () => {
-  const delays = flickDelays(40);
-  assert.ok(delays.length < 40);
-  assert.ok(delays[1] - delays[0] >= 60);
-});
-
 test("flicks nothing when there are no illustrations", () => {
   assert.deepEqual(flickDelays(0), []);
-});
-
-test("the scene starts big enough to cover a tall phone screen", () => {
-  const screen = { width: 390, height: 844 };
-  assert.ok(sceneHeight(screen.width) * sceneScale(screen) >= screen.height);
-});
-
-test("the scene never starts smaller than its resting size", () => {
-  assert.equal(sceneScale({ width: 1440, height: 300 }), 1);
 });
 
 test("the stylesheet runs on the same clock as the component", async () => {
@@ -52,13 +65,12 @@ test("the stylesheet runs on the same clock as the component", async () => {
   assert.equal(ms("scene-at"), OPENER.sceneAtMs);
   assert.equal(ms("settle-at"), OPENER.settleAtMs);
   assert.equal(ms("settle"), OPENER.settleMs);
-});
-
-test("the stylesheet sizes the scene exactly as the scale sum assumes", async () => {
-  const css = await stylesheet();
-  const { art, sky } = SCENE;
-  assert.ok(css.includes(`--scene-art-h: clamp(${art.minPx}px, ${art.vw}vw, ${art.maxPx}px);`));
-  assert.ok(css.includes(`--scene-sky-h: clamp(${sky.minPx}px, ${sky.vw}vw, ${sky.maxPx}px);`));
+  assert.equal(ms("open-at"), OPENER.openAtMs);
+  assert.equal(ms("open"), OPENER.openMs);
+  assert.equal(ms("planet-at"), OPENER.planetAtMs);
+  assert.equal(ms("checked-at"), OPENER.checkedAtMs);
+  assert.equal(ms("line"), OPENER.lineMs);
+  assert.ok(css.includes(`calc(var(--opener-settle) * ${FLICK_FADE_SHARE})`));
 });
 
 interface Visit {
@@ -70,11 +82,10 @@ interface Visit {
   height?: number;
 }
 
-const runPrePaint = (visit: Visit = {}): { arrived: boolean; scale: number; stored: boolean } => {
+const runPrePaint = (visit: Visit = {}): { arrived: boolean; stored: boolean } => {
   const dataset: Record<string, string> = {};
-  let scale = "";
   const store: Record<string, string> = visit.seenBefore ? { "sd-arrived": "1" } : {};
-  const document = { documentElement: { dataset, style: { setProperty: (_: string, v: string) => (scale = v) } } };
+  const document = { documentElement: { dataset } };
   const window = { innerWidth: visit.width ?? 375, innerHeight: visit.height ?? 812 };
   const location = { pathname: visit.path ?? "/", search: visit.search ?? "" };
   const sessionStorage = { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => (store[k] = v) };
@@ -82,7 +93,7 @@ const runPrePaint = (visit: Visit = {}): { arrived: boolean; scale: number; stor
   new Function("window", "document", "location", "sessionStorage", "matchMedia", OPENER_PREPAINT_SCRIPT)(
     window, document, location, sessionStorage, matchMedia
   );
-  return { arrived: dataset.arrived === "1", scale: Number(scale), stored: store["sd-arrived"] === "1" };
+  return { arrived: dataset.arrived === "1", stored: store["sd-arrived"] === "1" };
 };
 
 test("a first visit gets the opener on whichever page it lands on", () => {
@@ -115,12 +126,6 @@ test("?opener in the address replays it on a repeat visit", () => {
   assert.equal(runPrePaint({ path: "/news", search: "?opener", seenBefore: true }).arrived, false);
 });
 
-test("the pre-paint script works out the same scale as the tested sum", () => {
-  for (const [width, height] of [[375, 812], [1024, 768], [1440, 900], [2560, 1300]]) {
-    assert.equal(runPrePaint({ width, height }).scale, sceneScale({ width, height }));
-  }
-});
-
 test("the opener's markup carries each illustration with its own start time", () => {
   const html = openerMarkup([{ src: "/a.webp", srcSet: "/a.webp 1x" }, { src: "/b.webp" }]);
   const delays = flickDelays(2);
@@ -128,10 +133,11 @@ test("the opener's markup carries each illustration with its own start time", ()
   assert.ok(html.includes(`animation-delay:${delays[0]}ms`) && html.includes(`animation-delay:${delays[1]}ms`));
 });
 
-test("the opener's markup always carries the four masthead planes and the nameplate", () => {
+test("the opener's markup always carries the nameplate, with the seller as its X", () => {
   const html = openerMarkup([]);
-  for (const layer of ["sky", "city", "dunes", "seller"]) assert.ok(html.includes(`/images/masthead/${layer}-4k.webp`), layer);
   assert.ok(html.includes("arrival-title"));
+  assert.ok(html.includes(`class="title-x"`) && html.includes("/images/masthead/seller-x.webp"));
+  assert.ok(html.includes("/images/masthead/seller-shut.webp"), "the paper-shut pose he opens from");
   assert.ok(!html.includes("arrival-flick"));
 });
 
