@@ -10,6 +10,8 @@ export interface XQueueEntry {
   slug: string;
   url: string;
   caption: string;
+  /** Site path of the illustration, for queues that post a picture (YouTube). */
+  image?: string;
   status: "pending" | "posted" | "failed";
   queuedAt: string;
   postedAt?: string;
@@ -44,7 +46,7 @@ const writeEntry = (dir: string, entry: XQueueEntry): Promise<void> =>
  */
 export async function enqueueXPost(
   dir: string,
-  story: { vertical: string; slug: string; caption: string; siteUrl: string },
+  story: { vertical: string; slug: string; caption: string; siteUrl: string; image?: string },
   now: Date = new Date()
 ): Promise<EnqueueResult> {
   const caption = story.caption.trim();
@@ -66,10 +68,21 @@ export async function enqueueXPost(
     slug: story.slug,
     url: `${story.siteUrl.replace(/\/+$/, "")}/${story.vertical}/${story.slug}`,
     caption,
+    ...(story.image ? { image: story.image } : {}),
     status: "pending",
     queuedAt: now.toISOString(),
   });
   return { queued: true };
+}
+
+/** A still-image post is nothing without its picture, so no image means no entry. */
+export function enqueueYouTubeStill(
+  dir: string,
+  story: { vertical: string; slug: string; caption: string; siteUrl: string; image?: string },
+  now?: Date
+): Promise<EnqueueResult> {
+  if (!story.image) return Promise.resolve({ queued: false, reason: "no illustration" });
+  return enqueueXPost(dir, story, now);
 }
 
 /** Every entry, oldest first. */
@@ -123,7 +136,8 @@ export async function queuePublishedStory(
   queueDir: string,
   vertical: string,
   slug: string,
-  siteUrl: string
+  siteUrl: string,
+  enqueue: typeof enqueueXPost = enqueueXPost
 ): Promise<EnqueueResult> {
   const dir = path.join(contentRoot, vertical);
   const names = await readdir(dir).catch(() => [] as string[]);
@@ -134,7 +148,8 @@ export async function queuePublishedStory(
       return { queued: false, reason: `${vertical}/${slug} is ${String(data.status)}, not published` };
     }
     const caption = typeof data.social_post === "string" ? data.social_post : "";
-    return enqueueXPost(queueDir, { vertical, slug, caption, siteUrl });
+    const image = typeof data.hero_image === "string" ? data.hero_image : undefined;
+    return enqueue(queueDir, { vertical, slug, caption, siteUrl, image });
   }
   return { queued: false, reason: `no story with slug ${slug} in ${dir}` };
 }

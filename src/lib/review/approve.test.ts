@@ -220,6 +220,20 @@ test("approval reports the X caption as it was finally approved", async () => {
   assert.equal(result.socialPost, "Edited on the review page.");
 });
 
+test("approval reports the hero image when the article has one", async () => {
+  const file = await pendingArticle("hero_image: /images/articles/a-story.webp\n");
+
+  const result = await approveArticle(file);
+
+  assert.equal(result.heroImage, "/images/articles/a-story.webp");
+});
+
+test("approval reports no hero image when the article has none", async () => {
+  const file = await pendingArticle();
+
+  assert.equal((await approveArticle(file)).heroImage, undefined);
+});
+
 test("the Post to X tick is carried through, and never written into the article", async () => {
   const file = await pendingArticle();
 

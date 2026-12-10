@@ -245,9 +245,9 @@ export function ReviewActions({ vertical, slug, articleHtml, interactive, headli
                 className="mt-1 h-5 w-5 accent-orange"
               />
               <span>
-                <span className="block font-mono text-meta-sm uppercase tracking-mono-wide">Post to X</span>
+                <span className="block font-mono text-meta-sm uppercase tracking-mono-wide">Post to X and YouTube</span>
                 <span className="block font-mono text-meta-sm text-grey mt-1">
-                  Ticked, this caption and the story&apos;s link go out on @SandboxDaily once the story is live.
+                  Ticked, this caption and the story&apos;s link go out on @SandboxDaily on X, and as a still post with the illustration on YouTube (@SandboxDailyTV), once the story is live.
                   The link takes 25 characters, so the caption gets {X_CAPTION_LIMIT_WITH_LINK}.
                 </span>
                 {xBlocked && (
