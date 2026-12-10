@@ -51,3 +51,6 @@ next-env.d.ts
 # Hero images download here before being adopted under a content-addressed
 # name; a crashed run can leave one behind and it must never be committed.
 public/images/articles/.staging-*
+
+# posts waiting for, or sent to, social accounts (operator machine only)
+.social-queue/
