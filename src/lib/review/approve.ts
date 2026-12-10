@@ -106,3 +106,12 @@ export function withApprovalLock<T>(key: string, work: () => Promise<T>): Promis
   inFlight.set(key, started);
   return started;
 }
+
+/**
+ * Publishing converts illustrations to WebP and rewrites the article to match,
+ * so anything that needs the picture afterwards must ask again.
+ */
+export async function readHeroImage(articlePath: string): Promise<string | undefined> {
+  const { data } = matter(await readFile(articlePath, "utf-8"));
+  return typeof data.hero_image === "string" ? data.hero_image : undefined;
+}

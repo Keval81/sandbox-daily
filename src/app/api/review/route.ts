@@ -4,7 +4,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { operatorSurfaceEnabled } from "@/lib/admin/surface";
 import { publishArticle, referencedImages } from "@/lib/review/publish";
-import { approveArticle, withApprovalLock, normaliseApprovalFields } from "@/lib/review/approve";
+import { approveArticle, withApprovalLock, normaliseApprovalFields, readHeroImage } from "@/lib/review/approve";
 import { enqueueXPost, enqueueYouTubeStill, type EnqueueResult } from "@/lib/social/x-queue";
 import { PUBLIC_SITE_URL } from "@/lib/site/publisher";
 
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
     // mid-push would otherwise read the pre-approval file and commit again.
     const fields = normaliseApprovalFields(body.fields);
     const { published, x, youtube } = await withApprovalLock(`${vertical}/${slug}`, async () => {
-      const { title, socialPost, heroImage } = await approveArticle(articlePath, fields);
+      const { title, socialPost } = await approveArticle(articlePath, fields);
 
       // Approval IS publication. Flipping frontmatter only changed this machine;
       // the live site builds from git, so a story stayed invisible to readers
@@ -109,7 +109,7 @@ export async function POST(request: Request) {
       const ticked = fields?.post_to_x && published.ok;
       const x: EnqueueResult | undefined = ticked ? await enqueueXPost(X_QUEUE_ROOT, post) : undefined;
       const youtube: EnqueueResult | undefined = ticked
-        ? await enqueueYouTubeStill(YOUTUBE_QUEUE_ROOT, { ...post, image: heroImage })
+        ? await enqueueYouTubeStill(YOUTUBE_QUEUE_ROOT, { ...post, image: await readHeroImage(articlePath) })
         : undefined;
       return { published, x, youtube };
     });
