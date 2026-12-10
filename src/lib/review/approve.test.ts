@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import matter from "gray-matter";
 
-import { approveArticle, withApprovalLock, normaliseApprovalFields } from "./approve";
+import { approveArticle, withApprovalLock, normaliseApprovalFields, readHeroImage } from "./approve";
 
 const pendingArticle = async (frontmatter = "") => {
   const dir = await mkdtemp(path.join(tmpdir(), "sd-approve-"));
@@ -247,4 +247,21 @@ test("the Post to X tick is carried through, and never written into the article"
 test("anything but a real true leaves Post to X off", () => {
   assert.equal(normaliseApprovalFields({ post_to_x: "yes" })?.post_to_x, false);
   assert.equal(normaliseApprovalFields({})?.post_to_x, false);
+});
+
+test("the illustration is read as the article names it now, after publishing renamed it", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "sd-hero-"));
+  const file = path.join(dir, "a.md");
+  await writeFile(file, "---\nhero_image: /images/articles/a.png\n---\n\nbody\n", "utf-8");
+  assert.equal(await readHeroImage(file), "/images/articles/a.png");
+
+  await writeFile(file, "---\nhero_image: /images/articles/a.webp\n---\n\nbody\n", "utf-8");
+  assert.equal(await readHeroImage(file), "/images/articles/a.webp");
+});
+
+test("an article with no illustration has none to read", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "sd-hero-"));
+  const file = path.join(dir, "a.md");
+  await writeFile(file, "---\ntitle: A\n---\n\nbody\n", "utf-8");
+  assert.equal(await readHeroImage(file), undefined);
 });
