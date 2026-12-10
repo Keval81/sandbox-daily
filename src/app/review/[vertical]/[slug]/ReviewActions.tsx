@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ReviewRequest } from "@/lib/revision/types";
 import { canPromoteToLead } from "@/lib/homepage/lead";
+import { X_CAPTION_LIMIT_WITH_LINK } from "@/lib/social/x-limits";
 import { useAnnotations } from "./use-annotations";
 import { AnnotatableArticle } from "./AnnotatableArticle";
 import { RevisionPanel } from "./RevisionPanel";
@@ -39,6 +40,10 @@ export function ReviewActions({ vertical, slug, articleHtml, interactive, headli
   const [editStandfirst, setEditStandfirst] = useState(standfirst ?? "");
   const [editSocial, setEditSocial] = useState(socialPost ?? "");
   const [editLead, setEditLead] = useState(homepageLead ?? false);
+  const [postToX, setPostToX] = useState(false);
+  const captionLimit = postToX ? X_CAPTION_LIMIT_WITH_LINK : 280;
+  const captionLength = [...editSocial.trim()].length;
+  const xBlocked = postToX && (captionLength === 0 || captionLength > X_CAPTION_LIMIT_WITH_LINK);
   const annotations = useAnnotations();
 
   // Stable so AnnotatableArticle's applyHighlights effect doesn't re-run on every
@@ -69,6 +74,7 @@ export function ReviewActions({ vertical, slug, articleHtml, interactive, headli
                   // Only sent where it means something. On news and features
                   // there is no checkbox, so there is nothing to say.
                   ...(canPromoteToLead(vertical) ? { homepage_lead: editLead } : {}),
+                  post_to_x: postToX,
                 }
               : undefined,
         }),
@@ -223,7 +229,7 @@ export function ReviewActions({ vertical, slug, articleHtml, interactive, headli
           </div>
           <div>
             <label className="block font-mono text-meta-sm uppercase tracking-mono-wide text-grey mb-2">
-              X caption <span className={editSocial.length > 280 ? "text-orange" : "text-grey"}>· {editSocial.length}/280</span>
+              X caption <span className={captionLength > captionLimit ? "text-orange" : "text-grey"}>· {captionLength}/{captionLimit}</span>
             </label>
             <textarea
               value={editSocial}
@@ -231,9 +237,28 @@ export function ReviewActions({ vertical, slug, articleHtml, interactive, headli
               rows={3}
               className="w-full border-2 border-ink bg-cream px-3 py-2 font-body"
             />
-            <p className="font-mono text-meta-sm text-grey mt-2">
-              Posting: post natively with the image, then drop the article link in your first reply (a link in the post suppresses reach).
-            </p>
+            <label className="mt-3 flex items-start gap-3 border-2 border-ink bg-cream px-3 py-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={postToX}
+                onChange={(e) => setPostToX(e.target.checked)}
+                className="mt-1 h-5 w-5 accent-orange"
+              />
+              <span>
+                <span className="block font-mono text-meta-sm uppercase tracking-mono-wide">Post to X</span>
+                <span className="block font-mono text-meta-sm text-grey mt-1">
+                  Ticked, this caption and the story&apos;s link go out on @SandboxDaily once the story is live.
+                  The link takes 25 characters, so the caption gets {X_CAPTION_LIMIT_WITH_LINK}.
+                </span>
+                {xBlocked && (
+                  <span className="block font-mono text-meta-sm text-orange mt-1">
+                    {captionLength === 0
+                      ? "Write a caption, or untick this, to approve."
+                      : `Cut ${captionLength - X_CAPTION_LIMIT_WITH_LINK} characters, or untick this, to approve.`}
+                  </span>
+                )}
+              </span>
+            </label>
           </div>
           {canPromoteToLead(vertical) && (
             <label className="flex items-start gap-3 border-2 border-ink bg-cream px-3 py-3 cursor-pointer">
@@ -261,7 +286,7 @@ export function ReviewActions({ vertical, slug, articleHtml, interactive, headli
         <div className="flex gap-3 pt-8 border-t-2 border-ink mt-12">
           <button
             type="button"
-            disabled={busy !== null}
+            disabled={busy !== null || xBlocked}
             className="flex-1 bg-ink text-cream py-3 font-mono uppercase tracking-mono-wide disabled:opacity-50"
             onClick={() => callApi("approve")}
           >

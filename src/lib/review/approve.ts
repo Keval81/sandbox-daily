@@ -8,11 +8,16 @@ export interface ApprovalFields {
   /** Front-page lead opt-in. `true` writes the key, `false` clears it, and
    *  absent leaves whatever the file already says. */
   homepage_lead?: boolean;
+  /** Queue a post on X once the story is live. An instruction for this one
+   *  approval, not a fact about the article, so it never reaches the file. */
+  post_to_x?: boolean;
 }
 
 export interface ApproveResult {
   /** The final headline, so the publish commit carries what was approved. */
   title?: string;
+  /** The X caption as approved, for the post queue. */
+  socialPost?: string;
   /** False when the article on disk already said exactly this. */
   changed: boolean;
 }
@@ -55,6 +60,7 @@ export async function approveArticle(
 
   return {
     title: typeof data.title === "string" ? data.title : undefined,
+    socialPost: typeof data.social_post === "string" ? data.social_post : undefined,
     changed,
   };
 }
@@ -74,6 +80,7 @@ export function normaliseApprovalFields(fields: unknown): ApprovalFields | undef
     standfirst: typeof f.standfirst === "string" ? f.standfirst : undefined,
     social_post: typeof f.social_post === "string" ? f.social_post : undefined,
     homepage_lead: typeof f.homepage_lead === "boolean" ? f.homepage_lead : undefined,
+    post_to_x: f.post_to_x === true,
   };
 }
 

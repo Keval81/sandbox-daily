@@ -195,6 +195,7 @@ test("normalising keeps the packaging fields it is given", () => {
     standfirst: "A dek",
     social_post: "A post",
     homepage_lead: true,
+    post_to_x: false,
   });
 });
 
@@ -209,4 +210,27 @@ test("approving one article does not corrupt what a later parse of identical con
   await approveArticle(first, { homepage_lead: false });
 
   assert.equal((await frontmatterOf(second)).homepage_lead, true);
+});
+
+test("approval reports the X caption as it was finally approved", async () => {
+  const file = await pendingArticle();
+
+  const result = await approveArticle(file, { social_post: "  Edited on the review page.  " });
+
+  assert.equal(result.socialPost, "Edited on the review page.");
+});
+
+test("the Post to X tick is carried through, and never written into the article", async () => {
+  const file = await pendingArticle();
+
+  const fields = normaliseApprovalFields({ post_to_x: true });
+  await approveArticle(file, fields);
+
+  assert.equal(fields?.post_to_x, true);
+  assert.equal("post_to_x" in (await frontmatterOf(file)), false);
+});
+
+test("anything but a real true leaves Post to X off", () => {
+  assert.equal(normaliseApprovalFields({ post_to_x: "yes" })?.post_to_x, false);
+  assert.equal(normaliseApprovalFields({})?.post_to_x, false);
 });

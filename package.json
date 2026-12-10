@@ -10,6 +10,7 @@
     "test:lib": "node --import tsx --test \"src/lib/**/*.test.ts\"",
     "test:operator-server": "node --import tsx --test scripts/operator-server.test.ts",
     "desk": "node --import tsx scripts/desk.ts",
+    "social:x": "node --import tsx scripts/social-x.ts",
     "radar:snapshot": "node scripts/radar-snapshot.mjs"
   },
   "dependencies": {
