@@ -5,7 +5,7 @@ import matter from "gray-matter";
 import { operatorSurfaceEnabled } from "@/lib/admin/surface";
 import { publishArticle, referencedImages } from "@/lib/review/publish";
 import { approveArticle, withApprovalLock, normaliseApprovalFields, readHeroImage } from "@/lib/review/approve";
-import { enqueueXPost, enqueueYouTubeStill, type EnqueueResult } from "@/lib/social/x-queue";
+import { enqueueReel, enqueueXPost, enqueueYouTubeStill, type EnqueueResult } from "@/lib/social/x-queue";
 import { PUBLIC_SITE_URL } from "@/lib/site/publisher";
 
 const VALID_VERTICALS = ["news", "sport", "tech", "features"] as const;
@@ -24,6 +24,7 @@ interface ReviewRequest {
     social_post?: string;
     homepage_lead?: boolean;
     post_to_x?: boolean;
+    create_reel?: boolean;
   };
 }
 
@@ -33,6 +34,7 @@ const DISCARD_ROOT = path.join(process.cwd(), ".review-discarded");
 /** Untracked: posts waiting for, or already sent to, X. See scripts/social-x.ts. */
 const X_QUEUE_ROOT = path.join(process.cwd(), ".social-queue", "x");
 const YOUTUBE_QUEUE_ROOT = path.join(process.cwd(), ".social-queue", "youtube");
+const REELS_QUEUE_ROOT = path.join(process.cwd(), ".social-queue", "reels");
 
 /**
  * Dev-only endpoint that approves or rejects a pending article.
@@ -95,7 +97,7 @@ export async function POST(request: Request) {
     // Locked per article: publishing takes seconds, and a second tap that lands
     // mid-push would otherwise read the pre-approval file and commit again.
     const fields = normaliseApprovalFields(body.fields);
-    const { published, x, youtube } = await withApprovalLock(`${vertical}/${slug}`, async () => {
+    const { published, x, youtube, reel } = await withApprovalLock(`${vertical}/${slug}`, async () => {
       const { title, socialPost } = await approveArticle(articlePath, fields);
 
       // Approval IS publication. Flipping frontmatter only changed this machine;
@@ -111,7 +113,11 @@ export async function POST(request: Request) {
       const youtube: EnqueueResult | undefined = ticked
         ? await enqueueYouTubeStill(YOUTUBE_QUEUE_ROOT, { ...post, image: await readHeroImage(articlePath) })
         : undefined;
-      return { published, x, youtube };
+      const reel: EnqueueResult | undefined =
+        fields?.create_reel && published.ok
+          ? await enqueueReel(REELS_QUEUE_ROOT, { vertical, slug, title: title ?? slug, siteUrl: PUBLIC_SITE_URL })
+          : undefined;
+      return { published, x, youtube, reel };
     });
 
     return NextResponse.json({
@@ -124,6 +130,8 @@ export async function POST(request: Request) {
       x,
       // Same rule for the YouTube still, which also needs the story's illustration.
       youtube,
+      // Present only when Create reel was ticked; independent of Post to X.
+      reel,
     });
   }
 

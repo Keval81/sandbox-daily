@@ -11,6 +11,8 @@ export interface ApprovalFields {
   /** Queue a post on X once the story is live. An instruction for this one
    *  approval, not a fact about the article, so it never reaches the file. */
   post_to_x?: boolean;
+  /** Queue a reel job once the story is live. Per-approval, never written to the file. */
+  create_reel?: boolean;
 }
 
 export interface ApproveResult {
@@ -84,6 +86,7 @@ export function normaliseApprovalFields(fields: unknown): ApprovalFields | undef
     social_post: typeof f.social_post === "string" ? f.social_post : undefined,
     homepage_lead: typeof f.homepage_lead === "boolean" ? f.homepage_lead : undefined,
     post_to_x: f.post_to_x === true,
+    create_reel: f.create_reel === true,
   };
 }
 

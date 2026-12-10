@@ -1,5 +1,5 @@
 import path from "node:path";
-import { dueXPosts, listXQueue, markXPost, composeXPost, queuePublishedStory, enqueueXPost, enqueueYouTubeStill } from "../src/lib/social/x-queue";
+import { dueReels, dueXPosts, listReelQueue, listXQueue, markReel, markXPost, composeXPost, queuePublishedReel, queuePublishedStory, enqueueXPost, enqueueYouTubeStill } from "../src/lib/social/x-queue";
 import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
 
 /**
@@ -14,8 +14,12 @@ import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
  *
  * `npm run social:youtube -- <command>` is the same, against the YouTube still
  * queue (SD_QUEUE_KIND=youtube), where entries carry the story's `image`.
+ *
+ * `npm run social:reels -- <command>` is the reel job queue (SD_QUEUE_KIND=reels).
+ * Entries carry the story's `title`; `made <slug> <videoPath>` replaces `posted`,
+ * and `due` lists pending reels without a composed `text`.
  */
-const KIND = process.env.SD_QUEUE_KIND === "youtube" ? "youtube" : "x";
+const KIND = process.env.SD_QUEUE_KIND === "youtube" ? "youtube" : process.env.SD_QUEUE_KIND === "reels" ? "reels" : "x";
 const QUEUE = process.env.SD_X_QUEUE ?? path.join(process.cwd(), ".social-queue", KIND);
 
 const isLive = async (url: string): Promise<boolean> => {
@@ -23,8 +27,35 @@ const isLive = async (url: string): Promise<boolean> => {
   return res.ok;
 };
 
+async function reels(command: string | undefined, slug: string | undefined, rest: string[]): Promise<void> {
+  if (command === "due") {
+    process.stdout.write(`${JSON.stringify(await dueReels(QUEUE, isLive), null, 2)}\n`);
+    return;
+  }
+  if (command === "list") {
+    process.stdout.write(`${JSON.stringify(await listReelQueue(QUEUE), null, 2)}\n`);
+    return;
+  }
+  if (command === "add" && slug && rest[0]) {
+    const result = await queuePublishedReel(path.join(process.cwd(), "src/content"), QUEUE, slug, rest[0], PUBLIC_SITE_URL);
+    if (!result.queued) throw new Error(`not queued: ${result.reason}`);
+    process.stdout.write(`queued ${slug}/${rest[0]}\n`);
+    return;
+  }
+  if (command === "made" && slug && rest[0]) {
+    await markReel(QUEUE, slug, { status: "made", video: rest[0] });
+    return;
+  }
+  if (command === "failed" && slug && rest.length > 0) {
+    await markReel(QUEUE, slug, { status: "failed", error: rest.join(" ") });
+    return;
+  }
+  throw new Error(`usage: social-reels due | list | add <vertical> <slug> | made <slug> <videoPath> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
+}
+
 async function main(): Promise<void> {
   const [command, slug, ...rest] = process.argv.slice(2);
+  if (KIND === "reels") return reels(command, slug, rest);
   if (command === "due") {
     const due = await dueXPosts(QUEUE, isLive);
     process.stdout.write(`${JSON.stringify(due.map((e) => ({ ...e, text: composeXPost(e.caption, e.url) })), null, 2)}\n`);

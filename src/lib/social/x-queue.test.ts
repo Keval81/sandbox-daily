@@ -4,7 +4,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { X_CAPTION_LIMIT_WITH_LINK, composeXPost, enqueueXPost, listXQueue, markXPost, dueXPosts, queuePublishedStory, enqueueYouTubeStill } from "./x-queue";
+import { X_CAPTION_LIMIT_WITH_LINK, composeXPost, enqueueXPost, listXQueue, markXPost, dueXPosts, queuePublishedStory, enqueueYouTubeStill, enqueueReel, listReelQueue, dueReels, markReel, queuePublishedReel, type ReelQueueEntry } from "./x-queue";
 
 const queueDir = () => mkdtemp(path.join(tmpdir(), "sd-xqueue-"));
 const story = { vertical: "news", slug: "a-story", caption: "Something happened.", siteUrl: "https://sandboxdaily.online" };
@@ -193,4 +193,115 @@ test("a YouTube still keeps the same caption length rule as X", async () => {
   const result = await enqueueYouTubeStill(dir, { ...story, caption: "x".repeat(256), image: "/images/articles/a-story.webp" });
 
   assert.equal(result.queued, false);
+});
+
+const reelStory = { vertical: "news", slug: "a-story", title: "A Story", siteUrl: "https://sandboxdaily.online" };
+
+test("queueing a reel records the title and live address as pending", async () => {
+  const dir = await queueDir();
+
+  const result = await enqueueReel(dir, reelStory, new Date("2026-12-10T12:00:00Z"));
+
+  assert.deepEqual(result, { queued: true });
+  const [entry] = await listReelQueue(dir);
+  assert.deepEqual(entry, {
+    vertical: "news",
+    slug: "a-story",
+    title: "A Story",
+    url: "https://sandboxdaily.online/news/a-story",
+    status: "pending",
+    queuedAt: "2026-12-10T12:00:00.000Z",
+  });
+});
+
+test("approving a story again does not reset its reel, whatever state it is in", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, reelStory);
+  await markReel(dir, "a-story", { status: "made", video: "/tmp/a-story.mp4" });
+
+  const again = await enqueueReel(dir, { ...reelStory, title: "Edited" });
+
+  assert.deepEqual(again, { queued: false, reason: "already queued" });
+  const [entry] = await listReelQueue(dir);
+  assert.equal(entry.status, "made");
+  assert.equal(entry.title, "A Story");
+});
+
+test("a reel with no title is not queued, and says why", async () => {
+  const dir = await queueDir();
+
+  const result = await enqueueReel(dir, { ...reelStory, title: "  " });
+
+  assert.deepEqual(result, { queued: false, reason: "no title" });
+  assert.equal((await listReelQueue(dir)).length, 0);
+});
+
+test("a reel is independent of the X queue for the same story", async () => {
+  const xDir = await queueDir();
+  const reelDir = await queueDir();
+  await enqueueXPost(xDir, story);
+
+  await enqueueReel(reelDir, reelStory);
+
+  assert.equal((await listReelQueue(reelDir)).length, 1);
+});
+
+test("marking a reel made records the video and when", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, reelStory);
+
+  await markReel(dir, "a-story", { status: "made", video: "/out/a-story.mp4" }, new Date("2026-12-10T13:00:00Z"));
+
+  const [entry] = await listReelQueue(dir);
+  assert.equal(entry.status, "made");
+  assert.equal(entry.video, "/out/a-story.mp4");
+  assert.equal(entry.madeAt, "2026-12-10T13:00:00.000Z");
+});
+
+test("marking a reel failed keeps the reason and stays failed", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, reelStory);
+
+  await markReel(dir, "a-story", { status: "failed", error: "render crashed" });
+
+  const [entry] = await listReelQueue(dir);
+  assert.equal(entry.status, "failed");
+  assert.equal(entry.error, "render crashed");
+});
+
+test("marking a reel that was never queued says where it looked", async () => {
+  const dir = await queueDir();
+
+  await assert.rejects(markReel(dir, "ghost", { status: "made", video: "x.mp4" }), /not in the reels queue: ghost/);
+});
+
+test("only pending reels whose page is live are due", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, { ...reelStory, slug: "live" });
+  await enqueueReel(dir, { ...reelStory, slug: "not-yet" });
+  await enqueueReel(dir, { ...reelStory, slug: "done" });
+  await markReel(dir, "done", { status: "made", video: "x.mp4" });
+
+  const due: ReelQueueEntry[] = await dueReels(dir, async (url) => url.endsWith("/live"));
+
+  assert.deepEqual(due.map((e) => e.slug), ["live"]);
+});
+
+test("a published story can be queued as a reel by name, using its title", async () => {
+  const dir = await queueDir();
+  const content = await contentWith("status: published\ntitle: Already Out\n");
+
+  const result = await queuePublishedReel(content, dir, "news", "a-story", "https://sandboxdaily.online");
+
+  assert.deepEqual(result, { queued: true });
+  assert.equal((await listReelQueue(dir))[0].title, "Already Out");
+});
+
+test("a story still waiting for review cannot be queued as a reel", async () => {
+  const dir = await queueDir();
+  const content = await contentWith("status: pending\ntitle: Not yet\n");
+
+  const result = await queuePublishedReel(content, dir, "news", "a-story", "https://sandboxdaily.online");
+
+  assert.deepEqual(result, { queued: false, reason: "news/a-story is pending, not published" });
 });
