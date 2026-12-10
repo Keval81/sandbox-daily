@@ -11,6 +11,7 @@
     "test:operator-server": "node --import tsx --test scripts/operator-server.test.ts",
     "desk": "node --import tsx scripts/desk.ts",
     "social:x": "node --import tsx scripts/social-x.ts",
+    "social:youtube": "SD_QUEUE_KIND=youtube node --import tsx scripts/social-x.ts",
     "radar:snapshot": "node scripts/radar-snapshot.mjs"
   },
   "dependencies": {

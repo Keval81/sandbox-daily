@@ -18,6 +18,8 @@ export interface ApproveResult {
   title?: string;
   /** The X caption as approved, for the post queue. */
   socialPost?: string;
+  /** The story's illustration (site path), for the YouTube still. */
+  heroImage?: string;
   /** False when the article on disk already said exactly this. */
   changed: boolean;
 }
@@ -61,6 +63,7 @@ export async function approveArticle(
   return {
     title: typeof data.title === "string" ? data.title : undefined,
     socialPost: typeof data.social_post === "string" ? data.social_post : undefined,
+    heroImage: typeof data.hero_image === "string" ? data.hero_image : undefined,
     changed,
   };
 }

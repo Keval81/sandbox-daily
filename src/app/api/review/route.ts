@@ -5,7 +5,7 @@ import matter from "gray-matter";
 import { operatorSurfaceEnabled } from "@/lib/admin/surface";
 import { publishArticle, referencedImages } from "@/lib/review/publish";
 import { approveArticle, withApprovalLock, normaliseApprovalFields } from "@/lib/review/approve";
-import { enqueueXPost, type EnqueueResult } from "@/lib/social/x-queue";
+import { enqueueXPost, enqueueYouTubeStill, type EnqueueResult } from "@/lib/social/x-queue";
 import { PUBLIC_SITE_URL } from "@/lib/site/publisher";
 
 const VALID_VERTICALS = ["news", "sport", "tech", "features"] as const;
@@ -32,6 +32,7 @@ const PUBLIC_IMAGES_ROOT = path.join(process.cwd(), "public/images/articles");
 const DISCARD_ROOT = path.join(process.cwd(), ".review-discarded");
 /** Untracked: posts waiting for, or already sent to, X. See scripts/social-x.ts. */
 const X_QUEUE_ROOT = path.join(process.cwd(), ".social-queue", "x");
+const YOUTUBE_QUEUE_ROOT = path.join(process.cwd(), ".social-queue", "youtube");
 
 /**
  * Dev-only endpoint that approves or rejects a pending article.
@@ -94,8 +95,8 @@ export async function POST(request: Request) {
     // Locked per article: publishing takes seconds, and a second tap that lands
     // mid-push would otherwise read the pre-approval file and commit again.
     const fields = normaliseApprovalFields(body.fields);
-    const { published, x } = await withApprovalLock(`${vertical}/${slug}`, async () => {
-      const { title, socialPost } = await approveArticle(articlePath, fields);
+    const { published, x, youtube } = await withApprovalLock(`${vertical}/${slug}`, async () => {
+      const { title, socialPost, heroImage } = await approveArticle(articlePath, fields);
 
       // Approval IS publication. Flipping frontmatter only changed this machine;
       // the live site builds from git, so a story stayed invisible to readers
@@ -104,11 +105,13 @@ export async function POST(request: Request) {
 
       // Only queued once the story is really on its way out: a post for a
       // story that failed to push would sit pending against a 404 forever.
-      const x: EnqueueResult | undefined =
-        fields?.post_to_x && published.ok
-          ? await enqueueXPost(X_QUEUE_ROOT, { vertical, slug, caption: socialPost ?? "", siteUrl: PUBLIC_SITE_URL })
-          : undefined;
-      return { published, x };
+      const post = { vertical, slug, caption: socialPost ?? "", siteUrl: PUBLIC_SITE_URL };
+      const ticked = fields?.post_to_x && published.ok;
+      const x: EnqueueResult | undefined = ticked ? await enqueueXPost(X_QUEUE_ROOT, post) : undefined;
+      const youtube: EnqueueResult | undefined = ticked
+        ? await enqueueYouTubeStill(YOUTUBE_QUEUE_ROOT, { ...post, image: heroImage })
+        : undefined;
+      return { published, x, youtube };
     });
 
     return NextResponse.json({
@@ -119,6 +122,8 @@ export async function POST(request: Request) {
       published,
       // Present only when Post to X was ticked: queued, or why it was not.
       x,
+      // Same rule for the YouTube still, which also needs the story's illustration.
+      youtube,
     });
   }
 

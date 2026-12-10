@@ -1,5 +1,5 @@
 import path from "node:path";
-import { dueXPosts, listXQueue, markXPost, composeXPost, queuePublishedStory } from "../src/lib/social/x-queue";
+import { dueXPosts, listXQueue, markXPost, composeXPost, queuePublishedStory, enqueueXPost, enqueueYouTubeStill } from "../src/lib/social/x-queue";
 import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
 
 /**
@@ -11,8 +11,12 @@ import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
  *   npm run social:x -- add <vertical> <slug>  queue a story that is already published
  *   npm run social:x -- posted <slug> <postId> record a post that went out
  *   npm run social:x -- failed <slug> <reason> record one that did not
+ *
+ * `npm run social:youtube -- <command>` is the same, against the YouTube still
+ * queue (SD_QUEUE_KIND=youtube), where entries carry the story's `image`.
  */
-const QUEUE = process.env.SD_X_QUEUE ?? path.join(process.cwd(), ".social-queue", "x");
+const KIND = process.env.SD_QUEUE_KIND === "youtube" ? "youtube" : "x";
+const QUEUE = process.env.SD_X_QUEUE ?? path.join(process.cwd(), ".social-queue", KIND);
 
 const isLive = async (url: string): Promise<boolean> => {
   const res = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(10_000) });
@@ -31,7 +35,8 @@ async function main(): Promise<void> {
     return;
   }
   if (command === "add" && slug && rest[0]) {
-    const result = await queuePublishedStory(path.join(process.cwd(), "src/content"), QUEUE, slug, rest[0], PUBLIC_SITE_URL);
+    const enqueue = KIND === "youtube" ? enqueueYouTubeStill : enqueueXPost;
+    const result = await queuePublishedStory(path.join(process.cwd(), "src/content"), QUEUE, slug, rest[0], PUBLIC_SITE_URL, enqueue);
     if (!result.queued) throw new Error(`not queued: ${result.reason}`);
     process.stdout.write(`queued ${slug}/${rest[0]}\n`);
     return;

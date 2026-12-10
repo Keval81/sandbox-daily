@@ -4,7 +4,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { X_CAPTION_LIMIT_WITH_LINK, composeXPost, enqueueXPost, listXQueue, markXPost, dueXPosts, queuePublishedStory } from "./x-queue";
+import { X_CAPTION_LIMIT_WITH_LINK, composeXPost, enqueueXPost, listXQueue, markXPost, dueXPosts, queuePublishedStory, enqueueYouTubeStill } from "./x-queue";
 
 const queueDir = () => mkdtemp(path.join(tmpdir(), "sd-xqueue-"));
 const story = { vertical: "news", slug: "a-story", caption: "Something happened.", siteUrl: "https://sandboxdaily.online" };
@@ -142,4 +142,55 @@ test("queueing a story that does not exist says where it looked", async () => {
 
   assert.equal(result.queued, false);
   assert.match((result as { reason: string }).reason, /no story with slug ghost in .*news/);
+});
+
+test("an image given when queueing is stored on the entry", async () => {
+  const dir = await queueDir();
+
+  await enqueueXPost(dir, { ...story, image: "/images/articles/a-story.webp" });
+
+  assert.equal((await listXQueue(dir))[0].image, "/images/articles/a-story.webp");
+});
+
+test("an entry queued without an image has none", async () => {
+  const dir = await queueDir();
+
+  await enqueueXPost(dir, story);
+
+  assert.equal((await listXQueue(dir))[0].image, undefined);
+});
+
+test("queueing a published story by name carries its hero image", async () => {
+  const dir = await queueDir();
+  const content = await contentWith("status: published\nsocial_post: Already out.\nhero_image: /images/articles/a-story.webp\n");
+
+  await queuePublishedStory(content, dir, "news", "a-story", "https://sandboxdaily.online");
+
+  assert.equal((await listXQueue(dir))[0].image, "/images/articles/a-story.webp");
+});
+
+test("a YouTube still with no illustration is not queued", async () => {
+  const dir = await queueDir();
+
+  const result = await enqueueYouTubeStill(dir, story);
+
+  assert.deepEqual(result, { queued: false, reason: "no illustration" });
+  assert.deepEqual(await listXQueue(dir), []);
+});
+
+test("a YouTube still with an illustration is queued with its image", async () => {
+  const dir = await queueDir();
+
+  const result = await enqueueYouTubeStill(dir, { ...story, image: "/images/articles/a-story.webp" });
+
+  assert.deepEqual(result, { queued: true });
+  assert.equal((await listXQueue(dir))[0].image, "/images/articles/a-story.webp");
+});
+
+test("a YouTube still keeps the same caption length rule as X", async () => {
+  const dir = await queueDir();
+
+  const result = await enqueueYouTubeStill(dir, { ...story, caption: "x".repeat(256), image: "/images/articles/a-story.webp" });
+
+  assert.equal(result.queued, false);
 });
