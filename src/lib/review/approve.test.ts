@@ -196,6 +196,7 @@ test("normalising keeps the packaging fields it is given", () => {
     social_post: "A post",
     homepage_lead: true,
     post_to_x: false,
+    create_reel: false,
   });
 });
 
@@ -264,4 +265,19 @@ test("an article with no illustration has none to read", async () => {
   const file = path.join(dir, "a.md");
   await writeFile(file, "---\ntitle: A\n---\n\nbody\n", "utf-8");
   assert.equal(await readHeroImage(file), undefined);
+});
+
+test("the Create reel tick is carried through, and never written into the article", async () => {
+  const file = await pendingArticle();
+
+  const fields = normaliseApprovalFields({ create_reel: true });
+  await approveArticle(file, fields);
+
+  assert.equal(fields?.create_reel, true);
+  assert.equal("create_reel" in (await frontmatterOf(file)), false);
+});
+
+test("anything but a real true leaves Create reel off", () => {
+  assert.equal(normaliseApprovalFields({ create_reel: "yes" })?.create_reel, false);
+  assert.equal(normaliseApprovalFields({})?.create_reel, false);
 });

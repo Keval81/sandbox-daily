@@ -41,6 +41,7 @@ export function ReviewActions({ vertical, slug, articleHtml, interactive, headli
   const [editSocial, setEditSocial] = useState(socialPost ?? "");
   const [editLead, setEditLead] = useState(homepageLead ?? false);
   const [postToX, setPostToX] = useState(false);
+  const [createReel, setCreateReel] = useState(false);
   const captionLimit = postToX ? X_CAPTION_LIMIT_WITH_LINK : 280;
   const captionLength = [...editSocial.trim()].length;
   const xBlocked = postToX && (captionLength === 0 || captionLength > X_CAPTION_LIMIT_WITH_LINK);
@@ -75,6 +76,7 @@ export function ReviewActions({ vertical, slug, articleHtml, interactive, headli
                   // there is no checkbox, so there is nothing to say.
                   ...(canPromoteToLead(vertical) ? { homepage_lead: editLead } : {}),
                   post_to_x: postToX,
+                  create_reel: createReel,
                 }
               : undefined,
         }),
@@ -257,6 +259,20 @@ export function ReviewActions({ vertical, slug, articleHtml, interactive, headli
                       : `Cut ${captionLength - X_CAPTION_LIMIT_WITH_LINK} characters, or untick this, to approve.`}
                   </span>
                 )}
+              </span>
+            </label>
+            <label className="mt-3 flex items-start gap-3 border-2 border-ink bg-cream px-3 py-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={createReel}
+                onChange={(e) => setCreateReel(e.target.checked)}
+                className="mt-1 h-5 w-5 accent-orange"
+              />
+              <span>
+                <span className="block font-mono text-meta-sm uppercase tracking-mono-wide">Create reel</span>
+                <span className="block font-mono text-meta-sm text-grey mt-1">
+                  Queues a 30-second reel for Instagram, Facebook and YouTube. It is made after publishing and waits for your review before posting.
+                </span>
               </span>
             </label>
           </div>

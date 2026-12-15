@@ -12,6 +12,7 @@
     "desk": "node --import tsx scripts/desk.ts",
     "social:x": "node --import tsx scripts/social-x.ts",
     "social:youtube": "SD_QUEUE_KIND=youtube node --import tsx scripts/social-x.ts",
+    "social:reels": "SD_QUEUE_KIND=reels node --import tsx scripts/social-x.ts",
     "radar:snapshot": "node scripts/radar-snapshot.mjs"
   },
   "dependencies": {
