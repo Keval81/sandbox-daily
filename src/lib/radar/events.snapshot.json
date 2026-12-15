@@ -1,30 +1,6 @@
 {
-  "generated_at": "2026-12-15T13:14:37.438Z",
+  "generated_at": "2026-12-15T14:22:29.598Z",
   "events": [
-    {
-      "id": "gdelt-b91189c641fb",
-      "title": "'Some of them I do not like': Trump on G20 leaders",
-      "summary": "'Some of them I do not like': Trump on G20 leaders",
-      "location": "global",
-      "vertical": "news",
-      "tone": 0,
-      "volume": 7,
-      "score": 0.6363,
-      "sources": [
-        "https://www.bbc.co.uk/news/videos/crjwjed5jn2vo?at_medium=RSS&at_campaign=rss",
-        "https://www.theguardian.com/us-news/live/2026/dec/15/donald-trump-g20-energy-ai-fisa-bbc-china-latest-news-updates",
-        "https://www.theguardian.com/us-news/2026/dec/15/first-thing-european-leaders-rebuke-putin-at-g20-summit-criticised-for-enriching-trump",
-        "https://www.aljazeera.com/video/newsfeed/2026/12/15/trump-hosts-g20-summit-with-a-few-leaders-he-doesnt?traffic_source=rss",
-        "https://www.npr.org/2026/12/14/nx-s1-6073806/trump-g20-global-summit",
-        "https://news.google.com/rss/articles/CBMixAFBVV95cUxPYXFOR2xNODZkbG8yU25XclF2LW84NmdrYzhyNFNndEV6blh3M3FTaXRyQl9sSTdyNmY5dmVTTHZBOENoT1BQWk8zR2RHSXlodl9ocllsVXBCdXFTd1lURmtoeHF0U2EzZlhIcU05TlRMZWNaSXJNSUtENGFWcVNFMkRBdnFpcFhoWmdCS3FiUzZMalZJeVVBTWNWamVHQlQtbV9ZZUNIWHRGc3pReHBZSXZmbGtxVi1CdkJ0RjNMMUtNQ3d3?oc=5"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T12:50:07.000Z",
-      "authoritative": true,
-      "authority_sources": 4,
-      "soft": false,
-      "promoted": false
-    },
     {
       "id": "gdelt-ad528b5752cf",
       "title": "Diplomacy and Trump branding collide at G20 summit",
@@ -32,19 +8,22 @@
       "location": "global",
       "vertical": "news",
       "tone": 0,
-      "volume": 5,
-      "score": 0.583,
+      "volume": 8,
+      "score": 0.685,
       "sources": [
         "https://www.bbc.co.uk/news/videos/c9143dddyrlno?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/us-news/2026/dec/15/first-thing-european-leaders-rebuke-putin-at-g20-summit-criticised-for-enriching-trump",
         "https://www.nytimes.com/2026/12/15/arts/television/late-night-seth-meyers-trump-g20.html",
+        "https://www.aljazeera.com/video/newsfeed/2026/12/15/trump-hosts-g20-summit-with-a-few-leaders-he-doesnt?traffic_source=rss",
         "https://www.npr.org/2026/12/14/g-s1-159140/up-first-newsletter-g20-summit-congress-lisa-cook-white-house-hearing",
+        "https://www.npr.org/2026/12/14/nx-s1-6073806/trump-g20-global-summit",
         "https://www.standard.co.uk/news/politics/andy-burnham-wife-marie-france-van-heel-b1309054.html",
         "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdWg0UGhMN2RHTVFfbGlYVDlXTkhRaFRYTUMwYUNyUnJYdzFNQTJpQm1JRFhxSkk2Q3F6bHR2dW1jX1F0MFdQalpYbTBwYmZlNExQQmFDZV9NemRaN2t0bVlrUmQ4eU1aU0hkSWdMN1NIaGM5bkVIUHBHTnBlNDktVDkzOEZMZnB4SGhzejl0ZDFYYkVXZlVRUkViY3phMm1Wd05CMFZRVlBBWjdn?oc=5"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T09:43:00.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T12:03:45.000Z",
       "authoritative": true,
-      "authority_sources": 4,
+      "authority_sources": 6,
       "soft": false,
       "promoted": false
     },
@@ -55,10 +34,11 @@
       "location": "global",
       "vertical": "sport",
       "tone": 0,
-      "volume": 12,
-      "score": 0.5481,
+      "volume": 13,
+      "score": 0.5574,
       "sources": [
         "https://www.theguardian.com/tv-and-radio/2026/dec/15/the-50-best-tv-shows-of-2026-no-5-rivals",
+        "https://www.theguardian.com/music/2026/dec/15/the-50-best-albums-of-2026-no-4-robyn-sexistential",
         "https://www.theguardian.com/film/2026/dec/15/best-movies-of-2026-in-the-us-no-4-tender-loving-care",
         "https://www.theguardian.com/music/2026/dec/14/the-50-best-albums-of-2026-no-5-charli-xcx-music-fashion-film",
         "https://www.theguardian.com/music/ng-interactive/2026/dec/07/50-best-albums-of-2026",
@@ -70,29 +50,30 @@
         "https://www.theguardian.com/football/ng-interactive/2026/oct/06/next-generation-2026-60-of-the-best-young-talents-in-world-football",
         "https://www.theguardian.com/football/ng-interactive/2026/oct/05/next-generation-2026-20-of-the-best-talents-at-premier-league-clubs"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T12:30:29.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T14:01:06.000Z",
       "authoritative": true,
       "authority_sources": 2,
       "soft": false,
       "promoted": false
     },
     {
-      "id": "gdelt-15f9f9c25ff2",
-      "title": "Man found guilty of murdering friend whose body was found in freezer",
-      "summary": "Man found guilty of murdering friend whose body was found in freezer",
+      "id": "gdelt-7fc90b6b12be",
+      "title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20",
+      "summary": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20",
       "location": "global",
       "vertical": "news",
       "tone": 0,
       "volume": 4,
-      "score": 0.5464,
+      "score": 0.5444,
       "sources": [
-        "https://www.bbc.co.uk/news/articles/c5742ykn02vro?at_medium=RSS&at_campaign=rss",
-        "https://www.theguardian.com/uk-news/2026/dec/15/st-helens-murder-george-gordon-guilty",
-        "https://www.standard.co.uk/news/crime/merseyside-police-liverpool-crown-court-merseyside-wilko-stephen-fry-b1309096.html"
+        "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/politics/live/2026/dec/15/uk-andy-burnham-g20-russia-ai-trump-casey-defence-latest-news-updates",
+        "https://www.standard.co.uk/news/politics/vladimir-putin-andy-burnham-donald-trump-ukraine-russia-b1309120.html",
+        "https://news.google.com/rss/articles/CBMimAFBVV95cUxPYUZsU0ZfM0ViWkNOVDhKUmw5Um5MODU5TEU0em9wV0pzZ3BvQzlzMkp4aC1YTU00Rl9ueElNSU90NDFlb1hNYU5iWFBuSmVSQkNRelkxNUF0aUpLSTRudmxIaUFnNGpkV2pMNDdvQndGbUhhX0xCdFpRQ2lueEJfVkUwdnFsSHVNUFpRSFpUSlU1LWktX05NaQ?oc=5"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T13:13:52.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T14:10:27.000Z",
       "authoritative": true,
       "authority_sources": 3,
       "soft": false,
@@ -106,40 +87,17 @@
       "vertical": "sport",
       "tone": 0,
       "volume": 4,
-      "score": 0.5394,
+      "score": 0.5368,
       "sources": [
         "https://www.standard.co.uk/sport/football/transfer-news-live-arsenal-fc-man-utd-chelsea-liverpool-watkins-osimhen-b1303142.html",
         "https://www.bbc.co.uk/sport/football/articles/cw5y1merldkvo?at_medium=RSS&at_campaign=rss",
         "https://www.skysports.com/football/live-blog/12040/12476234/transfer-centre-live-football-transfer-news-updates-and-rumours"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T12:33:32.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:26:29.000Z",
       "authoritative": true,
       "authority_sources": 3,
       "soft": true,
-      "promoted": false
-    },
-    {
-      "id": "gdelt-6ce8a4c81e8a",
-      "title": "Teams race to rescue at least 50 trapped miners after India coalmine blast",
-      "summary": "Teams race to rescue at least 50 trapped miners after India coalmine blast",
-      "location": "global",
-      "vertical": "news",
-      "tone": 0,
-      "volume": 5,
-      "score": 0.5352,
-      "sources": [
-        "https://www.theguardian.com/world/2026/dec/15/india-coalmine-explosion-miners-trapped-chinakuri-mine",
-        "https://www.nytimes.com/2026/12/14/world/asia/india-coal-mine-explosion.html",
-        "https://www.aljazeera.com/news/2026/12/15/at-least-50-miners-trapped-in-an-indian-coal-mine-36-hours-after-blast?traffic_source=rss",
-        "https://www.aljazeera.com/gallery/2026/12/15/photos-rescue-teams-race-to-save-trapped-coal-miners-in-west-bengal-india?traffic_source=rss",
-        "https://news.google.com/rss/articles/CBMivAFBVV95cUxOb2ZCQWd6TzFrWDUtZlhpbE1ndTFoZkh3VTBwcVJzS0JXMnU4RVJscDJETENiUHN3b0NuT0FpMXV5bFJVaDh3S05FNVp4aHNkZnZqMmh1TkdNdUNFN1k4MndMVUlXWVlkRk9Sd2ZFNmJRXzh4WFhkdnlFank3NnBxa3hseVk3dmYwNnZINXpjZ2hVVE10LTAxREd0TUFFVVlUV3JRY2pTcE0zeElra2JXSHZJY0xjc2RZVEZTRQ?oc=5"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T10:53:25.000Z",
-      "authoritative": true,
-      "authority_sources": 3,
-      "soft": false,
       "promoted": false
     },
     {
@@ -150,18 +108,41 @@
       "vertical": "news",
       "tone": 0,
       "volume": 3,
-      "score": 0.5304,
+      "score": 0.5234,
       "sources": [
         "https://www.bbc.co.uk/news/articles/c90k6mnyd54yo?at_medium=RSS&at_campaign=rss",
         "https://www.theguardian.com/society/2026/dec/15/how-bristol-became-europes-ketamine-capital-it-was-like-an-octopus-slowly-suffocating-me",
         "https://www.espn.com/darts/story/_/id/50673450/jonny-clayton-world-darts-championship-exclusive-interview"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T13:42:28.000Z",
       "authoritative": true,
       "authority_sources": 3,
       "soft": false,
       "promoted": true
+    },
+    {
+      "id": "gdelt-6ce8a4c81e8a",
+      "title": "Teams race to rescue at least 50 trapped miners after India coalmine blast",
+      "summary": "Teams race to rescue at least 50 trapped miners after India coalmine blast",
+      "location": "global",
+      "vertical": "news",
+      "tone": 0,
+      "volume": 5,
+      "score": 0.5234,
+      "sources": [
+        "https://www.theguardian.com/world/2026/dec/15/india-coalmine-explosion-miners-trapped-chinakuri-mine",
+        "https://www.nytimes.com/2026/12/14/world/asia/india-coal-mine-explosion.html",
+        "https://www.aljazeera.com/news/2026/12/15/at-least-50-miners-trapped-in-an-indian-coal-mine-36-hours-after-blast?traffic_source=rss",
+        "https://www.aljazeera.com/gallery/2026/12/15/photos-rescue-teams-race-to-save-trapped-coal-miners-in-west-bengal-india?traffic_source=rss",
+        "https://news.google.com/rss/articles/CBMivAFBVV95cUxOb2ZCQWd6TzFrWDUtZlhpbE1ndTFoZkh3VTBwcVJzS0JXMnU4RVJscDJETENiUHN3b0NuT0FpMXV5bFJVaDh3S05FNVp4aHNkZnZqMmh1TkdNdUNFN1k4MndMVUlXWVlkRk9Sd2ZFNmJRXzh4WFhkdnlFank3NnBxa3hseVk3dmYwNnZINXpjZ2hVVE10LTAxREd0TUFFVVlUV3JRY2pTcE0zeElra2JXSHZJY0xjc2RZVEZTRQ?oc=5"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T10:53:25.000Z",
+      "authoritative": true,
+      "authority_sources": 3,
+      "soft": false,
+      "promoted": false
     },
     {
       "id": "gdelt-7bf6153eaf25",
@@ -171,13 +152,13 @@
       "vertical": "news",
       "tone": 0,
       "volume": 4,
-      "score": 0.5246,
+      "score": 0.5128,
       "sources": [
         "https://www.bbc.co.uk/news/articles/c5vg2j7zp4mvo?at_medium=RSS&at_campaign=rss",
         "https://www.theguardian.com/music/2026/dec/15/dionne-warwick-announces-retirement-from-performing",
         "https://www.standard.co.uk/culture/music/dionne-warwick-hollywood-walk-of-fame-new-york-friends-instagram-b1309051.html"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T11:08:09.000Z",
       "authoritative": true,
       "authority_sources": 3,
@@ -185,24 +166,24 @@
       "promoted": false
     },
     {
-      "id": "gdelt-eb52b88615cc",
-      "title": "Pressley resigns as Dundee manager",
-      "summary": "Pressley resigns as Dundee manager",
+      "id": "gdelt-e955ace75b74",
+      "title": "Three people injured after planes clip tails at JFK airport in New York",
+      "summary": "Three people injured after planes clip tails at JFK airport in New York",
       "location": "global",
-      "vertical": "sport",
+      "vertical": "news",
       "tone": 0,
-      "volume": 6,
-      "score": 0.4892,
+      "volume": 5,
+      "score": 0.495,
       "sources": [
-        "https://www.bbc.co.uk/sport/football/articles/ckp80gqn592no?at_medium=RSS&at_campaign=rss",
-        "https://www.bbc.co.uk/sport/football/videos/cm3wgv8nnl03o?at_medium=RSS&at_campaign=rss",
-        "https://www.skysports.com/football/news/12040/13624032/steven-pressley-resigns-from-dundee-head-coach-role-after-kilmarnock-defeat-in-scottish-premiership"
+        "https://www.bbc.co.uk/news/articles/cqvg20m52zm1o?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/us-news/2026/dec/15/plane-collision-jfk-airport",
+        "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOOGdvOXJsQ3pnd0g2UzFLRVhmMERkdVNQMUFUTE9Ed1JLc2dSQ0NHc1poWWNLN2FNMmtuZmh4dkV4SGgyMlo5MU9GWkU1RGxjWUd2MUJNWWh5Q2pXVVlpVFJ2T3poMVBQZ2FscXYya09tMk1iSGpBODF2clZZY1VvR2hSa3ZaUHRINU9wT2VhekJwVVE1aDBRWjZ6emVWcTlhQk1Nd2pVcU4wX3M?oc=5"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T11:09:31.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:55:23.000Z",
       "authoritative": true,
       "authority_sources": 2,
-      "soft": true,
+      "soft": false,
       "promoted": false
     },
     {
@@ -219,7 +200,7 @@
         "https://www.espn.com/football/story/_/id/50776692/man-united-relegation-premier-league-chelsea-man-city",
         "https://news.google.com/rss/articles/CBMivwFBVV95cUxNR2dYN0Fqb3NjSm55RU1PMjE1dWoweTF3amR4akVfbUh4UmNvYzJhU0JoS0FwYkhPWmU2aE5yS0lhZTJDbGxZYTVFcC1GN0ZPa3BHMmcxOWlXWk1iMlNsSUUtaGVIR1RmSnRNTy1mSWRPdE1pT3F0djlrYlgtMEhnU1ZhdW9wZ084dHg2akdLZjZnODYzdkhKbUV1VXlmTzMzMTVXelF6YTlYekZfLV9UUDZ0T3g4TjQwZTMyXzc4cw?oc=5"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T16:53:13.000Z",
       "authoritative": true,
       "authority_sources": 2,
@@ -240,11 +221,114 @@
         "https://www.espn.com/football/story/_/id/50788418/women-champions-league-barcelona-chelsea-arsenal-bayern",
         "https://www.espn.com/football/story/_/id/50540247/womens-champions-league-permutations-qualified"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T17:04:59.000Z",
       "authoritative": true,
       "authority_sources": 2,
       "soft": true,
+      "promoted": false
+    },
+    {
+      "id": "gdelt-8dd191e2627d",
+      "title": "Russia and Ukraine to swap 3,000 prisoners in largest exchange of war",
+      "summary": "Russia and Ukraine to swap 3,000 prisoners in largest exchange of war",
+      "location": "global",
+      "vertical": "news",
+      "tone": 0,
+      "volume": 3,
+      "score": 0.4657,
+      "sources": [
+        "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/world/2026/dec/15/russia-ukraine-prisoner-exchange"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:55:35.000Z",
+      "authoritative": true,
+      "authority_sources": 2,
+      "soft": false,
+      "promoted": false
+    },
+    {
+      "id": "gdelt-b91189c641fb",
+      "title": "'Some of them I do not like': Trump on G20 leaders",
+      "summary": "'Some of them I do not like': Trump on G20 leaders",
+      "location": "global",
+      "vertical": "news",
+      "tone": 0,
+      "volume": 3,
+      "score": 0.4646,
+      "sources": [
+        "https://www.bbc.co.uk/news/videos/crjwjed5jn2vo?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/us-news/live/2026/dec/15/donald-trump-g20-energy-ai-fisa-bbc-china-latest-news-updates",
+        "https://news.google.com/rss/articles/CBMixAFBVV95cUxPYXFOR2xNODZkbG8yU25XclF2LW84NmdrYzhyNFNndEV6blh3M3FTaXRyQl9sSTdyNmY5dmVTTHZBOENoT1BQWk8zR2RHSXlodl9ocllsVXBCdXFTd1lURmtoeHF0U2EzZlhIcU05TlRMZWNaSXJNSUtENGFWcVNFMkRBdnFpcFhoWmdCS3FiUzZMalZJeVVBTWNWamVHQlQtbV9ZZUNIWHRGc3pReHBZSXZmbGtxVi1CdkJ0RjNMMUtNQ3d3?oc=5"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:49:02.000Z",
+      "authoritative": true,
+      "authority_sources": 2,
+      "soft": false,
+      "promoted": false
+    },
+    {
+      "id": "gdelt-63b584ba8528",
+      "title": "Water firms to cut bills by £209m over poor performance, Ofwat says",
+      "summary": "Water firms to cut bills by £209m over poor performance, Ofwat says",
+      "location": "global",
+      "vertical": "news",
+      "tone": 0,
+      "volume": 3,
+      "score": 0.4643,
+      "sources": [
+        "https://www.bbc.co.uk/news/articles/c5y4j3v7eydeo?at_medium=RSS&at_campaign=rss",
+        "https://www.standard.co.uk/news/london/ofwat-london-water-companies-thames-affinity-water-b1309118.html",
+        "https://www.standard.co.uk/business/business-news/ofwat-andy-burnham-southern-water-households-affinity-water-b1309075.html"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:47:19.000Z",
+      "authoritative": true,
+      "authority_sources": 2,
+      "soft": false,
+      "promoted": false
+    },
+    {
+      "id": "gdelt-6dd61a498088",
+      "title": "Pressley resigns as Dundee head coach",
+      "summary": "Pressley resigns as Dundee head coach",
+      "location": "global",
+      "vertical": "sport",
+      "tone": 0,
+      "volume": 5,
+      "score": 0.4627,
+      "sources": [
+        "https://www.bbc.co.uk/sport/football/articles/ckp80gqn592no?at_medium=RSS&at_campaign=rss",
+        "https://www.skysports.com/football/news/12040/13624032/steven-pressley-resigns-from-dundee-head-coach-role-after-kilmarnock-defeat-in-scottish-premiership"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T10:49:00.000Z",
+      "authoritative": true,
+      "authority_sources": 2,
+      "soft": true,
+      "promoted": false
+    },
+    {
+      "id": "gdelt-7b6ad599b57f",
+      "title": "Hackers access Sainsbury’s customers’ personal data after cyber-attack",
+      "summary": "Hackers access Sainsbury’s customers’ personal data after cyber-attack",
+      "location": "global",
+      "vertical": "news",
+      "tone": 0,
+      "volume": 3,
+      "score": 0.4612,
+      "sources": [
+        "https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack",
+        "https://www.standard.co.uk/news/london/sainsbury-s-festive-orders-cyber-attack-b1309117.html",
+        "https://www.standard.co.uk/news/uk/sainsbury-andy-burnham-new-look-nectar-argos-b1309090.html"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:29:26.000Z",
+      "authoritative": true,
+      "authority_sources": 2,
+      "soft": false,
       "promoted": false
     },
     {
@@ -255,54 +339,14 @@
       "vertical": "news",
       "tone": 0,
       "volume": 3,
-      "score": 0.4686,
+      "score": 0.4607,
       "sources": [
         "https://www.bbc.co.uk/news/articles/cmkg5kngejlwo?at_medium=RSS&at_campaign=rss",
-        "https://www.standard.co.uk/showbiz/celebrity-news/clare-balding-lauren-laverne-anita-rani-bbc-sigourney-weaver-b1309111.html",
+        "https://www.standard.co.uk/news/uk/clare-balding-lauren-laverne-alan-carr-bbc-sigourney-weaver-b1309111.html",
         "https://www.standard.co.uk/showbiz/clare-balding-desert-island-discs-host-lauren-laverne-b1309101.html"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T13:04:13.000Z",
-      "authoritative": true,
-      "authority_sources": 2,
-      "soft": false,
-      "promoted": false
-    },
-    {
-      "id": "gdelt-f6996eb5d417",
-      "title": "UK stance on Ukraine unchanged, Burnham says after Johnson criticism",
-      "summary": "UK stance on Ukraine unchanged, Burnham says after Johnson criticism",
-      "location": "global",
-      "vertical": "news",
-      "tone": 0,
-      "volume": 3,
-      "score": 0.4605,
-      "sources": [
-        "https://www.bbc.co.uk/news/articles/c6wy4rxn0141o?at_medium=RSS&at_campaign=rss",
-        "https://www.standard.co.uk/news/politics/andy-burnham-boris-johnson-vladimir-putin-ukraine-russia-b1309022.html"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T12:17:43.000Z",
-      "authoritative": true,
-      "authority_sources": 2,
-      "soft": false,
-      "promoted": false
-    },
-    {
-      "id": "gdelt-e9cc1e6d4969",
-      "title": "Billionaire Warren Buffett leaves millions for longtime employees",
-      "summary": "Billionaire Warren Buffett leaves millions for longtime employees",
-      "location": "global",
-      "vertical": "news",
-      "tone": 0,
-      "volume": 3,
-      "score": 0.4586,
-      "sources": [
-        "https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo?at_medium=RSS&at_campaign=rss",
-        "https://www.theguardian.com/us-news/2026/dec/14/warren-buffett-will-employees-details"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T12:06:41.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:26:28.000Z",
       "authoritative": true,
       "authority_sources": 2,
       "soft": false,
@@ -321,8 +365,8 @@
         "https://www.bbc.co.uk/sport/football/articles/cvkg50wd413ko?at_medium=RSS&at_campaign=rss",
         "https://www.espn.com/football/story/_/id/50787864/hull-city-premier-league-oli-mcburnie"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T17:00:07.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T18:14:26.000Z",
       "authoritative": true,
       "authority_sources": 2,
       "soft": true,
@@ -341,8 +385,8 @@
         "https://www.theguardian.com/sport/2026/dec/15/jacksonville-jaguars-trevor-lawrence-nfl-concussion-protocol-pittsburgh-steelers",
         "https://www.espn.com/nfl/story/_/id/50786598/jaguars-place-qb-lawrence-concussion-protocol-win"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T17:25:51.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T19:01:17.000Z",
       "authoritative": true,
       "authority_sources": 2,
       "soft": true,
@@ -361,8 +405,8 @@
         "https://www.skysports.com/boxing/news/12040/13623952/daniel-dubois-would-take-anthony-joshua-rematch-in-a-heartbeat-promoter-frank-warren-says-after-tyson-fury-defeat",
         "https://www.espn.com/boxing/story/_/id/50781570/frank-warren-anthony-joshua-daniel-dubois-rematch"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T17:25:51.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T19:01:17.000Z",
       "authoritative": true,
       "authority_sources": 2,
       "soft": true,
@@ -381,8 +425,68 @@
         "https://www.skysports.com/f1/news/12040/13623926/fred-vasseur-lewis-hamilton-and-charles-leclerc-will-be-shocked-by-ferrari-team-principals-sudden-exit-says-martin-brundle",
         "https://www.espn.com/f1/story/_/id/50787669/martin-brundle-fred-vasseur-ferrari"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T17:25:51.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T19:01:17.000Z",
+      "authoritative": true,
+      "authority_sources": 2,
+      "soft": false,
+      "promoted": false
+    },
+    {
+      "id": "gdelt-68dd19dff111",
+      "title": "London Tube strikes: What you need to know",
+      "summary": "London Tube strikes: What you need to know",
+      "location": "london",
+      "vertical": "news",
+      "tone": 0,
+      "volume": 2,
+      "score": 0.4486,
+      "sources": [
+        "https://www.bbc.co.uk/news/articles/c0ljyd03n88o?at_medium=RSS&at_campaign=rss",
+        "https://www.standard.co.uk/news/london/tube-strike-christmas-rmt-london-underground-super-saturday-b1308911.html"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T14:16:54.000Z",
+      "authoritative": true,
+      "authority_sources": 2,
+      "soft": false,
+      "promoted": false
+    },
+    {
+      "id": "gdelt-6d547c7eeb3e",
+      "title": "Dangerous AI incident could be weeks away, warns PM",
+      "summary": "Dangerous AI incident could be weeks away, warns PM",
+      "location": "global",
+      "vertical": "news",
+      "tone": 0,
+      "volume": 2,
+      "score": 0.439,
+      "sources": [
+        "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
+        "https://www.standard.co.uk/news/politics/andy-burnham-ai-incident-dangerous-b1309033.html"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:21:46.000Z",
+      "authoritative": true,
+      "authority_sources": 2,
+      "soft": false,
+      "promoted": false
+    },
+    {
+      "id": "gdelt-15f9f9c25ff2",
+      "title": "Man found guilty of murdering friend whose body was found in freezer",
+      "summary": "Man found guilty of murdering friend whose body was found in freezer",
+      "location": "global",
+      "vertical": "news",
+      "tone": 0,
+      "volume": 2,
+      "score": 0.4376,
+      "sources": [
+        "https://www.bbc.co.uk/news/articles/c5742ykn02vro?at_medium=RSS&at_campaign=rss",
+        "https://www.standard.co.uk/news/crime/merseyside-police-liverpool-crown-court-merseyside-wilko-stephen-fry-b1309096.html"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:13:52.000Z",
       "authoritative": true,
       "authority_sources": 2,
       "soft": false,
@@ -396,12 +500,12 @@
       "vertical": "news",
       "tone": 0,
       "volume": 2,
-      "score": 0.4483,
+      "score": 0.4365,
       "sources": [
         "https://www.bbc.co.uk/news/articles/c6wy94d84533o?at_medium=RSS&at_campaign=rss",
         "https://www.ft.com/content/36fb060d-0837-4387-87a8-8ddd108de413?syn-25a6b1a6=1"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T13:07:23.000Z",
       "authoritative": true,
       "authority_sources": 2,
@@ -409,125 +513,24 @@
       "promoted": false
     },
     {
-      "id": "gdelt-6d547c7eeb3e",
-      "title": "Dangerous AI incident could be weeks away, warns PM",
-      "summary": "Dangerous AI incident could be weeks away, warns PM",
-      "location": "global",
-      "vertical": "news",
-      "tone": 0,
-      "volume": 3,
-      "score": 0.4453,
-      "sources": [
-        "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
-        "https://www.standard.co.uk/news/politics/andy-burnham-ai-incident-dangerous-b1309033.html",
-        "https://www.standard.co.uk/news/tech/andy-burnham-miami-ed-miliband-john-healey-prime-minister-b1309030.html"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T10:49:58.000Z",
-      "authoritative": true,
-      "authority_sources": 2,
-      "soft": false,
-      "promoted": false
-    },
-    {
-      "id": "gdelt-0096b952e886",
-      "title": "Morocco appoints first ambassador to Israel to deepen ties",
-      "summary": "Morocco appoints first ambassador to Israel to deepen ties",
-      "location": "global",
-      "vertical": "news",
-      "tone": 0,
-      "volume": 2,
-      "score": 0.4398,
-      "sources": [
-        "https://www.theguardian.com/world/2026/dec/14/morocco-appoints-first-israel-ambassador",
-        "https://www.aljazeera.com/news/2026/12/15/who-is-zineb-bentahila-moroccos-first-ambassador-to-israel?traffic_source=rss"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T12:18:24.000Z",
-      "authoritative": true,
-      "authority_sources": 2,
-      "soft": false,
-      "promoted": false
-    },
-    {
-      "id": "gdelt-3b4e52449a61",
-      "title": "Jaguars beat Steelers to take step closer to AFC South title",
-      "summary": "Jaguars beat Steelers to take step closer to AFC South title",
+      "id": "gdelt-f9101a137e5b",
+      "title": "Premier League: 10 talking points from the weekend’s action",
+      "summary": "Premier League: 10 talking points from the weekend’s action",
       "location": "global",
       "vertical": "sport",
       "tone": 0,
-      "volume": 2,
-      "score": 0.4391,
+      "volume": 4,
+      "score": 0.4185,
       "sources": [
-        "https://www.bbc.co.uk/sport/american-football/videos/cwdr18ymmpv6o?at_medium=RSS&at_campaign=rss",
-        "https://www.espn.com/nfl/story/_/id/50771972/2026-nfl-week-14-pittsburgh-steelers-jacksonville-jaguars"
+        "https://www.theguardian.com/football/2026/dec/14/premier-league-10-talking-points-from-the-weekends-action",
+        "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaDJyUkhBeWViNVlHRVA0UlFWcHg0Q2NSd3pJQWpZblh4TWctZ2Y5SzZUT2lSU2diVXdsRFFaaFpscGowNEpUSVNVR2lucm1nbXF1ZHlzTFM3QTNJQnJtNnJTbU02ZnZMeUFqSXcyNVhrQ092NERMQWRsNkxvLTh3aDZCcjNXWUxLbFVCU05EdVBqZkkzTUlQWnpGQ0NTb2RWOFI4Tk0ySG4wU21Ja3c?oc=5",
+        "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcDVKWkZwQ3Q0bUtIQWg3cm1uQXZJT1hNSW5FMnEza3A1MUR1c3BNVDI2RGk3aldIQkR1Yld6NUM4VjFKZm1WeXJUNUtEMy0yMWZKWmwxV3RaTmxlTTIwUWxSRUp4akNhdkczRVlCamFEVnh3TDIwb3ZYdWhpZmkxWTdQdl9UcFBEMVpSaGNUZkRuMFBTUjJlWXQ2NmZGVFIxTi10YzVjSDZHM2JIa2ZWYW5oRFU?oc=5"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T12:14:23.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:36:25.000Z",
       "authoritative": true,
-      "authority_sources": 2,
+      "authority_sources": 1,
       "soft": true,
-      "promoted": false
-    },
-    {
-      "id": "gdelt-d0d01da01b30",
-      "title": "How Gadi Eisenkot Navigated Intrigue and Deception to Become Israel’s Prime Minister",
-      "summary": "How Gadi Eisenkot Navigated Intrigue and Deception to Become Israel’s Prime Minister",
-      "location": "global",
-      "vertical": "news",
-      "tone": 0,
-      "volume": 3,
-      "score": 0.437,
-      "sources": [
-        "https://www.nytimes.com/2026/12/15/world/middleeast/israel-eisenkot-prime-minister.html",
-        "https://www.bbc.co.uk/bitesize/articles/z84w9ty?at_medium=RSS&at_campaign=rss"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T10:02:23.000Z",
-      "authoritative": true,
-      "authority_sources": 2,
-      "soft": false,
-      "promoted": false
-    },
-    {
-      "id": "gdelt-b0431261800b",
-      "title": "Tube strike talks continue between TfL and RMT",
-      "summary": "Tube strike talks continue between TfL and RMT",
-      "location": "london",
-      "vertical": "news",
-      "tone": 0,
-      "volume": 3,
-      "score": 0.4296,
-      "sources": [
-        "https://www.bbc.co.uk/news/articles/ckq6e1dyqly7o?at_medium=RSS&at_campaign=rss",
-        "https://www.standard.co.uk/news/london/tube-strikes-talks-rmt-london-underground-drivers-christmas-b1308901.html",
-        "https://www.standard.co.uk/news/london/tube-strikes-rmt-thursday-saturday-underground-disruption-b1308817.html"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T09:19:40.000Z",
-      "authoritative": true,
-      "authority_sources": 2,
-      "soft": false,
-      "promoted": false
-    },
-    {
-      "id": "gdelt-b8a1ddde2e51",
-      "title": "Canada and India Reach Sweeping Trade Deal",
-      "summary": "Canada and India Reach Sweeping Trade Deal",
-      "location": "global",
-      "vertical": "news",
-      "tone": 0,
-      "volume": 2,
-      "score": 0.4289,
-      "sources": [
-        "https://www.nytimes.com/2026/12/12/world/canada/canada-india-trade-deal.html",
-        "https://www.aljazeera.com/features/2026/12/15/india-to-buy-500bn-of-us-goods-under-trade-deal-how-did-they-get-here?traffic_source=rss"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T11:15:33.000Z",
-      "authoritative": true,
-      "authority_sources": 2,
-      "soft": false,
       "promoted": false
     },
     {
@@ -543,8 +546,27 @@
         "https://www.espn.com/football/story/_/id/50787460/transfer-rumors-news-bayern-arsenal-havertz-kane",
         "https://news.google.com/rss/articles/CBMie0FVX3lxTE5xTnVHc2swZ1VuNG9FUXozc2lhdVUwZU95aXhqUGZuTzdiRDd4bm9DYmxEUTN4aFBVak9CUkRPUGhRWVRibm5SVHhLdEp4N2JTNEdYVWJ4UFVwaFNOcUJGQmlGY0JKdVoxLUp4eDlvV3RfdURTRDBMc0Y4aw?oc=5"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T15:04:29.000Z",
+      "authoritative": true,
+      "authority_sources": 1,
+      "soft": true,
+      "promoted": false
+    },
+    {
+      "id": "gdelt-ed8f059b40f1",
+      "title": "Thomas Frank bemoans ‘horrendous’ two-legged Carabao Cup semi-finals",
+      "summary": "Thomas Frank bemoans ‘horrendous’ two-legged Carabao Cup semi-finals",
+      "location": "global",
+      "vertical": "sport",
+      "tone": 0,
+      "volume": 3,
+      "score": 0.4013,
+      "sources": [
+        "https://www.theguardian.com/football/2026/dec/15/thomas-frank-carabao-cup-semi-final-crystal-palace-sunderland"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:30:27.000Z",
       "authoritative": true,
       "authority_sources": 1,
       "soft": true,
@@ -558,11 +580,11 @@
       "vertical": "sport",
       "tone": 0,
       "volume": 3,
-      "score": 0.4071,
+      "score": 0.3953,
       "sources": [
         "https://www.bbc.co.uk/sport/football/articles/cmn90r30nj5wo?at_medium=RSS&at_campaign=rss"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T12:55:52.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -577,12 +599,12 @@
       "vertical": "sport",
       "tone": 0,
       "volume": 2,
-      "score": 0.4053,
+      "score": 0.3936,
       "sources": [
         "https://www.bbc.co.uk/sport/cricket/articles/cwx2e8lkk5v2o?at_medium=RSS&at_campaign=rss",
         "https://www.skysports.com/cricket/news/12040/13624008/jonathan-trott-bangladesh-confirm-former-england-batter-as-new-head-coach-leaving-ecb-seeking-lions-replacement"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T09:00:00.000Z",
       "authoritative": true,
       "authority_sources": 2,
@@ -597,11 +619,11 @@
       "vertical": "sport",
       "tone": 0,
       "volume": 3,
-      "score": 0.4025,
+      "score": 0.3907,
       "sources": [
         "https://www.bbc.co.uk/sport/articles/crpdwgxw92d2o?at_medium=RSS&at_campaign=rss"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T12:29:24.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -609,24 +631,22 @@
       "promoted": false
     },
     {
-      "id": "gdelt-f9101a137e5b",
-      "title": "Premier League: 10 talking points from the weekend’s action",
-      "summary": "Premier League: 10 talking points from the weekend’s action",
+      "id": "gdelt-d4a5e02210db",
+      "title": "Ars is looking to hire a senior AI reporter—apply if that's you!",
+      "summary": "Ars is looking to hire a senior AI reporter—apply if that's you!",
       "location": "global",
-      "vertical": "sport",
+      "vertical": "tech",
       "tone": 0,
-      "volume": 4,
-      "score": 0.3969,
+      "volume": 1,
+      "score": 0.3512,
       "sources": [
-        "https://www.theguardian.com/football/2026/dec/14/premier-league-10-talking-points-from-the-weekends-action",
-        "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaDJyUkhBeWViNVlHRVA0UlFWcHg0Q2NSd3pJQWpZblh4TWctZ2Y5SzZUT2lSU2diVXdsRFFaaFpscGowNEpUSVNVR2lucm1nbXF1ZHlzTFM3QTNJQnJtNnJTbU02ZnZMeUFqSXcyNVhrQ092NERMQWRsNkxvLTh3aDZCcjNXWUxLbFVCU05EdVBqZkkzTUlQWnpGQ0NTb2RWOFI4Tk0ySG4wU21Ja3c?oc=5",
-        "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcDVKWkZwQ3Q0bUtIQWg3cm1uQXZJT1hNSW5FMnEza3A1MUR1c3BNVDI2RGk3aldIQkR1Yld6NUM4VjFKZm1WeXJUNUtEMy0yMWZKWmwxV3RaTmxlTTIwUWxSRUp4akNhdkczRVlCamFEVnh3TDIwb3ZYdWhpZmkxWTdQdl9UcFBEMVpSaGNUZkRuMFBTUjJlWXQ2NmZGVFIxTi10YzVjSDZHM2JIa2ZWYW5oRFU?oc=5"
+        "https://arstechnica.com/staff/2026/12/ars-is-looking-to-hire-a-senior-ai-reporter-apply-if-thats-you/"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-15T10:24:09.000Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T13:30:27.000Z",
       "authoritative": true,
       "authority_sources": 1,
-      "soft": true,
+      "soft": false,
       "promoted": false
     },
     {
@@ -637,12 +657,12 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 2,
-      "score": 0.3575,
+      "score": 0.3457,
       "sources": [
         "https://www.ft.com/content/28a8f10a-e0d0-45af-b111-14c6f3314020?syn-25a6b1a6=1",
         "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSWVSekt2V1FqaDNBVlpSaWh4b08zbThDblpvNEpLQ1UzTl91OEw0SWE5cjhZMjg1cTNyU3dUeDQ1ZTZkcmVwcGtLTThMS1RyUW9kbTNlNTRPaXRJS3I5UEZfdlgtYTA0ZWZyMUl6azN0UHZjbjA5c1dhVERjdFhSblNzZnlRdHAwM1k3b1FGNFVmU2tNV1VFbDdmLVY?oc=5"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T10:09:57.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -657,11 +677,11 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 1,
-      "score": 0.3531,
+      "score": 0.3414,
       "sources": [
         "https://www.ft.com/content/d260038e-c603-47e5-bbc9-25c2d569dbb2?syn-25a6b1a6=1"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T12:34:00.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -676,11 +696,11 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 1,
-      "score": 0.3478,
+      "score": 0.3361,
       "sources": [
         "https://www.ft.com/content/2bc5c5c0-c12e-4c1e-934d-6b792bec5f3c?syn-25a6b1a6=1"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T12:03:27.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -695,11 +715,11 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 1,
-      "score": 0.3472,
+      "score": 0.3355,
       "sources": [
         "https://www.theverge.com/tech/1046993/insta360-toast-color-e-ink-spectra-6-digital-photo-frame"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T12:00:00.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -714,11 +734,11 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 1,
-      "score": 0.3472,
+      "score": 0.3355,
       "sources": [
         "https://www.theverge.com/ai-artificial-intelligence/1049455/2026-ai-films-movies-david-fincher-interpositive-ash-koosha-darren-aronofsky"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T12:00:00.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -733,11 +753,11 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 1,
-      "score": 0.3422,
+      "score": 0.3304,
       "sources": [
         "https://www.theverge.com/gadgets/1056214/fujifilm-warning-vibe-code-camera-software"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T11:30:59.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -752,11 +772,11 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 1,
-      "score": 0.3368,
+      "score": 0.3251,
       "sources": [
         "https://www.ft.com/content/86456843-6a53-4517-b295-d653ebf0b906?syn-25a6b1a6=1"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T11:00:07.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -771,12 +791,12 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 2,
-      "score": 0.3257,
+      "score": 0.3139,
       "sources": [
         "https://www.ft.com/content/afccdd30-4dc7-4f22-91e4-2749d60fc13e?syn-25a6b1a6=1",
         "https://news.google.com/rss/articles/CBMixwFBVV95cUxQM3RYVl9KbWVWc095ODNZdnNLYUNsSEFNb0Z2Y0FxQnNCektzSjNWUldpUVJzdnRqUURLOW9wZE9KMDh0N09mNkpPYU5yWU83NERYcHk4VEhaU19FRmRiaFZSSUxxTEdGWDYwR3dCNTZTY0ZVM3B2dG9mN1F6WEVSSDI3MzVPZjJ1NGtrQktYZjFSaHYweVp5SWpiOEptR2ZjWGlHcnVsWTFYbi1mQ1Y1Z0NqNFZhUlBQWTR6aG5YenVqOFItZUxN?oc=5"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T07:06:43.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -791,14 +811,34 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 1,
-      "score": 0.3238,
+      "score": 0.312,
       "sources": [
         "https://www.ft.com/content/b07a4ca6-6039-485a-8ceb-5f51c7cbdb9d?syn-25a6b1a6=1"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T09:44:45.000Z",
       "authoritative": true,
       "authority_sources": 1,
+      "soft": false,
+      "promoted": false
+    },
+    {
+      "id": "gdelt-2e7c993e80f3",
+      "title": "Apollo's Athene reveals data breach as AI-fuelled hacks surge",
+      "summary": "Apollo's Athene reveals data breach as AI-fuelled hacks surge",
+      "location": "global",
+      "vertical": "tech",
+      "tone": 0,
+      "volume": 2,
+      "score": 0.3104,
+      "sources": [
+        "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeFhlUWxoTFlpUnFDaHBVT3Z5TkQ0QVEzOHZyX2o0bEJyZXpoQlJjYmQyME1ZVC0xWUFjX256XzlSOUNOTlRVb2RpeGd0bmxGOVFaSEg1UEtFN2ZDQjBFWkJMd0VQYVFkM3FzYUk5aF9Db0JWNHdGM0JxRGRlZFZHMkxoSkdLbEFUbkFnSDE3RVM2ckUzbmJhLUYzeWh5MWV4WDBGZjU0Yw?oc=5",
+        "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRnZ3Rkp4UW1rQ0ZCWS1qelFidTBkeGE4cGp1Z1BpM0xvcmRUUXdkOXltcU10Mk5Kc3gxc2ZDelpGcWZzbUhEeTZDN3BRZHFFUGF2QnY4QXlyNThxSFdxMjBRRGoycFE2WE9WWndpTVdsRXk1bzFNT3J4X1Z2WnNZTU1BZUxuZlhsdTQ4Z0FramhfMHRKM0oyeFE4Q1NkYTg?oc=5"
+      ],
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
+      "latest_seen": "2026-12-15T12:31:56.000Z",
+      "authoritative": false,
+      "authority_sources": 0,
       "soft": false,
       "promoted": false
     },
@@ -810,12 +850,12 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 2,
-      "score": 0.3123,
+      "score": 0.3005,
       "sources": [
         "https://www.ft.com/content/a825f06a-ebb9-42d8-9cae-433dc71b181d?syn-25a6b1a6=1",
         "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZWFmMmVRSFFHQVhoWVdwenplb2xZZUN0ZHdOcXZXbkxEWEdValdnQzBIZW41M1IzcnlTejk4STRHQWFHX2daZ09rNGFnNmVTcnZXRE0xdVpxV014WnZCekg0S2s5dzVlS2F5NS1EdUVVNnAtVmNnakhZSjZaN1ZRUEFtemJIYS1ZLVlSdnVBMC00RmhYUWRtN1ZqNDBXX3ZnUVo2QVZfXzBoNTR3OEN3cG9UNA?oc=5"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T05:49:44.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -830,11 +870,11 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 1,
-      "score": 0.2744,
+      "score": 0.2626,
       "sources": [
         "https://www.ft.com/content/87e9d3b1-e293-48aa-bb46-1cba41f74101?syn-25a6b1a6=1"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T05:00:28.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -849,11 +889,11 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 1,
-      "score": 0.2744,
+      "score": 0.2626,
       "sources": [
         "https://www.ft.com/content/fa2f3a8b-f163-450c-8f5e-8eadc8d00521?syn-25a6b1a6=1"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T05:00:28.000Z",
       "authoritative": true,
       "authority_sources": 1,
@@ -868,53 +908,15 @@
       "vertical": "tech",
       "tone": 0,
       "volume": 2,
-      "score": 0.2721,
+      "score": 0.2603,
       "sources": [
         "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMUNnV090dXREdmd6bnhRck02Q0hXNm82Tk5ZYTFhbjBleXhkSmk1VXl6ZlpCa1dUWENobEgzRnA2dG1tc1lYUExDMG9kRGZaQnRFcUMwNWY3NWVXR3cwaFZCZ0UyLUJxbXgzQkV3VEswQUNwam91NUJHMTUyT05sX1FkVlNwQWp4MU5Ca0M3dHJrWDdHQjF3cmJWaE9rWlc2ZnNwaERB?oc=5",
         "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTnNJMFhVa1IweXNEQlRBV2ZDYTRVbHViVWJtTGxQNmtWMjU2ZGw3Z1ZFU2o3eHNOQ0lqZXZFQmFqUC1rbGczTThkZFhxa25ER1FNYVU5V3RSM1dDbFQweXdDblpFZEk2cDhYUWZ2UDNMaWNlTXdLdDJHbWJtV09VaVNJTHI0bENaMlAyWHFBc1pXWnZybVpqZ3pSa0VsbmFrbl9aRA?oc=5"
       ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
+      "surfaced_at": "2026-12-15T14:22:29.598Z",
       "latest_seen": "2026-12-15T07:43:29.000Z",
       "authoritative": false,
       "authority_sources": 0,
-      "soft": false,
-      "promoted": false
-    },
-    {
-      "id": "gdelt-c167983b5567",
-      "title": "Oracle says it completed OpenAI project early, boosting investor outlook",
-      "summary": "Oracle says it completed OpenAI project early, boosting investor outlook",
-      "location": "global",
-      "vertical": "tech",
-      "tone": 0,
-      "volume": 1,
-      "score": 0.2178,
-      "sources": [
-        "https://www.ft.com/content/238c82c1-9208-474f-af95-f498b064698d?syn-25a6b1a6=1"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-14T23:34:33.000Z",
-      "authoritative": true,
-      "authority_sources": 1,
-      "soft": false,
-      "promoted": false
-    },
-    {
-      "id": "gdelt-8acc3e1300b9",
-      "title": "State AGs sue to block federal rule governing sports betting on prediction markets",
-      "summary": "State AGs sue to block federal rule governing sports betting on prediction markets",
-      "location": "global",
-      "vertical": "tech",
-      "tone": 0,
-      "volume": 1,
-      "score": 0.2169,
-      "sources": [
-        "https://www.theverge.com/policy/1056094/states-sue-cftc-block-federal-rule"
-      ],
-      "surfaced_at": "2026-12-15T13:14:37.438Z",
-      "latest_seen": "2026-12-14T23:29:12.000Z",
-      "authoritative": true,
-      "authority_sources": 1,
       "soft": false,
       "promoted": false
     }
