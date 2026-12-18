@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { OPENER_PREPAINT_SCRIPT } from "@/lib/homepage/opener";
 import { Arrival } from "@/components/arrival";
 import { Playfair_Display, Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
@@ -80,6 +81,7 @@ export default function RootLayout({
           <Nav />
           <main id="main-content" className="pt-16">{children}</main>
           <Footer />
+          <Analytics />
         </body>
     </html>
   );
