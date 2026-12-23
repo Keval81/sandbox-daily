@@ -1,0 +1,275 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+
+import { enqueueReel, listReelQueue } from "./x-queue";
+import { claimReel, moveReel, reelBuildFailed, reelReady, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
+
+const queueDir = () => mkdtemp(path.join(tmpdir(), "sd-reelqueue-"));
+const story = (slug: string) => ({ vertical: "news", slug, title: `Title of ${slug}`, siteUrl: "https://sandboxdaily.online" });
+const live = async () => true;
+const T0 = new Date("2026-12-23T09:00:00Z");
+const later = (ms: number) => new Date(T0.getTime() + ms);
+const alive = () => true;
+const dead = () => false;
+
+const entryOf = async (dir: string, slug: string) => (await listReelQueue(dir)).find((e) => e.slug === slug)!;
+const hasLock = async (dir: string) => existsSync(path.join(dir, ".lock", "build.lock"));
+
+async function builtReel(dir: string, slug: string): Promise<ReelBuild> {
+  const reelDir = path.join(dir, slug);
+  await mkdir(reelDir, { recursive: true });
+  await writeFile(path.join(reelDir, "reel.mp4"), `video of ${slug}`);
+  return {
+    reelDir,
+    video: path.join(reelDir, "reel.mp4"),
+    videoHash: createHash("sha256").update(`video of ${slug}`).digest("hex"),
+    cover: path.join(reelDir, "cover.jpg"),
+    caption: "A caption.\n\nhttps://sandboxdaily.online/news/a",
+    credits: 4,
+    report: path.join(reelDir, "report.json"),
+    version: 1,
+  };
+}
+
+test("claiming takes the oldest pending reel and marks it building", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("second"), new Date("2026-12-22T10:00:00Z"));
+  await enqueueReel(dir, story("first"), new Date("2026-12-21T10:00:00Z"));
+
+  const result = await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+
+  assert.equal(result.claimed?.slug, "first");
+  const entry = await entryOf(dir, "first");
+  assert.equal(entry.status, "building");
+  assert.equal(entry.buildingSince, T0.toISOString());
+  assert.equal((await entryOf(dir, "second")).status, "pending");
+});
+
+test("a second run while one reel is building claims nothing", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"), new Date("2026-12-21T10:00:00Z"));
+  await enqueueReel(dir, story("b"), new Date("2026-12-22T10:00:00Z"));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+
+  const second = await claimReel(dir, { isLive: live, pid: 200, now: later(60_000), pidAlive: alive });
+
+  assert.equal(second.claimed, null);
+  assert.match(second.reason ?? "", /a is building/);
+  assert.equal((await entryOf(dir, "b")).status, "pending");
+});
+
+test("two runs at the same moment never claim the same reel", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("only"));
+
+  const results = await Promise.all([1, 2, 3, 4].map((pid) => claimReel(dir, { isLive: live, pid, now: T0, pidAlive: alive })));
+
+  assert.equal(results.filter((r) => r.claimed).length, 1);
+});
+
+test("a reel whose page is not live yet is not claimed, and the lock is let go", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("not-yet"));
+
+  const result = await claimReel(dir, { isLive: async () => false, pid: 100, now: T0, pidAlive: alive });
+
+  assert.equal(result.claimed, null);
+  assert.match(result.reason ?? "", /nothing pending/);
+  assert.equal(await hasLock(dir), false);
+});
+
+test("a run that finds nothing to do changes nothing in the queue folder itself", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("not-yet"));
+  await claimReel(dir, { isLive: async () => false, pid: 100, now: T0, pidAlive: alive });
+  const before = await readdir(dir);
+
+  await claimReel(dir, { isLive: async () => false, pid: 101, now: later(60_000), pidAlive: alive });
+
+  assert.deepEqual(await readdir(dir), before);
+  assert.deepEqual(before.sort(), [".lock", "not-yet.json"]);
+});
+
+test("a finished build becomes ready and records where the reel is, its caption, cost and hash", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  const build = await builtReel(dir, "a");
+
+  await reelReady(dir, "a", build, later(1_800_000));
+
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.status, "ready");
+  assert.equal(entry.reelDir, build.reelDir);
+  assert.equal(entry.video, build.video);
+  assert.equal(entry.videoHash, build.videoHash);
+  assert.equal(entry.cover, build.cover);
+  assert.equal(entry.caption, build.caption);
+  assert.equal(entry.credits, 4);
+  assert.equal(entry.report, build.report);
+  assert.equal(entry.version, 1);
+  assert.equal(entry.readyAt, later(1_800_000).toISOString());
+  assert.equal(entry.buildingSince, undefined);
+  assert.equal(await hasLock(dir), false);
+});
+
+test("a reel is not ready when the hash does not match the video on disk", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  const build = await builtReel(dir, "a");
+
+  await assert.rejects(reelReady(dir, "a", { ...build, videoHash: "0".repeat(64) }), /hash .* does not match/);
+  assert.equal((await entryOf(dir, "a")).status, "building");
+});
+
+test("only a building reel can become ready", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"));
+
+  await assert.rejects(reelReady(dir, "a", await builtReel(dir, "a")), /a is pending, expected building/);
+});
+
+test("the first failed build goes back to pending quietly, keeping the reason", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+
+  const status = await reelBuildFailed(dir, "a", "check failed: length");
+
+  assert.equal(status, "pending");
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.status, "pending");
+  assert.equal(entry.attempts, 1);
+  assert.equal(entry.lastError, "check failed: length");
+  assert.equal(entry.error, undefined);
+  assert.equal(await hasLock(dir), false);
+});
+
+test("the second failed build is failed for good, with the reason", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await reelBuildFailed(dir, "a", "first reason");
+  const retry = await claimReel(dir, { isLive: live, pid: 101, now: later(900_000), pidAlive: alive });
+  assert.equal(retry.claimed?.attempts, 1);
+  assert.equal(retry.claimed?.lastError, "first reason");
+
+  const status = await reelBuildFailed(dir, "a", "second reason");
+
+  assert.equal(status, "failed");
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.status, "failed");
+  assert.equal(entry.attempts, 2);
+  assert.equal(entry.error, "second reason");
+  const next = await claimReel(dir, { isLive: live, pid: 102, now: later(1_800_000), pidAlive: alive });
+  assert.equal(next.claimed, null);
+});
+
+test("a build whose process died is recovered on the next run and counts as one failed try", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+
+  const result = await claimReel(dir, { isLive: live, pid: 200, now: later(900_000), pidAlive: dead });
+
+  assert.equal(result.claimed?.slug, "a");
+  assert.equal(result.claimed?.attempts, 1);
+  assert.match(result.claimed?.lastError ?? "", /stopped without finishing/);
+  assert.equal((await entryOf(dir, "a")).status, "building");
+});
+
+test("a build older than the stale limit is recovered even when its process id is still in use", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await reelBuildFailed(dir, "a", "first");
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+
+  const result = await claimReel(dir, { isLive: live, pid: 200, now: later(STALE_BUILD_MS + 1), pidAlive: alive });
+
+  assert.equal(result.claimed, null);
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.status, "failed");
+  assert.match(entry.error ?? "", /stopped without finishing/);
+});
+
+test("a building entry with no lock at all is recovered too", async () => {
+  const dir = await queueDir();
+  await writeFile(
+    path.join(dir, "orphan.json"),
+    JSON.stringify({ vertical: "news", slug: "orphan", title: "T", url: "u", status: "building", queuedAt: "2026-12-20T10:00:00Z", buildingSince: "2026-12-20T11:00:00Z" })
+  );
+
+  const result = await claimReel(dir, { isLive: live, pid: 200, now: T0, pidAlive: alive });
+
+  assert.equal(result.claimed?.slug, "orphan");
+  assert.equal(result.claimed?.attempts, 1);
+});
+
+test("entries written before the new states still read, and are never claimed", async () => {
+  const dir = await queueDir();
+  const old = { vertical: "tech", slug: "old", title: "Old", url: "u", status: "made", queuedAt: "2026-12-15T15:06:53.129Z", video: "/x/reel.mp4", madeAt: "2026-12-15T15:24:14.378Z" };
+  await writeFile(path.join(dir, "old.json"), JSON.stringify(old));
+
+  const result = await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+
+  assert.equal(result.claimed, null);
+  assert.deepEqual(JSON.parse(await readFile(path.join(dir, "old.json"), "utf-8")), old);
+  assert.equal((await listReelQueue(dir))[0].status, "made");
+});
+
+test("a ready reel can be approved then posted, and a posted reel can never move again", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await reelReady(dir, "a", await builtReel(dir, "a"));
+
+  await moveReel(dir, "a", "approved");
+  await moveReel(dir, "a", "posted", { postIds: { facebook: "1", instagram: "2" } }, later(5_000));
+
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.status, "posted");
+  assert.deepEqual(entry.postIds, { facebook: "1", instagram: "2" });
+  assert.equal(entry.postedAt, later(5_000).toISOString());
+  await assert.rejects(moveReel(dir, "a", "approved"), /a is posted and cannot become approved/);
+  await assert.rejects(moveReel(dir, "a", "posted"), /a is posted and cannot become posted/);
+});
+
+test("a reel that was never approved cannot be posted", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await reelReady(dir, "a", await builtReel(dir, "a"));
+
+  await assert.rejects(moveReel(dir, "a", "posted"), /a is ready and cannot become posted/);
+});
+
+test("a ready reel can be rejected, and a failed post keeps its reason", async () => {
+  const dir = await queueDir();
+  for (const slug of ["no", "broke"]) {
+    await enqueueReel(dir, story(slug));
+    await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+    await reelReady(dir, slug, await builtReel(dir, slug));
+  }
+
+  await moveReel(dir, "no", "rejected");
+  await moveReel(dir, "broke", "approved");
+  await moveReel(dir, "broke", "post_failed", { error: "Instagram refused the upload" });
+
+  assert.equal((await entryOf(dir, "no")).status, "rejected");
+  const broke = await entryOf(dir, "broke");
+  assert.equal(broke.status, "post_failed");
+  assert.equal(broke.error, "Instagram refused the upload");
+});
+
+test("moving a reel that is not in the queue says where it looked", async () => {
+  const dir = await queueDir();
+
+  await assert.rejects(moveReel(dir, "ghost", "approved"), /not in the reels queue: ghost/);
+});

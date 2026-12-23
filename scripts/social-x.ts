@@ -1,4 +1,6 @@
+import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { claimReel, reelBuildFailed, reelReady, type ReelBuild } from "../src/lib/social/reel-queue";
 import { dueReels, dueXPosts, listReelQueue, listXQueue, markReel, markXPost, composeXPost, queuePublishedReel, queuePublishedStory, enqueueXPost, enqueueYouTubeStill } from "../src/lib/social/x-queue";
 import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
 
@@ -16,8 +18,16 @@ import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
  * queue (SD_QUEUE_KIND=youtube), where entries carry the story's `image`.
  *
  * `npm run social:reels -- <command>` is the reel job queue (SD_QUEUE_KIND=reels).
- * Entries carry the story's `title`; `made <slug> <videoPath>` replaces `posted`,
- * and `due` lists pending reels without a composed `text`.
+ * Entries carry the story's `title`, and `due` lists pending reels without a
+ * composed `text`. The build job (ssnn-outputs/reel-agent, `npm run queue`) uses:
+ *
+ *   claim --pid <pid of the build run>   oldest pending reel with a live page becomes `building`;
+ *                                        prints {"claimed": entry or null, "reason"}; one build at a time
+ *   ready <slug> <result.json>           the build passed its checks (file holds reelDir, video,
+ *                                        videoHash, cover, caption, credits, report, version)
+ *   build-failed <slug> <reason>         first time back to `pending`, second time `failed`; prints the new state
+ *
+ * `made <slug> <videoPath>` is the old builder's ending and is kept for old entries.
  */
 const KIND = process.env.SD_QUEUE_KIND === "youtube" ? "youtube" : process.env.SD_QUEUE_KIND === "reels" ? "reels" : "x";
 const QUEUE = process.env.SD_X_QUEUE ?? path.join(process.cwd(), ".social-queue", KIND);
@@ -42,6 +52,22 @@ async function reels(command: string | undefined, slug: string | undefined, rest
     process.stdout.write(`queued ${slug}/${rest[0]}\n`);
     return;
   }
+  if (command === "claim") {
+    const pid = Number(process.argv[process.argv.indexOf("--pid") + 1]);
+    if (!process.argv.includes("--pid") || !Number.isInteger(pid) || pid <= 0) {
+      throw new Error(`claim needs --pid <process id of the build run> (got: ${process.argv.slice(3).join(" ") || "nothing"})`);
+    }
+    process.stdout.write(`${JSON.stringify(await claimReel(QUEUE, { isLive, pid }))}\n`);
+    return;
+  }
+  if (command === "ready" && slug && rest[0]) {
+    await reelReady(QUEUE, slug, JSON.parse(await readFile(rest[0], "utf-8")) as ReelBuild);
+    return;
+  }
+  if (command === "build-failed" && slug && rest.length > 0) {
+    process.stdout.write(`${await reelBuildFailed(QUEUE, slug, rest.join(" "))}\n`);
+    return;
+  }
   if (command === "made" && slug && rest[0]) {
     await markReel(QUEUE, slug, { status: "made", video: rest[0] });
     return;
@@ -50,7 +76,7 @@ async function reels(command: string | undefined, slug: string | undefined, rest
     await markReel(QUEUE, slug, { status: "failed", error: rest.join(" ") });
     return;
   }
-  throw new Error(`usage: social-reels due | list | add <vertical> <slug> | made <slug> <videoPath> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
+  throw new Error(`usage: social-reels due | list | add <vertical> <slug> | claim --pid <pid> | ready <slug> <result.json> | build-failed <slug> <reason> | made <slug> <videoPath> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
 }
 
 async function main(): Promise<void> {

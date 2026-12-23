@@ -1,0 +1,197 @@
+import { createHash } from "node:crypto";
+import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { listReelQueue, type ReelQueueEntry, type ReelStatus } from "./x-queue";
+
+/** A build runs about half an hour; past this the run that held the lock is taken for dead. */
+export const STALE_BUILD_MS = 3 * 60 * 60 * 1000;
+const MAX_FAILED_BUILDS = 2;
+const STOPPED = "the build stopped without finishing (its run died or was killed)";
+
+export interface ReelBuild {
+  reelDir: string;
+  video: string;
+  videoHash: string;
+  cover: string;
+  caption: string;
+  credits: number;
+  report: string;
+  version: number;
+}
+
+interface BuildLock {
+  pid: number;
+  at: string;
+  slug: string | null;
+}
+
+export interface ClaimOptions {
+  isLive: (url: string) => Promise<boolean>;
+  /** The long-lived run doing the build, so a dead run can be told from a slow one. */
+  pid: number;
+  now?: Date;
+  pidAlive?: (pid: number) => boolean;
+}
+
+export type ClaimResult = { claimed: ReelQueueEntry; reason?: undefined } | { claimed: null; reason: string };
+
+const entryFile = (dir: string, slug: string): string => path.join(dir, `${slug}.json`);
+// In a subfolder: launchd watches the queue folder itself, and a lock made and removed there
+// by a run that found nothing to do would start the next run, for ever.
+const lockFile = (dir: string): string => path.join(dir, ".lock", "build.lock");
+const missing = (err: unknown): boolean => (err as NodeJS.ErrnoException).code === "ENOENT";
+
+async function readReel(dir: string, slug: string): Promise<ReelQueueEntry> {
+  try {
+    return JSON.parse(await readFile(entryFile(dir, slug), "utf-8")) as ReelQueueEntry;
+  } catch (err) {
+    if (missing(err)) throw new Error(`not in the reels queue: ${slug} (looked in ${dir})`);
+    throw err;
+  }
+}
+
+// Rename, so a run killed mid-write never leaves half an entry behind.
+async function writeReel(dir: string, entry: ReelQueueEntry): Promise<void> {
+  const file = entryFile(dir, entry.slug);
+  await writeFile(`${file}.tmp`, `${JSON.stringify(entry, null, 2)}\n`, "utf-8");
+  await rename(`${file}.tmp`, file);
+}
+
+function processAlive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return (err as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
+async function readLock(dir: string): Promise<BuildLock | "gone" | "unreadable"> {
+  try {
+    return JSON.parse(await readFile(lockFile(dir), "utf-8")) as BuildLock;
+  } catch (err) {
+    return missing(err) ? "gone" : "unreadable";
+  }
+}
+
+async function takeLock(dir: string, lock: BuildLock): Promise<boolean> {
+  await mkdir(path.dirname(lockFile(dir)), { recursive: true });
+  try {
+    await writeFile(lockFile(dir), JSON.stringify(lock), { flag: "wx" });
+    return true;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "EEXIST") return false;
+    throw err;
+  }
+}
+
+async function releaseLock(dir: string, slug?: string): Promise<void> {
+  if (slug) {
+    const lock = await readLock(dir);
+    if (lock === "gone" || (lock !== "unreadable" && lock.slug !== slug)) return;
+  }
+  await unlink(lockFile(dir)).catch((err: unknown) => {
+    if (!missing(err)) throw err;
+  });
+}
+
+function afterFailedBuild(entry: ReelQueueEntry, reason: string): ReelQueueEntry {
+  const attempts = (entry.attempts ?? 0) + 1;
+  const rest = { ...entry, buildingSince: undefined };
+  return attempts < MAX_FAILED_BUILDS
+    ? { ...rest, status: "pending", attempts, lastError: reason }
+    : { ...rest, status: "failed", attempts, lastError: reason, error: reason };
+}
+
+/**
+ * Takes the oldest pending reel whose page is live and marks it `building`.
+ * One build at a time: the lock is held until `reelReady` or `reelBuildFailed`.
+ * A build left behind by a dead run is first put through the failure path.
+ */
+export async function claimReel(dir: string, options: ClaimOptions): Promise<ClaimResult> {
+  const now = options.now ?? new Date();
+  const alive = options.pidAlive ?? processAlive;
+  const mine: BuildLock = { pid: options.pid, at: now.toISOString(), slug: null };
+
+  if (!(await takeLock(dir, mine))) {
+    const held = await readLock(dir);
+    if (held === "unreadable") return { claimed: null, reason: "another run is taking the build lock" };
+    if (held !== "gone") {
+      const stale = !alive(held.pid) || now.getTime() - new Date(held.at).getTime() > STALE_BUILD_MS;
+      if (!stale) return { claimed: null, reason: held.slug ? `${held.slug} is building (run ${held.pid})` : `run ${held.pid} holds the build lock` };
+      // Only one run wins the rename, so two runs cannot both take over a dead lock.
+      const aside = `${lockFile(dir)}.stale-${options.pid}`;
+      try {
+        await rename(lockFile(dir), aside);
+      } catch (err) {
+        if (missing(err)) return { claimed: null, reason: "another run took over the dead build lock" };
+        throw err;
+      }
+      await unlink(aside);
+    }
+    if (!(await takeLock(dir, mine))) return { claimed: null, reason: "another run holds the build lock" };
+  }
+
+  try {
+    // We hold the only lock, so anything still `building` belongs to a run that is gone.
+    for (const left of (await listReelQueue(dir)).filter((e) => e.status === "building")) {
+      await writeReel(dir, afterFailedBuild(left, STOPPED));
+    }
+    for (const entry of (await listReelQueue(dir)).filter((e) => e.status === "pending")) {
+      if (!(await options.isLive(entry.url).catch(() => false))) continue;
+      const claimed: ReelQueueEntry = { ...entry, status: "building", buildingSince: now.toISOString() };
+      await writeReel(dir, claimed);
+      await writeFile(lockFile(dir), JSON.stringify({ ...mine, slug: entry.slug }));
+      return { claimed };
+    }
+  } catch (err) {
+    await releaseLock(dir);
+    throw err;
+  }
+  await releaseLock(dir);
+  return { claimed: null, reason: "nothing pending with a live page" };
+}
+
+async function building(dir: string, slug: string): Promise<ReelQueueEntry> {
+  const entry = await readReel(dir, slug);
+  if (entry.status !== "building") throw new Error(`${slug} is ${entry.status}, expected building`);
+  return entry;
+}
+
+/** The build passed its checks. The hash is taken again here so `ready` always describes the file on disk. */
+export async function reelReady(dir: string, slug: string, build: ReelBuild, now: Date = new Date()): Promise<void> {
+  const entry = await building(dir, slug);
+  const onDisk = createHash("sha256").update(await readFile(build.video)).digest("hex");
+  if (onDisk !== build.videoHash) {
+    throw new Error(`${slug}: hash ${build.videoHash} does not match ${build.video} (${onDisk})`);
+  }
+  await writeReel(dir, { ...entry, buildingSince: undefined, error: undefined, ...build, status: "ready", readyAt: now.toISOString() });
+  await releaseLock(dir, slug);
+}
+
+/** One failed build is retried quietly on the next run; the second is `failed` and is a person's call. */
+export async function reelBuildFailed(dir: string, slug: string, reason: string): Promise<ReelStatus> {
+  const next = afterFailedBuild(await building(dir, slug), reason);
+  await writeReel(dir, next);
+  await releaseLock(dir, slug);
+  return next.status;
+}
+
+const MOVES: Partial<Record<ReelStatus, ReelStatus[]>> = {
+  ready: ["approved", "rejected"],
+  approved: ["posted", "post_failed"],
+};
+
+/** Keval's answer and the posting result. `posted` has no way out, so a reel cannot post twice. */
+export async function moveReel(
+  dir: string,
+  slug: string,
+  to: "approved" | "rejected" | "posted" | "post_failed",
+  patch: { postIds?: Record<string, string>; error?: string } = {},
+  now: Date = new Date()
+): Promise<void> {
+  const entry = await readReel(dir, slug);
+  if (!MOVES[entry.status]?.includes(to)) throw new Error(`${slug} is ${entry.status} and cannot become ${to}`);
+  const stamp = to === "approved" ? { approvedAt: now.toISOString() } : to === "posted" ? { postedAt: now.toISOString() } : {};
+  await writeReel(dir, { ...entry, ...patch, ...stamp, status: to });
+}

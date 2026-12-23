@@ -19,16 +19,40 @@ export interface XQueueEntry {
   error?: string;
 }
 
+/**
+ * `pending → building → ready → approved → posted`, with side exits `failed`
+ * (build), `rejected` (Keval) and `post_failed` (platform). `made` is the old
+ * builder's end state and is only ever read. The moves live in reel-queue.ts.
+ */
+export type ReelStatus = "pending" | "building" | "ready" | "approved" | "posted" | "failed" | "rejected" | "post_failed" | "made";
+
 export interface ReelQueueEntry {
   vertical: string;
   slug: string;
   title: string;
   url: string;
-  status: "pending" | "made" | "failed";
+  status: ReelStatus;
   queuedAt: string;
   madeAt?: string;
   video?: string;
   error?: string;
+  /** Failed builds so far. One is retried quietly; the second is `failed`. */
+  attempts?: number;
+  lastError?: string;
+  buildingSince?: string;
+  readyAt?: string;
+  approvedAt?: string;
+  postedAt?: string;
+  version?: number;
+  reelDir?: string;
+  /** sha256 of the video Keval is shown; posting checks it again. */
+  videoHash?: string;
+  cover?: string;
+  caption?: string;
+  /** Higgsfield credits the build cost. */
+  credits?: number;
+  report?: string;
+  postIds?: Record<string, string>;
 }
 
 interface QueueEntry {
