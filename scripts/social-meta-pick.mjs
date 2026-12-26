@@ -18,8 +18,8 @@ export function pickPage(pages, assignedIg = []) {
 // Instagram captions have no clickable links, so the story link line is followed by "Link in bio."
 export const instagramCaption = (caption) => caption.replace(/^(Full story:.*)$/m, "$1\nLink in bio.");
 
-// Instagram's upload server sometimes rejects a good file and takes it on the next try. An error marked
-// `ambiguous` means the post may already be public, so that one is never tried again.
+// Instagram's upload server sometimes rejects a good file and takes it on the next try. Only an error that says
+// `ambiguous: false` is tried again; anything else may already be public.
 /**
  * @template T
  * @param {() => Promise<T>} run
@@ -31,7 +31,7 @@ export async function retryUnlessAmbiguous(run, { attempts = 3, waitMs = 20_000,
     try {
       return await run();
     } catch (error) {
-      if (error.ambiguous) throw error;
+      if (error.ambiguous !== false) throw error;
       if (attempt >= attempts) {
         error.message = `${error.message} (after ${attempts} attempts)`;
         throw error;
@@ -45,4 +45,4 @@ export async function retryUnlessAmbiguous(run, { attempts = 3, waitMs = 20_000,
 // The reel job reads these. `<name> not-published` is its only licence to try again, so it is written only
 // when the error says outright that nothing can have gone out.
 export const failedLines = (name, error) =>
-  `${name} FAILED ${error.message.replace(/\s*\n\s*/g, " ")}${error.ambiguous ? " (may have posted: check the account before retrying)" : ""}\n${error.ambiguous === false ? `${name} not-published\n` : ""}`;
+  `${name} FAILED ${error.message.replace(/\s*\n\s*/g, " ")}${error.ambiguous === false ? "" : " (may have posted: check the account before retrying)"}\n${error.ambiguous === false ? `${name} not-published\n` : ""}`;

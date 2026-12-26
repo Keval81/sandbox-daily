@@ -2,13 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, open, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 
-import { listReelQueue, type ReelQueueEntry } from "./x-queue";
-import { claimPost, markPostDone, markPostFailed, recordPost, markReelPosted, moveReel, ReelRefused, STALE_POST_MS } from "./reel-queue";
+import { listReelQueue, markReel, type ReelQueueEntry } from "./x-queue";
+import { writeDurably } from "./durable";
+import { releasePost, addPostNote, claimPost, markPostDone, markPostFailed, recordPost, markReelPosted, moveReel, ReelRefused, STALE_POST_MS } from "./reel-queue";
 
 const exec = promisify(execFile);
 const T0 = new Date("2026-12-26T09:00:00Z");
@@ -28,7 +30,7 @@ async function add(dir: string, slug: string, over: Partial<ReelQueueEntry> = {}
 }
 
 const entryOf = async (dir: string, slug: string) => (await listReelQueue(dir)).find((e) => e.slug === slug)!;
-const claim = (dir: string, pid = 100, now = T0, pidAlive = alive) => claimPost(dir, { pid, now, pidAlive });
+const claim = (dir: string, pid = 100, now = T0, pidAlive: (pid: number) => boolean = alive) => claimPost(dir, { pid, now, pidAlive });
 
 test("claiming takes the reel approved longest ago and marks it posting", async () => {
   const dir = await queueDir();
@@ -214,4 +216,105 @@ test("the command line refuses an unknown platform, a claim with no pid and a re
   await assert.rejects(cli(dir, '{"id":"1"}', "post-record", "a", "tiktok"), /usage: social-reels/);
   await assert.rejects(cli(dir, "", "post-failed", "a", "why"), /usage: social-reels/);
   await assert.rejects(cli(dir, "not json", "post-record", "a", "facebook"), /post-record/);
+});
+
+for (const [from, over] of [["approved", {}], ["post_failed", { status: "post_failed" as const, postRetry: true, postAttempts: 1 }]] as const) {
+  test(`releasing a claim puts a reel back as it was: ${from}`, async () => {
+    const dir = await queueDir();
+    await add(dir, "a", over);
+    await claim(dir);
+    await releasePost(dir, "a");
+    const entry = await entryOf(dir, "a");
+    assert.deepEqual([entry.status, entry.postRetry, entry.postingPid, entry.claimedFrom], [from, from === "post_failed" || undefined, undefined, undefined]);
+    assert.equal(entry.postAttempts, over && "postAttempts" in over ? 1 : undefined);
+    assert.equal((await claim(dir))?.slug, "a");
+  });
+}
+
+test("notes about a post are kept once it is posted", async () => {
+  const dir = await queueDir();
+  await add(dir, "a");
+  await claim(dir);
+  await addPostNote(dir, "a", "Facebook cover was not set");
+  for (const platform of ["facebook", "instagram", "youtube"] as const) await recordPost(dir, "a", platform, { id: platform });
+  await markPostDone(dir, "a");
+  assert.deepEqual((await entryOf(dir, "a")).postNotes, ["Facebook cover was not set"]);
+  await assert.rejects(addPostNote(dir, "a", "late"), /a is posted/);
+});
+
+const copies = async (dir: string, slug: string): Promise<string> => {
+  const folder = path.join(dir, ".job", "post", slug);
+  await mkdir(folder, { recursive: true });
+  await writeFile(path.join(folder, "reel.mp4"), "copy");
+  return folder;
+};
+
+test("the upload copies of an interrupted post, or one marked posted by hand, are removed", async () => {
+  const dir = await queueDir();
+  await add(dir, "a");
+  await claim(dir);
+  const interrupted = await copies(dir, "a");
+  await claim(dir, 200, later(1000), dead);
+  assert.equal(existsSync(interrupted), false);
+  const byHand = await copies(dir, "a");
+  await markReelPosted(dir, "a");
+  assert.equal(existsSync(byHand), false);
+});
+
+const lockWith = async (dir: string, pid: string) => {
+  await mkdir(path.join(dir, ".lock"), { recursive: true });
+  await writeFile(path.join(dir, ".lock", "post.lock"), pid);
+};
+
+test("a claim lock left by a dead run is taken over, and a live one is respected", async () => {
+  const dir = await queueDir();
+  await add(dir, "a");
+  await lockWith(dir, "4242");
+  assert.equal(await claim(dir, 100, T0, alive), null);
+  await assert.rejects(markReelPosted(dir, "a", undefined, T0, alive), /another run/);
+  assert.equal((await claim(dir, 100, T0, (pid: number) => pid !== 4242))?.slug, "a");
+  assert.deepEqual(await readdir(path.join(dir, ".lock")), []);
+});
+
+test("two runs taking over one dead lock still give out one reel", async () => {
+  const dir = await queueDir();
+  await add(dir, "a");
+  await add(dir, "b");
+  await lockWith(dir, "4242");
+  const notDead = (pid: number) => pid !== 4242;
+  const claimed = await Promise.all([claim(dir, 100, T0, notDead), claim(dir, 200, T0, notDead)]);
+  assert.equal(claimed.filter(Boolean).length, 1);
+});
+
+for (const status of ["posting", "posted", "post_failed"] as const) {
+  test(`the old builder's made cannot overwrite a ${status} reel`, async () => {
+    const dir = await queueDir();
+    await add(dir, "a", { status });
+    await assert.rejects(markReel(dir, "a", { status: "made", video: "/v" }), new RegExp(`a is ${status}`));
+  });
+}
+
+test("a queue entry is flushed to disk before and after it takes the old one's place", async () => {
+  const file = path.join(await queueDir(), "a.json");
+  const steps: string[] = [];
+  await writeDurably(file, "words", {
+    open: async (target, flags) => {
+      const handle = await open(target, flags);
+      const name = target === file ? "file" : flags === "r" ? "folder" : "temp";
+      return { writeFile: (data: string) => (steps.push(`write ${name}`), handle.writeFile(data)), sync: () => (steps.push(`sync ${name}`), handle.sync()), close: () => handle.close() };
+    },
+    rename: async (from, to) => (steps.push("rename"), rename(from, to)),
+  });
+  assert.deepEqual(steps, ["write temp", "sync temp", "rename", "sync folder"]);
+  assert.equal(await readFile(file, "utf-8"), "words");
+});
+
+test("the command line releases a claim and keeps a note", async () => {
+  const dir = await queueDir();
+  await add(dir, "a");
+  await cli(dir, "", "post-claim", "--pid", String(process.pid));
+  await cli(dir, "Facebook cover was not set", "post-note", "a");
+  await cli(dir, "", "post-release", "a");
+  const entry = await entryOf(dir, "a");
+  assert.deepEqual([entry.status, entry.postNotes], ["approved", ["Facebook cover was not set"]]);
 });

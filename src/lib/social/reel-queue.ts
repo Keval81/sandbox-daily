@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, rename, stat, unlink, writeFile } from "node:fs/promises";
+import { link, mkdir, readFile, rename, rm, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { writeDurably } from "./durable";
 import { listReelQueue, type PostPlatform, type ReelQueueEntry, type ReelStatus } from "./x-queue";
 
 /** A build runs about half an hour; past this the run that held the lock is taken for dead. */
@@ -66,12 +67,7 @@ async function readReel(dir: string, slug: string): Promise<ReelQueueEntry> {
   }
 }
 
-// Rename, so a run killed mid-write never leaves half an entry behind.
-async function writeReel(dir: string, entry: ReelQueueEntry): Promise<void> {
-  const file = entryFile(dir, entry.slug);
-  await writeFile(`${file}.tmp`, `${JSON.stringify(entry, null, 2)}\n`, "utf-8");
-  await rename(`${file}.tmp`, file);
-}
+const writeReel = (dir: string, entry: ReelQueueEntry): Promise<void> => writeDurably(entryFile(dir, entry.slug), `${JSON.stringify(entry, null, 2)}\n`);
 
 function processAlive(pid: number): boolean {
   try {
@@ -298,7 +294,7 @@ export async function restoreReel(dir: string, slug: string, problem: string,
   });
 }
 
-const TEXT_LIMITS = { caption: 2200, changeNote: 500, rebuildProblem: 300, postedNote: 300, postProblem: 300 } as const;
+const TEXT_LIMITS = { caption: 2200, changeNote: 500, rebuildProblem: 300, postedNote: 300, postProblem: 300, postNote: 300 } as const;
 
 function checkedText(slug: string, field: keyof typeof TEXT_LIMITS, text: string, name: string = field): string {
   const value = text.trim();
@@ -324,14 +320,24 @@ export async function reofferReel(dir: string, slug: string, version: number, pr
 }
 
 /** A reel that went out by hand. `posted` has no way out, so it is never offered, built or posted again. */
-export async function markReelPosted(dir: string, slug: string, note?: string, now: Date = new Date()): Promise<void> {
+export async function markReelPosted(dir: string, slug: string, note?: string, now: Date = new Date(), pidAlive: (pid: number) => boolean = processAlive): Promise<void> {
   checkSlug(slug);
+  if (!(await takePostLock(dir, process.pid, pidAlive))) throw new Error(`${slug}: another run is using the queue, try again in a moment`);
+  try {
+    await markPostedByHand(dir, slug, note, now);
+  } finally {
+    await releasePostLock(dir);
+  }
+}
+
+async function markPostedByHand(dir: string, slug: string, note: string | undefined, now: Date): Promise<void> {
   const postedNote = note === undefined ? undefined : checkedText(slug, "postedNote", note, "note");
   const entry = await readReel(dir, slug);
   if (entry.status !== "ready" && entry.status !== "approved" && entry.status !== "post_failed") {
     throw new Error(`${slug} is ${entry.status}, expected ready, approved or post_failed`);
   }
   await writeReel(dir, { ...entry, status: "posted", postedAt: now.toISOString(), postedNote, postRetry: undefined, postProblem: undefined });
+  await removeUploadCopies(dir, slug);
 }
 
 /** Keval's edited caption or change note, stored while the reel still waits for the answer. */
@@ -344,6 +350,15 @@ export async function setReelText(dir: string, slug: string, field: "caption" | 
 }
 
 const postLockFile = (dir: string): string => path.join(dir, ".lock", "post.lock");
+
+// The reel job uploads copies it keeps here (reel-agent/src/post.ts).
+const removeUploadCopies = (dir: string, slug: string): Promise<void> => rm(path.join(dir, ".job", "post", slug), { recursive: true, force: true });
+
+async function releasePostLock(dir: string): Promise<void> {
+  await unlink(postLockFile(dir)).catch((err: unknown) => {
+    if (!missing(err)) throw err;
+  });
+}
 
 async function lockAbandoned(file: string, alive: (pid: number) => boolean): Promise<boolean> {
   try {
@@ -375,9 +390,13 @@ async function takePostLock(dir: string, pid: number, alive: (pid: number) => bo
   const aside = `${file}.stale-${pid}`;
   try {
     await rename(file, aside);
+    // Another run may have replaced the dead lock first, in which case this is theirs and goes back.
+    const theirs = !(await lockAbandoned(aside, alive));
+    if (theirs) await link(aside, file);
     await unlink(aside);
+    if (theirs) return false;
   } catch (err) {
-    if (!missing(err)) throw err;
+    if (!missing(err) && (err as NodeJS.ErrnoException).code !== "EEXIST") throw err;
   }
   return take();
 }
@@ -391,6 +410,7 @@ function failedPost(entry: ReelQueueEntry, problem: string, retry: boolean): Ree
     postRetry: retry || undefined,
     postingPid: undefined,
     postingAt: undefined,
+    claimedFrom: undefined,
   };
 }
 
@@ -409,7 +429,10 @@ export async function claimPost(dir: string, options: { pid: number; now?: Date;
     for (const entry of (await listReelQueue(dir)).filter((e) => e.status === "posting")) {
       const running = entry.postingPid !== undefined && alive(entry.postingPid) && now.getTime() - new Date(entry.postingAt ?? 0).getTime() <= STALE_POST_MS;
       if (running) busy = true;
-      else await writeReel(dir, failedPost(entry, INTERRUPTED, false));
+      else {
+        await writeReel(dir, failedPost(entry, INTERRUPTED, false));
+        await removeUploadCopies(dir, entry.slug);
+      }
     }
     if (busy) return null;
 
@@ -420,13 +443,11 @@ export async function claimPost(dir: string, options: { pid: number; now?: Date;
       await writeReel(dir, failedPost(next, "The video file is missing or is not the one you approved, so it was not posted.", false));
       return null;
     }
-    const claimed: ReelQueueEntry = { ...next, status: "posting", postingPid: options.pid, postingAt: now.toISOString(), postRetry: undefined };
+    const claimed: ReelQueueEntry = { ...next, status: "posting", postingPid: options.pid, postingAt: now.toISOString(), postRetry: undefined, claimedFrom: next.status === "approved" ? "approved" : "post_failed" };
     await writeReel(dir, claimed);
     return claimed;
   } finally {
-    await unlink(postLockFile(dir)).catch((err: unknown) => {
-      if (!missing(err)) throw err;
-    });
+    await releasePostLock(dir);
   }
 }
 
@@ -449,7 +470,19 @@ export async function markPostDone(dir: string, slug: string, now: Date = new Da
   const entry = await posting(dir, slug);
   const left = POST_PLATFORMS.filter((platform) => !entry.posts?.[platform]);
   if (left.length > 0) throw new ReelRefused(`${slug} has not been posted to ${left.join(", ")}`);
-  await writeReel(dir, { ...entry, status: "posted", postedAt: now.toISOString(), postProblem: undefined, postRetry: undefined, postingPid: undefined, postingAt: undefined });
+  await writeReel(dir, { ...entry, status: "posted", postedAt: now.toISOString(), postProblem: undefined, postRetry: undefined, postingPid: undefined, postingAt: undefined, claimedFrom: undefined });
+}
+
+/** Gives a claim back with nothing changed, for a run that decided not to send anything more just now. */
+export async function releasePost(dir: string, slug: string): Promise<void> {
+  const entry = await posting(dir, slug);
+  const back = entry.claimedFrom === "post_failed" ? { status: "post_failed" as const, postRetry: true } : { status: "approved" as const };
+  await writeReel(dir, { ...entry, ...back, postingPid: undefined, postingAt: undefined, claimedFrom: undefined });
+}
+
+export async function addPostNote(dir: string, slug: string, note: string): Promise<void> {
+  const entry = await posting(dir, slug);
+  await writeReel(dir, { ...entry, postNotes: [...(entry.postNotes ?? []), checkedText(slug, "postNote", note, "note")] });
 }
 
 /** `retry` is for a caller that knows the failed step published nothing. */

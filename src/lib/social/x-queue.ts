@@ -1,6 +1,7 @@
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
+import { writeDurably } from "./durable";
 import { X_CAPTION_LIMIT_WITH_LINK } from "./x-limits";
 
 export { X_CAPTION_LIMIT_WITH_LINK };
@@ -71,6 +72,10 @@ export interface ReelQueueEntry {
   postRetry?: boolean;
   postingPid?: number;
   postingAt?: string;
+  /** What a released claim goes back to. */
+  claimedFrom?: "approved" | "post_failed";
+  /** Things that went wrong without stopping the post, such as a cover that was not set. */
+  postNotes?: string[];
   /** Why a reel Keval sent back is being built again. */
   rebuild?: "wan" | "change";
   changeUsed?: boolean;
@@ -112,7 +117,7 @@ async function readEntry<T extends QueueEntry>(dir: string, slug: string): Promi
 }
 
 const writeEntry = <T extends QueueEntry>(dir: string, entry: T): Promise<void> =>
-  writeFile(entryFile(dir, entry.slug), `${JSON.stringify(entry, null, 2)}\n`, "utf-8");
+  writeDurably(entryFile(dir, entry.slug), `${JSON.stringify(entry, null, 2)}\n`);
 
 /**
  * Queues one post for an approved story. Once per story, ever: approving
@@ -254,6 +259,9 @@ export async function markReel(
   // The owner has answered these; a late `failed` must not reopen them to a rebuild or a second post.
   if (outcome.status === "failed" && ["posted", "posting", "approved", "rejected", "post_failed"].includes(entry.status)) {
     throw new Error(`${slug} is ${entry.status}, so it cannot be marked failed`);
+  }
+  if (outcome.status === "made" && ["posted", "posting", "post_failed"].includes(entry.status)) {
+    throw new Error(`${slug} is ${entry.status}, so it cannot be marked made`);
   }
   await writeEntry(
     dir,

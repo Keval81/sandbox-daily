@@ -33,11 +33,12 @@ describe("instagramCaption", () => {
 
 describe("retryUnlessAmbiguous", () => {
   const noWait = async () => {};
+  const notSent = (message: string) => Object.assign(new Error(message), { ambiguous: false });
   it("tries again after a failure that cannot have posted", async () => {
     let calls = 0;
     const result = await retryUnlessAmbiguous(async () => {
       calls += 1;
-      if (calls === 1) throw new Error("Request processing failed");
+      if (calls === 1) throw notSent("Request processing failed");
       return { id: "42" };
     }, { sleep: noWait });
     assert.deepEqual(result, { id: "42" });
@@ -56,7 +57,7 @@ describe("retryUnlessAmbiguous", () => {
     let calls = 0;
     await assert.rejects(retryUnlessAmbiguous(async () => {
       calls += 1;
-      throw new Error("Request processing failed");
+      throw notSent("Request processing failed");
     }, { attempts: 3, sleep: noWait }), /Request processing failed \(after 3 attempts\)/);
     assert.equal(calls, 3);
   });
@@ -65,7 +66,7 @@ describe("retryUnlessAmbiguous", () => {
     let calls = 0;
     await retryUnlessAmbiguous(async () => {
       calls += 1;
-      if (calls < 3) throw new Error(`fail ${calls}`);
+      if (calls < 3) throw notSent(`fail ${calls}`);
       return "ok";
     }, { attempts: 3, sleep: noWait, onRetry: (error: Error, attempt: number) => seen.push(`${attempt}:${error.message}`) });
     assert.deepEqual(seen, ["1:fail 1", "2:fail 2"]);
@@ -80,8 +81,8 @@ describe("failedLines", () => {
   it("warns, and claims nothing, when the post may have gone out", () => {
     assert.equal(failedLines("instagram", failure(true)), "instagram FAILED Meta said no (may have posted: check the account before retrying)\n");
   });
-  it("claims nothing for an error of an unknown kind", () => {
-    assert.equal(failedLines("facebook", failure()), "facebook FAILED Meta said no\n");
+  it("treats an error of an unknown kind as one that may have posted", () => {
+    assert.equal(failedLines("facebook", failure()), "facebook FAILED Meta said no (may have posted: check the account before retrying)\n");
   });
 });
 

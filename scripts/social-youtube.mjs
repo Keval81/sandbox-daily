@@ -11,6 +11,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFile } from "node:child_process";
 import { videoResource } from "./social-youtube-meta.mjs";
+import { uploadShort } from "./social-youtube-upload.mjs";
 
 const DIR = path.join(os.homedir(), ".config", "sandbox-daily");
 const CLIENT_FILE = path.join(DIR, "youtube-client.json");
@@ -123,24 +124,9 @@ try {
     const body = videoResource({ title: flag("--title"), description: fs.readFileSync(descriptionFile, "utf8"), privacy: flag("--privacy") ?? "private" });
     const token = await accessToken();
     await myChannel(token);
-    const bytes = fs.readFileSync(file);
-    const { response: started } = await api(token, "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": String(bytes.length) },
-      body: JSON.stringify(body),
-    });
+    // From here uploadShort says for itself whether anything can have been published.
     sending = true;
-    const { data: video } = await api(token, started.headers.get("location"), { method: "PUT", headers: { "Content-Type": "video/mp4" }, body: bytes });
-    const result = { id: video.id, url: `https://youtube.com/shorts/${video.id}`, privacy: video.status?.privacyStatus };
-    if (cover) {
-      try {
-        await api(token, `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${video.id}`, { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: fs.readFileSync(cover) });
-        result.cover = "set";
-      } catch (error) {
-        result.cover = error.message;
-      }
-    }
-    process.stdout.write(`youtube uploaded ${JSON.stringify(result)}\n`);
+    const result = await uploadShort({ token, file, body, cover });
     if (result.privacy !== body.status.privacyStatus) process.stdout.write(`Note: asked for ${body.status.privacyStatus}, YouTube set ${result.privacy} (expected until the project passes Google's audit).\n`);
   } else {
     fail("usage: social-youtube auth | check | upload <video.mp4> --title ... --description <file> [--cover jpg] [--privacy ...]");
