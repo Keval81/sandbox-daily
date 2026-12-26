@@ -96,3 +96,27 @@ test("reels restore gives a failed rebuild back with the earlier video", async (
   assert.equal(after.version, 2);
   assert.equal(after.rebuildProblem, "The Wan pass did not run: no balance");
 });
+
+for (const status of ["posted", "approved", "rejected", "post_failed"]) {
+  test(`reels failed cannot touch a ${status} reel`, async () => {
+    const dir = await queueWith(status);
+    await assert.rejects(reels(dir, "failed", "a", "why"), new RegExp(`a is ${status}`));
+    assert.equal((await entryOf(dir)).status, status);
+  });
+}
+
+test("reels restore records what the rebuild spent", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "sd-reelcli-"));
+  const video = path.join(dir, "video.bin");
+  await writeFile(video, "old video");
+  const hash = createHash("sha256").update("old video").digest("hex");
+  const entry = { vertical: "news", slug: "a", title: "T", url: "u", status: "failed", queuedAt: "2026-12-23T09:00:00Z", version: 2, rebuild: "wan", previousHash: hash, videoHash: hash, video, attempts: 2 };
+  await writeFile(path.join(dir, "a.json"), JSON.stringify(entry));
+
+  await reels(dir, "restore", "a", "--credits=19", "--wan-used", "The pass may have been charged");
+
+  const after = await entryOf(dir);
+  assert.equal(after.credits, 19);
+  assert.equal(after.wanUsed, true);
+  assert.equal(after.rebuildProblem, "The pass may have been charged");
+});

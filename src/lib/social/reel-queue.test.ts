@@ -317,7 +317,7 @@ test("a rebuilt reel keeps the queue's version even when the build reports the o
   const entry = await entryOf(dir, "a");
   assert.equal(entry.version, 2);
   assert.equal(entry.wanUsed, true);
-  assert.equal(entry.rebuild, "wan");
+  assert.equal(entry.rebuild, undefined);
 });
 
 test("a reel can have one change and one Wan pass, never two of either", async () => {
@@ -472,4 +472,35 @@ test("a restored reel previews under its new number, and a later rebuild moves o
   assert.equal(entry.status, "ready");
   assert.equal(entry.version, 3);
   assert.equal(entry.changeUsed, true);
+});
+
+test("a successful rebuild forgets the order, so nothing can give the old video back later", async () => {
+  const dir = await queueDir();
+  const build = await readyReel(dir, "a");
+  await requeueReel(dir, "a", "change");
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await reelReady(dir, "a", build);
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.rebuild, undefined);
+  assert.equal(entry.previousHash, undefined);
+  assert.equal(entry.changeUsed, true);
+});
+
+test("a restored reel carries what the rebuild spent, and a lost Wan pass cannot be ordered again", async () => {
+  const dir = await queueDir();
+  await failedRebuild(dir, "wan");
+  await restoreReel(dir, "a", "why", T0, { credits: 19, wanUsed: true });
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.credits, 19);
+  assert.equal(entry.wanUsed, true);
+});
+
+test("an approved or posted reel is never given back", async () => {
+  for (const stamp of ["approvedAt", "postedAt"]) {
+    const dir = await queueDir();
+    await failedRebuild(dir, "change");
+    const file = path.join(dir, "a.json");
+    await writeFile(file, JSON.stringify({ ...JSON.parse(await readFile(file, "utf-8")), [stamp]: T0.toISOString() }));
+    await assert.rejects(restoreReel(dir, "a", "why"), /a has already been approved/);
+  }
 });

@@ -175,7 +175,7 @@ export async function reelReady(dir: string, slug: string, build: ReelBuild, now
   const version = entry.version ?? build.version;
   // Counted here, not when it was ordered, so a rebuild that failed can be ordered again.
   const used = entry.rebuild === "wan" ? { wanUsed: true } : entry.rebuild === "change" ? { changeUsed: true } : {};
-  await writeReel(dir, { ...entry, buildingSince: undefined, error: undefined, ...build, ...used, version, status: "ready", readyAt: now.toISOString() });
+  await writeReel(dir, { ...entry, rebuild: undefined, previousHash: undefined, buildingSince: undefined, error: undefined, ...build, ...used, version, status: "ready", readyAt: now.toISOString() });
   await releaseLock(dir, slug);
 }
 
@@ -233,9 +233,13 @@ export async function requeueReel(dir: string, slug: string, why: "wan" | "chang
  * version number, because the earlier one is already answered and this one has never been sent. The build job puts
  * the earlier files back first; nothing is offered unless the video on disk is the one he was shown.
  */
-export async function restoreReel(dir: string, slug: string, problem: string, now: Date = new Date()): Promise<void> {
+export async function restoreReel(dir: string, slug: string, problem: string,
+  now: Date = new Date(),
+  spent: { credits?: number; wanUsed?: boolean } = {}
+): Promise<void> {
   checkSlug(slug);
   const entry = await readReel(dir, slug);
+  if (entry.approvedAt || entry.postedAt) throw new Error(`${slug} has already been approved, so it is not given back`);
   if (!entry.rebuild || !entry.previousHash || !entry.video) throw new Error(`${slug} is not a rebuild, so there is no earlier version to give back`);
   if (entry.status === "pending" && !entry.attempts) throw new Error(`${slug} is pending with no failed try`);
   if (entry.status !== "failed" && entry.status !== "pending") throw new Error(`${slug} is ${entry.status}, expected a failed rebuild`);
@@ -247,6 +251,9 @@ export async function restoreReel(dir: string, slug: string, problem: string, no
     videoHash: entry.previousHash,
     readyAt: now.toISOString(),
     rebuildProblem: problem,
+    ...(spent.credits === undefined ? {} : { credits: spent.credits }),
+    // Only ever closes the order: a paid clip that can be reused leaves it open.
+    ...(spent.wanUsed ? { wanUsed: true } : {}),
     rebuild: undefined,
     previousHash: undefined,
     changeNote: undefined,

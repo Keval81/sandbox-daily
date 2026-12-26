@@ -28,7 +28,7 @@ import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
  *                                        videoHash, cover, caption, credits, report, version)
  *   move <slug> <approved|rejected>      the answer to a `ready` reel
  *   requeue <slug> <wan|change>          a `ready` reel goes back to `pending` as the next version
- *   restore <slug> <problem>             a failed rebuild is `ready` again with the video it replaced
+ *   restore <slug> [--credits=N] [--wan-used] <problem>   a failed rebuild is `ready` again with the video it replaced
  *   set-text <slug> <caption|changeNote> stores the text read from stdin on a `ready` reel
  *   build-failed <slug> <reason>         first time back to `pending`, second time `failed`; prints the new state
  *
@@ -87,7 +87,11 @@ async function reels(command: string | undefined, slug: string | undefined, rest
     return;
   }
   if (command === "restore" && slug && rest.length > 0) {
-    await restoreReel(QUEUE, slug, rest.join(" "));
+    const credits = rest.find((arg) => arg.startsWith("--credits="));
+    const spent = { credits: credits ? Number(credits.slice("--credits=".length)) : undefined, wanUsed: rest.includes("--wan-used") };
+    if (spent.credits !== undefined && !Number.isFinite(spent.credits)) throw new Error(`${credits} is not a number of credits`);
+    const problem = rest.filter((arg) => arg !== credits && arg !== "--wan-used").join(" ");
+    await restoreReel(QUEUE, slug, problem, new Date(), spent);
     return;
   }
   if (command === "made" && slug && rest[0]) {

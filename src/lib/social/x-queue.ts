@@ -229,6 +229,10 @@ export async function markReel(
 ): Promise<void> {
   const entry = await readEntry<ReelQueueEntry>(dir, slug);
   if (!entry) throw new Error(`not in the reels queue: ${slug} (looked in ${dir})`);
+  // The owner has answered these; a late `failed` must not reopen them to a rebuild or a second post.
+  if (outcome.status === "failed" && ["posted", "approved", "rejected", "post_failed"].includes(entry.status)) {
+    throw new Error(`${slug} is ${entry.status}, so it cannot be marked failed`);
+  }
   await writeEntry(
     dir,
     outcome.status === "made"
