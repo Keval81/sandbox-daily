@@ -117,9 +117,9 @@ The engine of it is the **forward jump**. Instead of pressing sideways, Liverpoo
 
 Picture the chain against Spurs. Isak doesn't just run at a centre-back; he *curves* his run to cut off the passing lane, so the ball can't go sideways and the goalkeeper is shoved into playing the other way. One run, two players pressed — the centre-back and the keeper at once. That is a striker doing the work of two, which is the sort of efficiency that makes accountants weep with joy.
 
-Behind him, Florian Wirtz turns into a second striker the moment Liverpool lose the ball, jumping onto centre-back Mateus Fernandes. But — and this is the bit that matters — Wirtz only jumps **if the players behind him step up too**. His jump leaves the opposition's holding midfielder unmarked. That hole has to be plugged, instantly, or Liverpool have just gift-wrapped the dangerous man a free pass.
+Behind him, Florian Wirtz turns into a second striker the moment Liverpool lose the ball, jumping onto Mateus Fernandes. But — and this is the bit that matters — Wirtz only jumps **if the players behind him step up too**. His jump leaves James Maddison unmarked behind him. That hole has to be plugged, instantly, or Liverpool have just gift-wrapped the dangerous man a free pass.
 
-So the chain fires. Midfielder Trey Nyoni jumps forward onto James Maddison. Centre-back Ronald Araujo steps up to cover the man Wirtz abandoned deeper. Everybody shuffles one link up the chain, and the hole never actually exists because it closes as fast as it opens.
+So the chain fires. Midfielder Trey Nyoni jumps forward onto Maddison. Centre-back Ronald Araujo steps up onto the man Nyoni has just left. Everybody shuffles one link up the chain, and the hole never actually exists because it closes as fast as it opens.
 
 Here's the clever part, and the reason the distance numbers look the way they do. Because all this happens through the **centre** of the pitch, each player only travels a short vertical distance. Nobody is galloping forty yards across the width of the grass. They step up, straight ahead, a few metres each — but every single one of those steps is a **full sprint**, because if you arrive a second late, the whole thing falls apart. Short distance. Maximum speed. Last in miles, first in sprints. The data isn't a riddle; it's a fingerprint.
 
