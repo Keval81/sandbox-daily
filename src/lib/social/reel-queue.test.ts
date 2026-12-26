@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { enqueueReel, listReelQueue } from "./x-queue";
+import { reelPreview } from "./reel-preview";
 import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
 
 const queueDir = () => mkdtemp(path.join(tmpdir(), "sd-reelqueue-"));
@@ -400,7 +401,7 @@ async function failedRebuild(dir: string, why: "wan" | "change") {
   return build;
 }
 
-test("a rebuild that failed for good is given back as the version it replaced", async () => {
+test("a rebuild that failed for good is given back with the earlier video, under the new version number", async () => {
   const dir = await queueDir();
   const build = await failedRebuild(dir, "wan");
 
@@ -408,9 +409,11 @@ test("a rebuild that failed for good is given back as the version it replaced", 
 
   const entry = await entryOf(dir, "a");
   assert.equal(entry.status, "ready");
-  assert.equal(entry.version, 1);
+  assert.equal(entry.version, 2, "version 1 has been answered; 2 has never been sent");
   assert.equal(entry.videoHash, build.videoHash);
   assert.equal(entry.report, build.report);
+  assert.equal(entry.caption, build.caption);
+  assert.equal(entry.credits, build.credits);
   assert.equal(entry.readyAt, T0.toISOString());
   assert.equal(entry.rebuildProblem, "The Wan pass did not run: no balance");
   for (const gone of ["rebuild", "previousHash", "attempts", "lastError", "error", "wanUsed", "changeUsed"] as const) {
@@ -438,7 +441,7 @@ test("a reel is not given back when the video on disk is not the earlier one", a
   const build = await failedRebuild(dir, "change");
   await writeFile(build.video, "half of a new video");
 
-  await assert.rejects(restoreReel(dir, "a", "why"), /is not the video of version 1/);
+  await assert.rejects(restoreReel(dir, "a", "why"), /is not the video that was sent back/);
 
   assert.equal((await entryOf(dir, "a")).status, "failed");
 });
@@ -451,4 +454,22 @@ test("only a failed rebuild can be given back", async () => {
   await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
   await assert.rejects(restoreReel(dir, "a", "why"), /a is building/);
   await assert.rejects(restoreReel(dir, "../a", "why"), /not a reel slug/);
+});
+
+test("a restored reel previews under its new number, and a later rebuild moves on from it", async () => {
+  const dir = await queueDir();
+  const build = await failedRebuild(dir, "change");
+  await restoreReel(dir, "a", "why");
+  const preview = (version: string) => reelPreview(dir, { method: "GET", slug: "a", version, part: "video", range: null });
+  assert.equal(await (await preview("2")).text(), "video of a");
+  assert.equal((await preview("1")).status, 404);
+
+  await requeueReel(dir, "a", "change");
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await reelReady(dir, "a", build);
+
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.status, "ready");
+  assert.equal(entry.version, 3);
+  assert.equal(entry.changeUsed, true);
 });

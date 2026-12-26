@@ -28,7 +28,7 @@ import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
  *                                        videoHash, cover, caption, credits, report, version)
  *   move <slug> <approved|rejected>      the answer to a `ready` reel
  *   requeue <slug> <wan|change>          a `ready` reel goes back to `pending` as the next version
- *   restore <slug> <problem>             a failed rebuild is `ready` again as the version it replaced
+ *   restore <slug> <problem>             a failed rebuild is `ready` again with the video it replaced
  *   set-text <slug> <caption|changeNote> stores the text read from stdin on a `ready` reel
  *   build-failed <slug> <reason>         first time back to `pending`, second time `failed`; prints the new state
  *

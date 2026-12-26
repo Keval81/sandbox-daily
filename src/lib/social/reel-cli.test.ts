@@ -81,7 +81,7 @@ test("reels set-text exits with the reason when stdin is empty", async () => {
   await assert.rejects(reelsWithInput(dir, "", "set-text", "a", "caption"), /caption is empty/);
 });
 
-test("reels restore gives a failed rebuild back as the earlier version", async () => {
+test("reels restore gives a failed rebuild back with the earlier video", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "sd-reelcli-"));
   const video = path.join(dir, "video.bin");
   await writeFile(video, "old video");
@@ -93,6 +93,6 @@ test("reels restore gives a failed rebuild back as the earlier version", async (
 
   const after = await entryOf(dir);
   assert.equal(after.status, "ready");
-  assert.equal(after.version, 1);
+  assert.equal(after.version, 2);
   assert.equal(after.rebuildProblem, "The Wan pass did not run: no balance");
 });

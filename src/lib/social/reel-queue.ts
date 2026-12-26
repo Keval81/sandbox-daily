@@ -229,8 +229,9 @@ export async function requeueReel(dir: string, slug: string, why: "wan" | "chang
 }
 
 /**
- * A rebuild that failed must not cost Keval the reel he had: it is `ready` again as that version. The build job
- * puts the earlier files back first; nothing is offered unless the video on disk is the one he was shown.
+ * A rebuild that failed must not cost Keval the reel he had: that video is `ready` again. It keeps the rebuild's
+ * version number, because the earlier one is already answered and this one has never been sent. The build job puts
+ * the earlier files back first; nothing is offered unless the video on disk is the one he was shown.
  */
 export async function restoreReel(dir: string, slug: string, problem: string, now: Date = new Date()): Promise<void> {
   checkSlug(slug);
@@ -238,13 +239,11 @@ export async function restoreReel(dir: string, slug: string, problem: string, no
   if (!entry.rebuild || !entry.previousHash || !entry.video) throw new Error(`${slug} is not a rebuild, so there is no earlier version to give back`);
   if (entry.status === "pending" && !entry.attempts) throw new Error(`${slug} is pending with no failed try`);
   if (entry.status !== "failed" && entry.status !== "pending") throw new Error(`${slug} is ${entry.status}, expected a failed rebuild`);
-  const version = (entry.version ?? 1) - 1;
   const onDisk = createHash("sha256").update(await readFile(entry.video)).digest("hex");
-  if (onDisk !== entry.previousHash) throw new Error(`${slug}: ${entry.video} is not the video of version ${version}`);
+  if (onDisk !== entry.previousHash) throw new Error(`${slug}: ${entry.video} is not the video that was sent back`);
   await writeReel(dir, {
     ...entry,
     status: "ready",
-    version,
     videoHash: entry.previousHash,
     readyAt: now.toISOString(),
     rebuildProblem: problem,

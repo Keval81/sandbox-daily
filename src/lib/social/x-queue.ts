@@ -61,7 +61,7 @@ export interface ReelQueueEntry {
   previousHash?: string;
   /** What Keval asked to be changed. Words for the build agent, never a path or a command. */
   changeNote?: string;
-  /** Why the last rebuild was given up and the earlier version put back. */
+  /** Why the last rebuild was given up and the earlier video put back. */
   rebuildProblem?: string;
 }
 
