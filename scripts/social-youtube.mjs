@@ -18,7 +18,11 @@ const TOKEN_FILE = path.join(DIR, "youtube-token.json");
 const SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"];
 const CHANNEL_HANDLE = "@sandboxdailytv";
 
+let sending = false;
+
+// The reel job reads this line: until the video bytes are sent, nothing can be on the channel.
 const fail = (message) => {
+  if (process.argv[2] === "upload" && !sending) process.stdout.write("youtube not-published\n");
   process.stderr.write(`${message}\n`);
   process.exit(1);
 };
@@ -125,6 +129,7 @@ try {
       headers: { "Content-Type": "application/json", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": String(bytes.length) },
       body: JSON.stringify(body),
     });
+    sending = true;
     const { data: video } = await api(token, started.headers.get("location"), { method: "PUT", headers: { "Content-Type": "video/mp4" }, body: bytes });
     const result = { id: video.id, url: `https://youtube.com/shorts/${video.id}`, privacy: video.status?.privacyStatus };
     if (cover) {

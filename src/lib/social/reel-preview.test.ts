@@ -49,6 +49,12 @@ test("serves the video of a ready reel", async () => {
   assert.equal(await res.text(), VIDEO);
 });
 
+test("still serves a reel while it is posting", async () => {
+  const dir = await queueDir();
+  await addReel(dir, "a-reel", { status: "posting" });
+  assert.equal((await ask(dir, { part: "cover" })).status, 200);
+});
+
 test("serves the cover of an approved reel", async () => {
   const dir = await queueDir();
   await addReel(dir, "a-reel", { status: "approved" });

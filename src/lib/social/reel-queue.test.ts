@@ -593,7 +593,7 @@ for (const from of ["ready", "approved"]) {
 
 test("no other reel can be marked posted, and a note is at most 300 characters", async () => {
   const dir = await queueDir();
-  for (const status of ["pending", "building", "failed", "rejected", "post_failed", "made"]) {
+  for (const status of ["pending", "building", "failed", "rejected", "posting", "made"]) {
     await writeFile(path.join(dir, "b.json"), JSON.stringify({ slug: "b", status, queuedAt: T0.toISOString() }));
     await assert.rejects(markReelPosted(dir, "b"), new RegExp(`b is ${status}`));
   }

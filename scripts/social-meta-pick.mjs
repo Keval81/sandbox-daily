@@ -41,3 +41,8 @@ export async function retryUnlessAmbiguous(run, { attempts = 3, waitMs = 20_000,
     }
   }
 }
+
+// The reel job reads these. `<name> not-published` is its only licence to try again, so it is written only
+// when the error says outright that nothing can have gone out.
+export const failedLines = (name, error) =>
+  `${name} FAILED ${error.message.replace(/\s*\n\s*/g, " ")}${error.ambiguous ? " (may have posted: check the account before retrying)" : ""}\n${error.ambiguous === false ? `${name} not-published\n` : ""}`;

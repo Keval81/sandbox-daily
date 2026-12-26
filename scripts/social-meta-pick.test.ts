@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, it } from "node:test";
-import { instagramCaption, pickPage, retryUnlessAmbiguous } from "./social-meta-pick.mjs";
+import { promisify } from "node:util";
+import { failedLines, instagramCaption, pickPage, retryUnlessAmbiguous } from "./social-meta-pick.mjs";
 
 const sandbox = { id: "1", name: "Sandbox Daily", instagram_business_account: { id: "9", username: "sandbox.daily.social" } };
 
@@ -64,5 +69,38 @@ describe("retryUnlessAmbiguous", () => {
       return "ok";
     }, { attempts: 3, sleep: noWait, onRetry: (error: Error, attempt: number) => seen.push(`${attempt}:${error.message}`) });
     assert.deepEqual(seen, ["1:fail 1", "2:fail 2"]);
+  });
+});
+
+describe("failedLines", () => {
+  const failure = (ambiguous?: boolean) => Object.assign(new Error("Meta said\nno"), ambiguous === undefined ? {} : { ambiguous });
+  it("says nothing was published only when Meta's error says so", () => {
+    assert.equal(failedLines("facebook", failure(false)), "facebook FAILED Meta said no\nfacebook not-published\n");
+  });
+  it("warns, and claims nothing, when the post may have gone out", () => {
+    assert.equal(failedLines("instagram", failure(true)), "instagram FAILED Meta said no (may have posted: check the account before retrying)\n");
+  });
+  it("claims nothing for an error of an unknown kind", () => {
+    assert.equal(failedLines("facebook", failure()), "facebook FAILED Meta said no\n");
+  });
+});
+
+describe("the Meta script before it has sent anything", () => {
+  // --dry and an empty home: there is no token, so this stops before any request.
+  const run = async (...extra: string[]) => {
+    const home = await mkdtemp(path.join(tmpdir(), "sd-meta-"));
+    const file = path.join(home, "file.txt");
+    await writeFile(file, "words");
+    return promisify(execFile)(process.execPath, ["scripts/social-meta-reel.mjs", "post", file, file, "--dry", ...extra], { env: { ...process.env, HOME: home } }).then(
+      () => assert.fail("expected a failure"),
+      (error: { stdout: string; code: number }) => error,
+    );
+  };
+  it("says nothing was published on the platform it was asked for", async () => {
+    const { stdout, code } = await run("--only", "instagram");
+    assert.deepEqual([code, stdout], [1, "instagram not-published\n"]);
+  });
+  it("says it for both when no platform was named", async () => {
+    assert.equal((await run()).stdout, "facebook not-published\ninstagram not-published\n");
   });
 });

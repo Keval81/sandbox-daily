@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { text } from "node:stream/consumers";
-import { claimReel, holdForAudit, unclaimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, reofferReel, markReelPosted, ReelRefused, type ReelBuild } from "../src/lib/social/reel-queue";
+import { claimReel, holdForAudit, unclaimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, reofferReel, markReelPosted, claimPost, recordPost, markPostDone, markPostFailed, POST_PLATFORMS, ReelRefused, type ReelBuild } from "../src/lib/social/reel-queue";
 import { dueReels, dueXPosts, listReelQueue, listXQueue, markReel, markXPost, composeXPost, queuePublishedReel, queuePublishedStory, enqueueXPost, enqueueYouTubeStill } from "../src/lib/social/x-queue";
 import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
 
@@ -33,7 +33,12 @@ import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
  *   restore <slug> [--credits=N] [--wan-used] <problem>   a failed rebuild is `ready` again with the video it replaced
  *   set-text <slug> <caption|changeNote> stores the text read from stdin on a `ready` reel
  *   reoffer <slug> <version> <problem>    a `ready` reel whose answer was not applied is offered again as the next version
- *   mark-posted <slug> [--note]          a `ready` or `approved` reel went out by hand; with --note the note is read from stdin
+ *   mark-posted <slug> [--note]          a `ready`, `approved` or `post_failed` reel went out by hand; with --note the note is read from stdin
+ *   post-claim --pid <pid>               the reel approved longest ago (or a failed post safe to retry) becomes `posting`;
+ *                                        prints the entry or null; one post at a time
+ *   post-record <slug> <facebook|instagram|youtube>   stores the {"id", "url"?} read from stdin; never overwritten
+ *   post-done <slug>                     all three recorded, so `posted`
+ *   post-failed <slug> [--retry]         `post_failed` with the reason read from stdin; --retry only if nothing was published
  *
  * A refusal under a queue rule exits 3, any other failure 1.
  *
@@ -48,6 +53,23 @@ const isLive = async (url: string): Promise<boolean> => {
   const res = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(10_000) });
   return res.ok;
 };
+
+function pidFor(command: string): number {
+  const pid = Number(process.argv[process.argv.indexOf("--pid") + 1]);
+  if (!process.argv.includes("--pid") || !Number.isInteger(pid) || pid <= 0) {
+    throw new Error(`${command} needs --pid <process id of the run> (got: ${process.argv.slice(3).join(" ") || "nothing"})`);
+  }
+  return pid;
+}
+
+async function postedFromStdin(): Promise<{ id: string; url?: string }> {
+  const input = await text(process.stdin);
+  try {
+    return JSON.parse(input) as { id: string; url?: string };
+  } catch {
+    throw new Error(`post-record reads {"id", "url"?} on stdin (got: ${input.trim().slice(0, 100) || "nothing"})`);
+  }
+}
 
 async function reels(command: string | undefined, slug: string | undefined, rest: string[]): Promise<void> {
   if (command === "due") {
@@ -65,11 +87,24 @@ async function reels(command: string | undefined, slug: string | undefined, rest
     return;
   }
   if (command === "claim") {
-    const pid = Number(process.argv[process.argv.indexOf("--pid") + 1]);
-    if (!process.argv.includes("--pid") || !Number.isInteger(pid) || pid <= 0) {
-      throw new Error(`claim needs --pid <process id of the build run> (got: ${process.argv.slice(3).join(" ") || "nothing"})`);
-    }
-    process.stdout.write(`${JSON.stringify(await claimReel(QUEUE, { isLive, pid }))}\n`);
+    process.stdout.write(`${JSON.stringify(await claimReel(QUEUE, { isLive, pid: pidFor(command) }))}\n`);
+    return;
+  }
+  if (command === "post-claim") {
+    process.stdout.write(`${JSON.stringify(await claimPost(QUEUE, { pid: pidFor(command) }))}\n`);
+    return;
+  }
+  const platform = POST_PLATFORMS.find((name) => name === rest[0]);
+  if (command === "post-record" && slug && platform && rest.length === 1) {
+    await recordPost(QUEUE, slug, platform, await postedFromStdin());
+    return;
+  }
+  if (command === "post-done" && slug) {
+    await markPostDone(QUEUE, slug);
+    return;
+  }
+  if (command === "post-failed" && slug && (rest.length === 0 || (rest.length === 1 && rest[0] === "--retry"))) {
+    await markPostFailed(QUEUE, slug, await text(process.stdin), rest[0] === "--retry");
     return;
   }
   if (command === "ready" && slug && rest[0]) {
@@ -126,7 +161,7 @@ async function reels(command: string | undefined, slug: string | undefined, rest
     await markReel(QUEUE, slug, { status: "failed", error: rest.join(" ") });
     return;
   }
-  throw new Error(`usage: social-reels due | list | add <vertical> <slug> | claim --pid <pid> | ready <slug> <result.json> | build-failed <slug> <reason> | move <slug> <approved|rejected> | requeue <slug> <wan|change> | restore <slug> <problem> | set-text <slug> <caption|changeNote> (text on stdin) | reoffer <slug> <version> <problem> | mark-posted <slug> [--note] (note on stdin) | made <slug> <videoPath> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
+  throw new Error(`usage: social-reels due | list | add <vertical> <slug> | claim --pid <pid> | ready <slug> <result.json> | build-failed <slug> <reason> | move <slug> <approved|rejected> | requeue <slug> <wan|change> | restore <slug> <problem> | set-text <slug> <caption|changeNote> (text on stdin) | reoffer <slug> <version> <problem> | mark-posted <slug> [--note] (note on stdin) | post-claim --pid <pid> | post-record <slug> <facebook|instagram|youtube> (json on stdin) | post-done <slug> | post-failed <slug> [--retry] (reason on stdin) | made <slug> <videoPath> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
 }
 
 async function main(): Promise<void> {

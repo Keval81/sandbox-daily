@@ -20,7 +20,7 @@ const notFound = (): Response => new Response("Not found", { status: 404 });
 async function readReadyReel(dir: string, slug: string, version: string | null): Promise<ReelQueueEntry | null> {
   try {
     const entry = JSON.parse(await readFile(path.join(dir, `${slug}.json`), "utf-8")) as ReelQueueEntry;
-    const answerable = entry.status === "ready" || entry.status === "approved";
+    const answerable = entry.status === "ready" || entry.status === "approved" || entry.status === "posting";
     const shown = answerable && Number.isInteger(entry.version) && String(entry.version) === version;
     return shown ? entry : null;
   } catch (err) {

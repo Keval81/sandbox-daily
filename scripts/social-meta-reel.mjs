@@ -7,13 +7,20 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { instagramCaption, pickPage, retryUnlessAmbiguous } from "./social-meta-pick.mjs";
+import { failedLines, instagramCaption, pickPage, retryUnlessAmbiguous } from "./social-meta-pick.mjs";
 
 const GRAPH = "https://graph.facebook.com/v21.0";
 const TOKEN_FILE = path.join(os.homedir(), ".config", "sandbox-daily", "meta.token");
 const NEEDED = ["pages_manage_posts", "pages_read_engagement", "instagram_basic", "instagram_content_publish"];
 
+let sending = false;
+
 const fail = (message) => {
+  const args = process.argv.slice(2);
+  if (args[0] === "post" && !sending) {
+    const only = args.includes("--only") ? args[args.indexOf("--only") + 1] : undefined;
+    for (const name of only ? [only] : ["facebook", "instagram"]) process.stdout.write(`${name} not-published\n`);
+  }
   process.stderr.write(`${message}\n`);
   process.exit(1);
 };
@@ -93,12 +100,13 @@ try {
       )],
     ].filter(([name]) => !only || only === name);
     let failed = false;
+    sending = true;
     for (const [name, run] of jobs) {
       try {
         process.stdout.write(`${name} ${publish ? "posted" : "uploaded, not published"} ${JSON.stringify(await run())}\n`);
       } catch (error) {
         failed = true;
-        process.stdout.write(`${name} FAILED ${error.message}${error.ambiguous ? " (may have posted: check the account before retrying)" : ""}\n`);
+        process.stdout.write(failedLines(name, error));
       }
     }
     if (failed) process.exit(1);

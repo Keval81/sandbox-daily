@@ -20,11 +20,19 @@ export interface XQueueEntry {
 }
 
 /**
- * `pending → building → ready → approved → posted`, with side exits `failed`
- * (build), `rejected` (Keval) and `post_failed` (platform). `made` is the old
+ * `pending → building → ready → approved → posting → posted`, with side exits
+ * `failed` (build), `rejected` (Keval) and `post_failed` (platform). `made` is the old
  * builder's end state and is only ever read. The moves live in reel-queue.ts.
  */
-export type ReelStatus = "pending" | "building" | "ready" | "approved" | "posted" | "failed" | "rejected" | "post_failed" | "made";
+export type ReelStatus = "pending" | "building" | "ready" | "approved" | "posting" | "posted" | "failed" | "rejected" | "post_failed" | "made";
+
+export type PostPlatform = "facebook" | "instagram" | "youtube";
+
+export interface PlatformPost {
+  id: string;
+  url?: string;
+  at: string;
+}
 
 export interface ReelQueueEntry {
   vertical: string;
@@ -55,6 +63,14 @@ export interface ReelQueueEntry {
   credits?: number;
   report?: string;
   postIds?: Record<string, string>;
+  /** Where the reel has gone out. A platform listed here is never posted to again. */
+  posts?: Partial<Record<PostPlatform, PlatformPost>>;
+  postProblem?: string;
+  postAttempts?: number;
+  /** Set only when the failed step is known to have published nothing. */
+  postRetry?: boolean;
+  postingPid?: number;
+  postingAt?: string;
   /** Why a reel Keval sent back is being built again. */
   rebuild?: "wan" | "change";
   changeUsed?: boolean;
@@ -236,7 +252,7 @@ export async function markReel(
   const entry = await readEntry<ReelQueueEntry>(dir, slug);
   if (!entry) throw new Error(`not in the reels queue: ${slug} (looked in ${dir})`);
   // The owner has answered these; a late `failed` must not reopen them to a rebuild or a second post.
-  if (outcome.status === "failed" && ["posted", "approved", "rejected", "post_failed"].includes(entry.status)) {
+  if (outcome.status === "failed" && ["posted", "posting", "approved", "rejected", "post_failed"].includes(entry.status)) {
     throw new Error(`${slug} is ${entry.status}, so it cannot be marked failed`);
   }
   await writeEntry(
