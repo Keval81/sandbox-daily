@@ -20,7 +20,8 @@ const COVER_ATTEMPTS = 6;
 const COVER_WAIT_MS = 10_000;
 const POLL_INTERVAL_MS = 3000;
 const POLL_LIMIT_MS = 120_000;
-const NEVER_SENT = new Set(["ENOTFOUND", "ECONNREFUSED", "EAI_AGAIN", "ENETUNREACH", "EHOSTUNREACH", "UND_ERR_CONNECT_TIMEOUT"]);
+// Only failures that happen before a connection exists. Unreachable-network codes can also arrive mid-request, so they count as unknown.
+const NEVER_SENT = new Set(["ENOTFOUND", "ECONNREFUSED", "EAI_AGAIN", "UND_ERR_CONNECT_TIMEOUT"]);
 
 const sleepFor = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export const redact = (text, tokens) => tokens.filter(Boolean).reduce((out, t) => out.split(t).join("[redacted]"), String(text));
