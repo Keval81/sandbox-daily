@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, type ReelBuild } from "../src/lib/social/reel-queue";
+import { text } from "node:stream/consumers";
+import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, setReelText, type ReelBuild } from "../src/lib/social/reel-queue";
 import { dueReels, dueXPosts, listReelQueue, listXQueue, markReel, markXPost, composeXPost, queuePublishedReel, queuePublishedStory, enqueueXPost, enqueueYouTubeStill } from "../src/lib/social/x-queue";
 import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
 
@@ -27,6 +28,7 @@ import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
  *                                        videoHash, cover, caption, credits, report, version)
  *   move <slug> <approved|rejected>      the answer to a `ready` reel
  *   requeue <slug> <wan|change>          a `ready` reel goes back to `pending` as the next version
+ *   set-text <slug> <caption|changeNote> stores the text read from stdin on a `ready` reel
  *   build-failed <slug> <reason>         first time back to `pending`, second time `failed`; prints the new state
  *
  * `made <slug> <videoPath>` is the old builder's ending and is kept for old entries.
@@ -79,6 +81,10 @@ async function reels(command: string | undefined, slug: string | undefined, rest
     await requeueReel(QUEUE, slug, to);
     return;
   }
+  if (command === "set-text" && slug && (to === "caption" || to === "changeNote") && rest.length === 1) {
+    await setReelText(QUEUE, slug, to, await text(process.stdin));
+    return;
+  }
   if (command === "made" && slug && rest[0]) {
     await markReel(QUEUE, slug, { status: "made", video: rest[0] });
     return;
@@ -87,7 +93,7 @@ async function reels(command: string | undefined, slug: string | undefined, rest
     await markReel(QUEUE, slug, { status: "failed", error: rest.join(" ") });
     return;
   }
-  throw new Error(`usage: social-reels due | list | add <vertical> <slug> | claim --pid <pid> | ready <slug> <result.json> | build-failed <slug> <reason> | move <slug> <approved|rejected> | requeue <slug> <wan|change> | made <slug> <videoPath> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
+  throw new Error(`usage: social-reels due | list | add <vertical> <slug> | claim --pid <pid> | ready <slug> <result.json> | build-failed <slug> <reason> | move <slug> <approved|rejected> | requeue <slug> <wan|change> | set-text <slug> <caption|changeNote> (text on stdin) | made <slug> <videoPath> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
 }
 
 async function main(): Promise<void> {

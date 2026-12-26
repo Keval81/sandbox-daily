@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { enqueueReel, listReelQueue } from "./x-queue";
-import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
+import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, setReelText, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
 
 const queueDir = () => mkdtemp(path.join(tmpdir(), "sd-reelqueue-"));
 const story = (slug: string) => ({ vertical: "news", slug, title: `Title of ${slug}`, siteUrl: "https://sandboxdaily.online" });
@@ -355,4 +355,37 @@ test("a slug that could leave the queue folder is refused before any file is rea
     await assert.rejects(requeueReel(dir, slug, "change"), /not a reel slug/);
     await assert.rejects(moveReel(dir, slug, "approved"), /not a reel slug/);
   }
+});
+
+for (const [field, limit] of [["caption", 2200], ["changeNote", 500]] as const) {
+  test(`${field} of exactly ${limit} characters is stored, and one more is refused`, async () => {
+    const dir = await queueDir();
+    await readyReel(dir, "a");
+    // Emoji are two UTF-16 units each; the limit counts characters, as the database does.
+    const full = "\u{1F600}".repeat(limit);
+
+    await setReelText(dir, "a", field, `  ${full}\n`);
+    assert.equal((await entryOf(dir, "a"))[field], full);
+
+    await assert.rejects(setReelText(dir, "a", field, `${full}x`), new RegExp(`${field} is ${limit + 1} characters, the limit is ${limit}`));
+    assert.equal((await entryOf(dir, "a"))[field], full);
+  });
+}
+
+test("empty text is refused and leaves the entry as it was", async () => {
+  const dir = await queueDir();
+  const build = await readyReel(dir, "a");
+
+  await assert.rejects(setReelText(dir, "a", "caption", " \n\t "), /caption is empty/);
+
+  assert.equal((await entryOf(dir, "a")).caption, build.caption);
+});
+
+test("text is only stored on a ready reel", async () => {
+  const dir = await queueDir();
+  for (const status of ["pending", "building", "approved", "posted", "failed", "rejected", "post_failed", "made"]) {
+    await writeFile(path.join(dir, "x.json"), JSON.stringify({ slug: "x", status, queuedAt: T0.toISOString() }));
+    await assert.rejects(setReelText(dir, "x", "changeNote", "shorter"), new RegExp(`x is ${status}, expected ready`));
+  }
+  await assert.rejects(setReelText(dir, "../x", "caption", "hi"), /not a reel slug/);
 });

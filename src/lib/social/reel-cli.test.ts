@@ -15,10 +15,16 @@ async function queueWith(status: string): Promise<string> {
   return dir;
 }
 
-const reels = (dir: string, ...args: string[]) =>
-  exec(process.execPath, ["--import", "tsx", "scripts/social-x.ts", ...args], {
+const reels = (dir: string, ...args: string[]) => reelsWithInput(dir, "", ...args);
+
+function reelsWithInput(dir: string, input: string, ...args: string[]) {
+  const run = exec(process.execPath, ["--import", "tsx", "scripts/social-x.ts", ...args], {
     env: { ...process.env, SD_QUEUE_KIND: "reels", SD_X_QUEUE: dir },
   });
+  run.child.stdin?.on("error", () => {});
+  run.child.stdin?.end(input);
+  return run;
+}
 
 const entryOf = async (dir: string) => JSON.parse(await readFile(path.join(dir, "a.json"), "utf-8"));
 
@@ -51,4 +57,25 @@ test("reels requeue refuses an unknown reason", async () => {
   const dir = await queueWith("ready");
   await assert.rejects(reels(dir, "requeue", "a", "again"), /usage: social-reels/);
   assert.equal((await entryOf(dir)).status, "ready");
+});
+
+for (const field of ["caption", "changeNote"]) {
+  test(`reels set-text stores the ${field} read from stdin`, async () => {
+    const dir = await queueWith("ready");
+    const text = "--help $(rm -rf) 'quoted'\nsecond line — café";
+    await reelsWithInput(dir, `${text}\n`, "set-text", "a", field);
+    assert.equal((await entryOf(dir))[field], text);
+  });
+}
+
+test("reels set-text refuses text given as an argument, or another field", async () => {
+  const dir = await queueWith("ready");
+  await assert.rejects(reelsWithInput(dir, "x", "set-text", "a", "caption", "from argv"), /usage: social-reels/);
+  await assert.rejects(reelsWithInput(dir, "x", "set-text", "a", "status"), /usage: social-reels/);
+  assert.equal((await entryOf(dir)).caption, undefined);
+});
+
+test("reels set-text exits with the reason when stdin is empty", async () => {
+  const dir = await queueWith("ready");
+  await assert.rejects(reelsWithInput(dir, "", "set-text", "a", "caption"), /caption is empty/);
 });

@@ -225,3 +225,17 @@ export async function requeueReel(dir: string, slug: string, why: "wan" | "chang
     previousHash: entry.videoHash,
   });
 }
+
+const TEXT_LIMITS = { caption: 2200, changeNote: 500 } as const;
+
+/** Keval's edited caption or change note, stored while the reel still waits for the answer. */
+export async function setReelText(dir: string, slug: string, field: keyof typeof TEXT_LIMITS, text: string): Promise<void> {
+  checkSlug(slug);
+  const value = text.trim();
+  const length = [...value].length;
+  if (length === 0) throw new Error(`${slug}: ${field} is empty`);
+  if (length > TEXT_LIMITS[field]) throw new Error(`${slug}: ${field} is ${length} characters, the limit is ${TEXT_LIMITS[field]}`);
+  const entry = await readReel(dir, slug);
+  if (entry.status !== "ready") throw new Error(`${slug} is ${entry.status}, expected ready`);
+  await writeReel(dir, { ...entry, [field]: value });
+}
