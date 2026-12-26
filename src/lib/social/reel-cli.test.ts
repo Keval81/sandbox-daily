@@ -120,3 +120,12 @@ test("reels restore records what the rebuild spent", async () => {
   assert.equal(after.wanUsed, true);
   assert.equal(after.rebuildProblem, "The pass may have been charged");
 });
+
+test("reels build-failed --final fails at once, with no quiet retry", async () => {
+  const dir = await queueWith("building");
+  const { stdout } = await reels(dir, "build-failed", "a", "--final", "Credits were spent");
+  assert.equal(stdout, "failed\n");
+  const entry = await entryOf(dir);
+  assert.equal(entry.status, "failed");
+  assert.equal(entry.lastError, "Credits were spent");
+});

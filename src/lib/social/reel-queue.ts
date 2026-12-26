@@ -101,10 +101,10 @@ async function releaseLock(dir: string, slug?: string): Promise<void> {
   });
 }
 
-function afterFailedBuild(entry: ReelQueueEntry, reason: string): ReelQueueEntry {
+function afterFailedBuild(entry: ReelQueueEntry, reason: string, final = false): ReelQueueEntry {
   const attempts = (entry.attempts ?? 0) + 1;
   const rest = { ...entry, buildingSince: undefined };
-  return attempts < MAX_FAILED_BUILDS
+  return attempts < MAX_FAILED_BUILDS && !final
     ? { ...rest, status: "pending", attempts, lastError: reason }
     : { ...rest, status: "failed", attempts, lastError: reason, error: reason };
 }
@@ -179,9 +179,9 @@ export async function reelReady(dir: string, slug: string, build: ReelBuild, now
   await releaseLock(dir, slug);
 }
 
-/** One failed build is retried quietly on the next run; the second is `failed` and is a person's call. */
-export async function reelBuildFailed(dir: string, slug: string, reason: string): Promise<ReelStatus> {
-  const next = afterFailedBuild(await building(dir, slug), reason);
+/** One failed build is retried quietly on the next run; the second, or a `final` one, is `failed` and is a person's call. */
+export async function reelBuildFailed(dir: string, slug: string, reason: string, final = false): Promise<ReelStatus> {
+  const next = afterFailedBuild(await building(dir, slug), reason, final);
   await writeReel(dir, next);
   await releaseLock(dir, slug);
   return next.status;

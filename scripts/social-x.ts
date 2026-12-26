@@ -30,7 +30,7 @@ import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
  *   requeue <slug> <wan|change>          a `ready` reel goes back to `pending` as the next version
  *   restore <slug> [--credits=N] [--wan-used] <problem>   a failed rebuild is `ready` again with the video it replaced
  *   set-text <slug> <caption|changeNote> stores the text read from stdin on a `ready` reel
- *   build-failed <slug> <reason>         first time back to `pending`, second time `failed`; prints the new state
+ *   build-failed <slug> [--final] <reason>   first time back to `pending`, second time (or --final) `failed`; prints the new state
  *
  * `made <slug> <videoPath>` is the old builder's ending and is kept for old entries.
  */
@@ -70,7 +70,8 @@ async function reels(command: string | undefined, slug: string | undefined, rest
     return;
   }
   if (command === "build-failed" && slug && rest.length > 0) {
-    process.stdout.write(`${await reelBuildFailed(QUEUE, slug, rest.join(" "))}\n`);
+    const reason = rest.filter((arg) => arg !== "--final").join(" ");
+    process.stdout.write(`${await reelBuildFailed(QUEUE, slug, reason, rest.includes("--final"))}\n`);
     return;
   }
   const to = rest[0];
