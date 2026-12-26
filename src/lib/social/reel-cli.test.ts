@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -78,4 +79,20 @@ test("reels set-text refuses text given as an argument, or another field", async
 test("reels set-text exits with the reason when stdin is empty", async () => {
   const dir = await queueWith("ready");
   await assert.rejects(reelsWithInput(dir, "", "set-text", "a", "caption"), /caption is empty/);
+});
+
+test("reels restore gives a failed rebuild back as the earlier version", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "sd-reelcli-"));
+  const video = path.join(dir, "video.bin");
+  await writeFile(video, "old video");
+  const hash = createHash("sha256").update("old video").digest("hex");
+  const entry = { vertical: "news", slug: "a", title: "T", url: "u", status: "failed", queuedAt: "2026-12-23T09:00:00Z", version: 2, rebuild: "wan", previousHash: hash, videoHash: hash, video, attempts: 2 };
+  await writeFile(path.join(dir, "a.json"), JSON.stringify(entry));
+
+  await reels(dir, "restore", "a", "The Wan pass did not run: no balance");
+
+  const after = await entryOf(dir);
+  assert.equal(after.status, "ready");
+  assert.equal(after.version, 1);
+  assert.equal(after.rebuildProblem, "The Wan pass did not run: no balance");
 });

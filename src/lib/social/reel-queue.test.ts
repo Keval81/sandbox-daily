@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { enqueueReel, listReelQueue } from "./x-queue";
-import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, setReelText, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
+import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
 
 const queueDir = () => mkdtemp(path.join(tmpdir(), "sd-reelqueue-"));
 const story = (slug: string) => ({ vertical: "news", slug, title: `Title of ${slug}`, siteUrl: "https://sandboxdaily.online" });
@@ -297,7 +297,7 @@ test("a reel sent back for a change is pending again as the next version", async
   assert.equal(entry.status, "pending");
   assert.equal(entry.version, 2);
   assert.equal(entry.rebuild, "change");
-  assert.equal(entry.changeUsed, true);
+  assert.equal(entry.changeUsed, undefined, "used only once the rebuild succeeds");
   assert.equal(entry.wanUsed, undefined);
   assert.equal(entry.previousHash, build.videoHash);
   assert.equal(entry.attempts, undefined);
@@ -388,4 +388,67 @@ test("text is only stored on a ready reel", async () => {
     await assert.rejects(setReelText(dir, "x", "changeNote", "shorter"), new RegExp(`x is ${status}, expected ready`));
   }
   await assert.rejects(setReelText(dir, "../x", "caption", "hi"), /not a reel slug/);
+});
+
+async function failedRebuild(dir: string, why: "wan" | "change") {
+  const build = await readyReel(dir, "a");
+  await requeueReel(dir, "a", why);
+  for (const reason of ["first try", "second try"]) {
+    await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+    await reelBuildFailed(dir, "a", reason);
+  }
+  return build;
+}
+
+test("a rebuild that failed for good is given back as the version it replaced", async () => {
+  const dir = await queueDir();
+  const build = await failedRebuild(dir, "wan");
+
+  await restoreReel(dir, "a", "The Wan pass did not run: no balance", T0);
+
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.status, "ready");
+  assert.equal(entry.version, 1);
+  assert.equal(entry.videoHash, build.videoHash);
+  assert.equal(entry.report, build.report);
+  assert.equal(entry.readyAt, T0.toISOString());
+  assert.equal(entry.rebuildProblem, "The Wan pass did not run: no balance");
+  for (const gone of ["rebuild", "previousHash", "attempts", "lastError", "error", "wanUsed", "changeUsed"] as const) {
+    assert.equal(entry[gone], undefined, gone);
+  }
+  await requeueReel(dir, "a", "wan");
+  assert.equal((await entryOf(dir, "a")).rebuildProblem, undefined);
+});
+
+test("a rebuild refused on its first try can be given back without waiting for the retry", async () => {
+  const dir = await queueDir();
+  await readyReel(dir, "a");
+  await requeueReel(dir, "a", "change");
+  await assert.rejects(restoreReel(dir, "a", "why"), /a is pending with no failed try/);
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await reelBuildFailed(dir, "a", "refused");
+
+  await restoreReel(dir, "a", "The change could not be made: refused");
+
+  assert.equal((await entryOf(dir, "a")).status, "ready");
+});
+
+test("a reel is not given back when the video on disk is not the earlier one", async () => {
+  const dir = await queueDir();
+  const build = await failedRebuild(dir, "change");
+  await writeFile(build.video, "half of a new video");
+
+  await assert.rejects(restoreReel(dir, "a", "why"), /is not the video of version 1/);
+
+  assert.equal((await entryOf(dir, "a")).status, "failed");
+});
+
+test("only a failed rebuild can be given back", async () => {
+  const dir = await queueDir();
+  await readyReel(dir, "a");
+  await assert.rejects(restoreReel(dir, "a", "why"), /a is not a rebuild/);
+  await requeueReel(dir, "a", "wan");
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await assert.rejects(restoreReel(dir, "a", "why"), /a is building/);
+  await assert.rejects(restoreReel(dir, "../a", "why"), /not a reel slug/);
 });
