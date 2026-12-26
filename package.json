@@ -13,6 +13,8 @@
     "social:x": "node --import tsx scripts/social-x.ts",
     "social:youtube": "SD_QUEUE_KIND=youtube node --import tsx scripts/social-x.ts",
     "social:reels": "SD_QUEUE_KIND=reels node --import tsx scripts/social-x.ts",
+    "social:meta": "node scripts/social-meta-reel.mjs",
+    "social:yt": "node scripts/social-youtube.mjs",
     "radar:snapshot": "node scripts/radar-snapshot.mjs"
   },
   "dependencies": {
