@@ -129,3 +129,26 @@ test("reels build-failed --final fails at once, with no quiet retry", async () =
   assert.equal(entry.status, "failed");
   assert.equal(entry.lastError, "Credits were spent");
 });
+
+test("reels unclaim hands a building reel back without counting a try", async () => {
+  const dir = await queueWith("building");
+  await reels(dir, "unclaim", "a");
+  const entry = await entryOf(dir);
+  assert.equal(entry.status, "pending");
+  assert.equal(entry.attempts, undefined);
+});
+
+for (const status of ["building", "failed"]) {
+  test(`reels audit-pending holds a ${status} reel as building`, async () => {
+    const dir = await queueWith(status);
+    await reels(dir, "audit-pending", "a");
+    const entry = await entryOf(dir);
+    assert.equal(entry.status, "building");
+    assert.equal(entry.auditPending, true);
+  });
+}
+
+test("reels audit-pending refuses an answered reel", async () => {
+  const dir = await queueWith("approved");
+  await assert.rejects(reels(dir, "audit-pending", "a"), /a is approved/);
+});

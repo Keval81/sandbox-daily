@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { text } from "node:stream/consumers";
-import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, type ReelBuild } from "../src/lib/social/reel-queue";
+import { claimReel, holdForAudit, unclaimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, type ReelBuild } from "../src/lib/social/reel-queue";
 import { dueReels, dueXPosts, listReelQueue, listXQueue, markReel, markXPost, composeXPost, queuePublishedReel, queuePublishedStory, enqueueXPost, enqueueYouTubeStill } from "../src/lib/social/x-queue";
 import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
 
@@ -28,6 +28,8 @@ import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
  *                                        videoHash, cover, caption, credits, report, version)
  *   move <slug> <approved|rejected>      the answer to a `ready` reel
  *   requeue <slug> <wan|change>          a `ready` reel goes back to `pending` as the next version
+ *   unclaim <slug>                       a claimed reel nothing was built for is `pending` again, no try counted
+ *   audit-pending <slug>                 hold as `building` until its spend has been checked
  *   restore <slug> [--credits=N] [--wan-used] <problem>   a failed rebuild is `ready` again with the video it replaced
  *   set-text <slug> <caption|changeNote> stores the text read from stdin on a `ready` reel
  *   build-failed <slug> [--final] <reason>   first time back to `pending`, second time (or --final) `failed`; prints the new state
@@ -72,6 +74,14 @@ async function reels(command: string | undefined, slug: string | undefined, rest
   if (command === "build-failed" && slug && rest.length > 0) {
     const reason = rest.filter((arg) => arg !== "--final").join(" ");
     process.stdout.write(`${await reelBuildFailed(QUEUE, slug, reason, rest.includes("--final"))}\n`);
+    return;
+  }
+  if (command === "unclaim" && slug) {
+    await unclaimReel(QUEUE, slug);
+    return;
+  }
+  if (command === "audit-pending" && slug) {
+    await holdForAudit(QUEUE, slug);
     return;
   }
   const to = rest[0];

@@ -8,7 +8,7 @@ import path from "node:path";
 
 import { enqueueReel, listReelQueue } from "./x-queue";
 import { reelPreview } from "./reel-preview";
-import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
+import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, holdForAudit, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
 
 const queueDir = () => mkdtemp(path.join(tmpdir(), "sd-reelqueue-"));
 const story = (slug: string) => ({ vertical: "news", slug, title: `Title of ${slug}`, siteUrl: "https://sandboxdaily.online" });
@@ -503,4 +503,18 @@ test("an approved or posted reel is never given back", async () => {
     await writeFile(file, JSON.stringify({ ...JSON.parse(await readFile(file, "utf-8")), [stamp]: T0.toISOString() }));
     await assert.rejects(restoreReel(dir, "a", "why"), /a has already been approved/);
   }
+});
+
+test("a reel held for audit is not failed by the next claim, and nothing else is claimed", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"), T0);
+  await enqueueReel(dir, story("b"), later(1000));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await holdForAudit(dir, "a");
+  const claim = await claimReel(dir, { isLive: live, pid: 101, now: later(2000), pidAlive: dead });
+  assert.equal(claim.claimed, null);
+  assert.match(claim.reason ?? "", /a is waiting for its spend audit/);
+  assert.equal((await entryOf(dir, "a")).status, "building");
+  await reelBuildFailed(dir, "a", "why");
+  assert.equal((await entryOf(dir, "a")).auditPending, undefined);
 });

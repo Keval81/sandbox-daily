@@ -103,7 +103,7 @@ async function releaseLock(dir: string, slug?: string): Promise<void> {
 
 function afterFailedBuild(entry: ReelQueueEntry, reason: string, final = false): ReelQueueEntry {
   const attempts = (entry.attempts ?? 0) + 1;
-  const rest = { ...entry, buildingSince: undefined };
+  const rest = { ...entry, buildingSince: undefined, auditPending: undefined };
   return attempts < MAX_FAILED_BUILDS && !final
     ? { ...rest, status: "pending", attempts, lastError: reason }
     : { ...rest, status: "failed", attempts, lastError: reason, error: reason };
@@ -140,8 +140,12 @@ export async function claimReel(dir: string, options: ClaimOptions): Promise<Cla
 
   try {
     // We hold the only lock, so anything still `building` belongs to a run that is gone.
-    for (const left of (await listReelQueue(dir)).filter((e) => e.status === "building")) {
-      await writeReel(dir, afterFailedBuild(left, STOPPED));
+    const building = (await listReelQueue(dir)).filter((e) => e.status === "building");
+    for (const left of building.filter((e) => !e.auditPending)) await writeReel(dir, afterFailedBuild(left, STOPPED));
+    const held = building.find((e) => e.auditPending);
+    if (held) {
+      await releaseLock(dir);
+      return { claimed: null, reason: `${held.slug} is waiting for its spend audit` };
     }
     for (const entry of (await listReelQueue(dir)).filter((e) => e.status === "pending")) {
       if (!(await options.isLive(entry.url).catch(() => false))) continue;
@@ -175,7 +179,7 @@ export async function reelReady(dir: string, slug: string, build: ReelBuild, now
   const version = entry.version ?? build.version;
   // Counted here, not when it was ordered, so a rebuild that failed can be ordered again.
   const used = entry.rebuild === "wan" ? { wanUsed: true } : entry.rebuild === "change" ? { changeUsed: true } : {};
-  await writeReel(dir, { ...entry, rebuild: undefined, previousHash: undefined, buildingSince: undefined, error: undefined, ...build, ...used, version, status: "ready", readyAt: now.toISOString() });
+  await writeReel(dir, { ...entry, auditPending: undefined, rebuild: undefined, previousHash: undefined, buildingSince: undefined, error: undefined, ...build, ...used, version, status: "ready", readyAt: now.toISOString() });
   await releaseLock(dir, slug);
 }
 
@@ -185,6 +189,22 @@ export async function reelBuildFailed(dir: string, slug: string, reason: string,
   await writeReel(dir, next);
   await releaseLock(dir, slug);
   return next.status;
+}
+
+/** Nothing was built (the balance could not be read), so the claim is undone without using up a try. */
+export async function unclaimReel(dir: string, slug: string): Promise<void> {
+  const entry = await building(dir, slug);
+  await writeReel(dir, { ...entry, status: "pending", buildingSince: undefined });
+  await releaseLock(dir, slug);
+}
+
+/** Not offered and not retried until the build job has audited its spend. */
+export async function holdForAudit(dir: string, slug: string): Promise<void> {
+  checkSlug(slug);
+  const entry = await readReel(dir, slug);
+  if (entry.status !== "building" && entry.status !== "failed") throw new Error(`${slug} is ${entry.status}, expected building or failed`);
+  await writeReel(dir, { ...entry, status: "building", auditPending: true, buildingSince: undefined, error: undefined });
+  await releaseLock(dir, slug);
 }
 
 const MOVES: Partial<Record<ReelStatus, ReelStatus[]>> = {
