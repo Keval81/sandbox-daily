@@ -53,6 +53,12 @@ export interface ReelQueueEntry {
   credits?: number;
   report?: string;
   postIds?: Record<string, string>;
+  /** Why a reel Keval sent back is being built again. */
+  rebuild?: "wan" | "change";
+  changeUsed?: boolean;
+  wanUsed?: boolean;
+  /** The video hash of the version that was sent back. */
+  previousHash?: string;
 }
 
 interface QueueEntry {

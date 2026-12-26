@@ -35,6 +35,12 @@ export interface ClaimOptions {
 
 export type ClaimResult = { claimed: ReelQueueEntry; reason?: undefined } | { claimed: null; reason: string };
 
+const REEL_SLUG = /^[a-z0-9-]{1,80}$/;
+
+function checkSlug(slug: string): void {
+  if (!REEL_SLUG.test(slug)) throw new Error(`not a reel slug: ${JSON.stringify(slug)} (expected ${REEL_SLUG.source})`);
+}
+
 const entryFile = (dir: string, slug: string): string => path.join(dir, `${slug}.json`);
 // In a subfolder: launchd watches the queue folder itself, and a lock made and removed there
 // by a run that found nothing to do would start the next run, for ever.
@@ -165,7 +171,9 @@ export async function reelReady(dir: string, slug: string, build: ReelBuild, now
   if (onDisk !== build.videoHash) {
     throw new Error(`${slug}: hash ${build.videoHash} does not match ${build.video} (${onDisk})`);
   }
-  await writeReel(dir, { ...entry, buildingSince: undefined, error: undefined, ...build, status: "ready", readyAt: now.toISOString() });
+  // A rebuild's report still says version 1, and Keval's answers are tied to the version number.
+  const version = entry.version ?? build.version;
+  await writeReel(dir, { ...entry, buildingSince: undefined, error: undefined, ...build, version, status: "ready", readyAt: now.toISOString() });
   await releaseLock(dir, slug);
 }
 
@@ -190,8 +198,30 @@ export async function moveReel(
   patch: { postIds?: Record<string, string>; error?: string } = {},
   now: Date = new Date()
 ): Promise<void> {
+  checkSlug(slug);
   const entry = await readReel(dir, slug);
   if (!MOVES[entry.status]?.includes(to)) throw new Error(`${slug} is ${entry.status} and cannot become ${to}`);
   const stamp = to === "approved" ? { approvedAt: now.toISOString() } : to === "posted" ? { postedAt: now.toISOString() } : {};
   await writeReel(dir, { ...entry, ...patch, ...stamp, status: to });
+}
+
+/** Sends a reel back to be built again as the next version. One change and one Wan pass per reel. */
+export async function requeueReel(dir: string, slug: string, why: "wan" | "change"): Promise<void> {
+  checkSlug(slug);
+  const entry = await readReel(dir, slug);
+  if (entry.status !== "ready") throw new Error(`${slug} is ${entry.status}, expected ready`);
+  const used = why === "wan" ? "wanUsed" : "changeUsed";
+  if (entry[used]) throw new Error(`${slug} has already had its ${why === "wan" ? "Wan pass" : "change"}`);
+  await writeReel(dir, {
+    ...entry,
+    status: "pending",
+    version: (entry.version ?? 1) + 1,
+    attempts: undefined,
+    lastError: undefined,
+    error: undefined,
+    readyAt: undefined,
+    rebuild: why,
+    [used]: true,
+    previousHash: entry.videoHash,
+  });
 }

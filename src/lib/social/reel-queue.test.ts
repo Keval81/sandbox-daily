@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { enqueueReel, listReelQueue } from "./x-queue";
-import { claimReel, moveReel, reelBuildFailed, reelReady, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
+import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
 
 const queueDir = () => mkdtemp(path.join(tmpdir(), "sd-reelqueue-"));
 const story = (slug: string) => ({ vertical: "news", slug, title: `Title of ${slug}`, siteUrl: "https://sandboxdaily.online" });
@@ -272,4 +272,87 @@ test("moving a reel that is not in the queue says where it looked", async () => 
   const dir = await queueDir();
 
   await assert.rejects(moveReel(dir, "ghost", "approved"), /not in the reels queue: ghost/);
+});
+
+async function readyReel(dir: string, slug: string): Promise<ReelBuild> {
+  await enqueueReel(dir, story(slug));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  const build = await builtReel(dir, slug);
+  await reelReady(dir, slug, build);
+  return build;
+}
+
+test("a reel sent back for a change is pending again as the next version", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"));
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await reelBuildFailed(dir, "a", "first try");
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  const build = await builtReel(dir, "a");
+  await reelReady(dir, "a", build);
+
+  await requeueReel(dir, "a", "change");
+
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.status, "pending");
+  assert.equal(entry.version, 2);
+  assert.equal(entry.rebuild, "change");
+  assert.equal(entry.changeUsed, true);
+  assert.equal(entry.wanUsed, undefined);
+  assert.equal(entry.previousHash, build.videoHash);
+  assert.equal(entry.attempts, undefined);
+  assert.equal(entry.lastError, undefined);
+  assert.equal(entry.readyAt, undefined);
+});
+
+test("a rebuilt reel keeps the queue's version even when the build reports the old one", async () => {
+  const dir = await queueDir();
+  const build = await readyReel(dir, "a");
+  await requeueReel(dir, "a", "wan");
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+
+  await reelReady(dir, "a", build);
+
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.version, 2);
+  assert.equal(entry.wanUsed, true);
+  assert.equal(entry.rebuild, "wan");
+});
+
+test("a reel can have one change and one Wan pass, never two of either", async () => {
+  const dir = await queueDir();
+  const build = await readyReel(dir, "a");
+  const rebuild = async (why: "wan" | "change") => {
+    await requeueReel(dir, "a", why);
+    await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+    await reelReady(dir, "a", build);
+  };
+
+  await rebuild("change");
+  await assert.rejects(requeueReel(dir, "a", "change"), /a has already had its change/);
+  await rebuild("wan");
+  await assert.rejects(requeueReel(dir, "a", "wan"), /a has already had its Wan pass/);
+
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.status, "ready");
+  assert.equal(entry.version, 3);
+  assert.equal(entry.changeUsed, true);
+});
+
+test("only a ready reel can be sent back", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("waiting"));
+  await assert.rejects(requeueReel(dir, "waiting", "change"), /waiting is pending, expected ready/);
+  for (const status of ["building", "approved", "posted", "failed", "rejected", "post_failed", "made"]) {
+    await writeFile(path.join(dir, "x.json"), JSON.stringify({ slug: "x", status, queuedAt: T0.toISOString() }));
+    await assert.rejects(requeueReel(dir, "x", "wan"), new RegExp(`x is ${status}, expected ready`));
+  }
+});
+
+test("a slug that could leave the queue folder is refused before any file is read", async () => {
+  const dir = await queueDir();
+  for (const slug of ["../a", "a/b", "UPPER", "", "a".repeat(81)]) {
+    await assert.rejects(requeueReel(dir, slug, "change"), /not a reel slug/);
+    await assert.rejects(moveReel(dir, slug, "approved"), /not a reel slug/);
+  }
 });
