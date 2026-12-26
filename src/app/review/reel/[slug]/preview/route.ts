@@ -12,6 +12,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const { slug } = await params;
   const query = new URL(request.url).searchParams;
   return reelPreview(REELS_QUEUE_ROOT, {
+    method: request.method,
     slug,
     version: query.get("v"),
     part: query.get("part"),

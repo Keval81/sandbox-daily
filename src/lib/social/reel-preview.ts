@@ -5,6 +5,7 @@ import { Readable } from "node:stream";
 import type { ReelQueueEntry } from "./x-queue";
 
 export interface ReelPreviewRequest {
+  method: string;
   slug: string;
   version: string | null;
   part: string | null;
@@ -19,7 +20,8 @@ const notFound = (): Response => new Response("Not found", { status: 404 });
 async function readReadyReel(dir: string, slug: string, version: string | null): Promise<ReelQueueEntry | null> {
   try {
     const entry = JSON.parse(await readFile(path.join(dir, `${slug}.json`), "utf-8")) as ReelQueueEntry;
-    const shown = (entry.status === "ready" || entry.status === "approved") && String(entry.version) === version;
+    const answerable = entry.status === "ready" || entry.status === "approved";
+    const shown = answerable && Number.isInteger(entry.version) && String(entry.version) === version;
     return shown ? entry : null;
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code === "ENOENT") return null;
@@ -80,6 +82,10 @@ export async function reelPreview(dir: string, request: ReelPreviewRequest): Pro
 
   if (range) headers.set("Content-Range", `bytes ${range.start}-${range.end}/${file.size}`);
   headers.set("Content-Length", String(range ? range.end - range.start + 1 : file.size));
-  const body = Readable.toWeb(createReadStream(file.path, range ?? {})) as ReadableStream<Uint8Array>;
-  return new Response(body, { status: range ? 206 : 200, headers });
+  const status = range ? 206 : 200;
+  // Next answers HEAD by running GET and never reads the body, so a stream opened here would never close.
+  if (request.method === "HEAD") return new Response(null, { status, headers });
+  const bytes = range ?? { end: Math.max(file.size - 1, 0) };
+  const body = Readable.toWeb(createReadStream(file.path, bytes)) as ReadableStream<Uint8Array>;
+  return new Response(body, { status, headers });
 }

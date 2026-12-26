@@ -34,7 +34,7 @@ async function addReel(dir: string, slug: string, patch: Partial<ReelQueueEntry>
 }
 
 const ask = (dir: string, patch: Partial<ReelPreviewRequest> = {}) =>
-  reelPreview(dir, { slug: "a-reel", version: "2", part: "video", range: null, ...patch });
+  reelPreview(dir, { method: "GET", slug: "a-reel", version: "2", part: "video", range: null, ...patch });
 
 test("serves the video of a ready reel", async () => {
   const dir = await queueDir();
@@ -78,6 +78,29 @@ test("answers 404 for a stale version", async () => {
   for (const version of ["1", "3", "", "02", null]) {
     assert.equal((await ask(dir, { version })).status, 404, String(version));
   }
+});
+
+test("answers 404 for an entry with no whole-number version", async () => {
+  const dir = await queueDir();
+
+  for (const [held, asked] of [[undefined, "undefined"], [null, "null"], ["2", "2"], [1.5, "1.5"]] as const) {
+    await addReel(dir, "a-reel", { version: held as number | undefined });
+    assert.equal((await ask(dir, { version: asked })).status, 404, String(held));
+  }
+});
+
+test("answers a HEAD request with headers and no body, so no file is opened", async () => {
+  const dir = await queueDir();
+  await addReel(dir, "a-reel");
+
+  const whole = await ask(dir, { method: "HEAD" });
+  assert.equal(whole.status, 200);
+  assert.equal(whole.headers.get("content-length"), "10");
+  assert.equal(whole.body, null);
+
+  const part = await ask(dir, { method: "HEAD", range: "bytes=2-5" });
+  assert.equal(part.status, 206);
+  assert.equal(part.body, null);
 });
 
 test("answers 404 for a part that is neither video nor cover", async () => {
