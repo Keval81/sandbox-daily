@@ -518,3 +518,18 @@ test("a reel held for audit is not failed by the next claim, and nothing else is
   await reelBuildFailed(dir, "a", "why");
   assert.equal((await entryOf(dir, "a")).auditPending, undefined);
 });
+
+test("a held audit records when it began and how often it has failed, and forgets both when it ends", async () => {
+  const dir = await queueDir();
+  await enqueueReel(dir, story("a"), T0);
+  await claimReel(dir, { isLive: live, pid: 100, now: T0, pidAlive: alive });
+  await holdForAudit(dir, "a", T0);
+  await holdForAudit(dir, "a", later(60_000));
+  const held = await entryOf(dir, "a");
+  assert.equal(held.auditPendingSince, T0.toISOString());
+  assert.equal(held.auditTries, 2);
+  await reelBuildFailed(dir, "a", "why");
+  const after = await entryOf(dir, "a");
+  assert.equal(after.auditPendingSince, undefined);
+  assert.equal(after.auditTries, undefined);
+});

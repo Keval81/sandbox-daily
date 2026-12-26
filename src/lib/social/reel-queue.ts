@@ -7,6 +7,7 @@ import { listReelQueue, type ReelQueueEntry, type ReelStatus } from "./x-queue";
 export const STALE_BUILD_MS = 3 * 60 * 60 * 1000;
 const MAX_FAILED_BUILDS = 2;
 const STOPPED = "the build stopped without finishing (its run died or was killed)";
+const NOT_HELD = { auditPending: undefined, auditPendingSince: undefined, auditTries: undefined };
 
 export interface ReelBuild {
   reelDir: string;
@@ -103,7 +104,7 @@ async function releaseLock(dir: string, slug?: string): Promise<void> {
 
 function afterFailedBuild(entry: ReelQueueEntry, reason: string, final = false): ReelQueueEntry {
   const attempts = (entry.attempts ?? 0) + 1;
-  const rest = { ...entry, buildingSince: undefined, auditPending: undefined };
+  const rest = { ...entry, buildingSince: undefined, ...NOT_HELD };
   return attempts < MAX_FAILED_BUILDS && !final
     ? { ...rest, status: "pending", attempts, lastError: reason }
     : { ...rest, status: "failed", attempts, lastError: reason, error: reason };
@@ -179,7 +180,7 @@ export async function reelReady(dir: string, slug: string, build: ReelBuild, now
   const version = entry.version ?? build.version;
   // Counted here, not when it was ordered, so a rebuild that failed can be ordered again.
   const used = entry.rebuild === "wan" ? { wanUsed: true } : entry.rebuild === "change" ? { changeUsed: true } : {};
-  await writeReel(dir, { ...entry, auditPending: undefined, rebuild: undefined, previousHash: undefined, buildingSince: undefined, error: undefined, ...build, ...used, version, status: "ready", readyAt: now.toISOString() });
+  await writeReel(dir, { ...entry, ...NOT_HELD, rebuild: undefined, previousHash: undefined, buildingSince: undefined, error: undefined, ...build, ...used, version, status: "ready", readyAt: now.toISOString() });
   await releaseLock(dir, slug);
 }
 
@@ -199,11 +200,12 @@ export async function unclaimReel(dir: string, slug: string): Promise<void> {
 }
 
 /** Not offered and not retried until the build job has audited its spend. */
-export async function holdForAudit(dir: string, slug: string): Promise<void> {
+export async function holdForAudit(dir: string, slug: string, now: Date = new Date()): Promise<void> {
   checkSlug(slug);
   const entry = await readReel(dir, slug);
   if (entry.status !== "building" && entry.status !== "failed") throw new Error(`${slug} is ${entry.status}, expected building or failed`);
-  await writeReel(dir, { ...entry, status: "building", auditPending: true, buildingSince: undefined, error: undefined });
+  const held = { auditPending: true, auditPendingSince: entry.auditPendingSince ?? now.toISOString(), auditTries: (entry.auditTries ?? 0) + 1 };
+  await writeReel(dir, { ...entry, ...held, status: "building", buildingSince: undefined, error: undefined });
   await releaseLock(dir, slug);
 }
 

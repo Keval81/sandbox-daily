@@ -59,6 +59,8 @@ export interface ReelQueueEntry {
   wanUsed?: boolean;
   /** Built or failed, but the balance could not be read to check its spend. */
   auditPending?: boolean;
+  auditPendingSince?: string;
+  auditTries?: number;
   /** The video hash of the version that was sent back. */
   previousHash?: string;
   /** What Keval asked to be changed. Words for the build agent, never a path or a command. */
