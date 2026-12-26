@@ -9,9 +9,13 @@ import { promisify } from "node:util";
 
 const exec = promisify(execFile);
 
+const VIDEO_HASH = createHash("sha256").update("the video").digest("hex");
+
 async function queueWith(status: string): Promise<string> {
   const dir = await mkdtemp(path.join(tmpdir(), "sd-reelcli-"));
-  const entry = { vertical: "news", slug: "a", title: "T", url: "u", status, queuedAt: "2026-12-23T09:00:00Z", videoHash: "abc" };
+  const video = path.join(dir, "video.bin");
+  await writeFile(video, "the video");
+  const entry = { vertical: "news", slug: "a", title: "T", url: "u", status, queuedAt: "2026-12-23T09:00:00Z", version: 1, video, videoHash: VIDEO_HASH };
   await writeFile(path.join(dir, "a.json"), JSON.stringify(entry));
   return dir;
 }
@@ -151,4 +155,37 @@ for (const status of ["building", "failed"]) {
 test("reels audit-pending refuses an answered reel", async () => {
   const dir = await queueWith("approved");
   await assert.rejects(reels(dir, "audit-pending", "a"), /a is approved/);
+});
+
+const refusedWith = (message: RegExp) => (err: Error & { code?: number }) => err.code === 3 && message.test(err.message);
+
+test("a refusal under a queue rule exits 3, so the build job can tell it from a fault", async () => {
+  const dir = await queueWith("ready");
+  await writeFile(path.join(dir, "video.bin"), "another video");
+  await assert.rejects(reels(dir, "move", "a", "approved"), refusedWith(/not the video/));
+  await assert.rejects(reelsWithInput(dir, "", "set-text", "a", "caption"), refusedWith(/caption is empty/));
+  await assert.rejects(reels(dir, "move", "ghost", "approved"), (err: Error & { code?: number }) => err.code === 1);
+});
+
+test("reels reoffer gives the ready reel back as the next version", async () => {
+  const dir = await queueWith("ready");
+  await reels(dir, "reoffer", "a", "1", "Your answer was not applied: x. Please answer again.");
+  const entry = await entryOf(dir);
+  assert.equal(entry.version, 2);
+  assert.equal(entry.rebuildProblem, "Your answer was not applied: x. Please answer again.");
+  await assert.rejects(reels(dir, "reoffer", "a", "x", "why"), /usage: social-reels/);
+});
+
+test("reels mark-posted marks a reel posted, with a note read from stdin only when asked", async () => {
+  const dir = await queueWith("ready");
+  await reelsWithInput(dir, "--help $(rm -rf) by hand\n", "mark-posted", "a", "--note");
+  const entry = await entryOf(dir);
+  assert.equal(entry.status, "posted");
+  assert.equal(entry.postedNote, "--help $(rm -rf) by hand");
+
+  const bare = await queueWith("approved");
+  await reels(bare, "mark-posted", "a");
+  assert.equal((await entryOf(bare)).postedNote, undefined);
+  await assert.rejects(reels(bare, "mark-posted", "a"), /a is posted/);
+  await assert.rejects(reels(bare, "mark-posted", "a", "a note"), /usage: social-reels/);
 });

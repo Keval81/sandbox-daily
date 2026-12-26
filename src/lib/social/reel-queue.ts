@@ -38,6 +38,11 @@ export type ClaimResult = { claimed: ReelQueueEntry; reason?: undefined } | { cl
 
 const REEL_SLUG = /^[a-z0-9-]{1,80}$/;
 
+/** A queue rule said no, and trying again would say the same. The CLI exits 3 for it. */
+export class ReelRefused extends Error {}
+
+const sha256Of = async (file: string): Promise<string> => createHash("sha256").update(await readFile(file)).digest("hex");
+
 function checkSlug(slug: string): void {
   if (!REEL_SLUG.test(slug)) throw new Error(`not a reel slug: ${JSON.stringify(slug)} (expected ${REEL_SLUG.source})`);
 }
@@ -172,7 +177,7 @@ async function building(dir: string, slug: string): Promise<ReelQueueEntry> {
 /** The build passed its checks. The hash is taken again here so `ready` always describes the file on disk. */
 export async function reelReady(dir: string, slug: string, build: ReelBuild, now: Date = new Date()): Promise<void> {
   const entry = await building(dir, slug);
-  const onDisk = createHash("sha256").update(await readFile(build.video)).digest("hex");
+  const onDisk = await sha256Of(build.video);
   if (onDisk !== build.videoHash) {
     throw new Error(`${slug}: hash ${build.videoHash} does not match ${build.video} (${onDisk})`);
   }
@@ -225,6 +230,10 @@ export async function moveReel(
   checkSlug(slug);
   const entry = await readReel(dir, slug);
   if (!MOVES[entry.status]?.includes(to)) throw new Error(`${slug} is ${entry.status} and cannot become ${to}`);
+  if (to === "approved") {
+    if (!entry.video) throw new Error(`${slug} has no video to approve`);
+    if ((await sha256Of(entry.video)) !== entry.videoHash) throw new ReelRefused(`${slug}: ${entry.video} is not the video that was reviewed`);
+  }
   const stamp = to === "approved" ? { approvedAt: now.toISOString() } : to === "posted" ? { postedAt: now.toISOString() } : {};
   await writeReel(dir, { ...entry, ...patch, ...stamp, status: to });
 }
@@ -235,7 +244,7 @@ export async function requeueReel(dir: string, slug: string, why: "wan" | "chang
   const entry = await readReel(dir, slug);
   if (entry.status !== "ready") throw new Error(`${slug} is ${entry.status}, expected ready`);
   const used = why === "wan" ? "wanUsed" : "changeUsed";
-  if (entry[used]) throw new Error(`${slug} has already had its ${why === "wan" ? "Wan pass" : "change"}`);
+  if (entry[used]) throw new ReelRefused(`${slug} has already had its ${why === "wan" ? "Wan pass" : "change"}`);
   await writeReel(dir, {
     ...entry,
     status: "pending",
@@ -265,7 +274,7 @@ export async function restoreReel(dir: string, slug: string, problem: string,
   if (!entry.rebuild || !entry.previousHash || !entry.video) throw new Error(`${slug} is not a rebuild, so there is no earlier version to give back`);
   if (entry.status === "pending" && !entry.attempts) throw new Error(`${slug} is pending with no failed try`);
   if (entry.status !== "failed" && entry.status !== "pending") throw new Error(`${slug} is ${entry.status}, expected a failed rebuild`);
-  const onDisk = createHash("sha256").update(await readFile(entry.video)).digest("hex");
+  const onDisk = await sha256Of(entry.video);
   if (onDisk !== entry.previousHash) throw new Error(`${slug}: ${entry.video} is not the video that was sent back`);
   await writeReel(dir, {
     ...entry,
@@ -285,15 +294,44 @@ export async function restoreReel(dir: string, slug: string, problem: string,
   });
 }
 
-const TEXT_LIMITS = { caption: 2200, changeNote: 500 } as const;
+const TEXT_LIMITS = { caption: 2200, changeNote: 500, rebuildProblem: 300, postedNote: 300 } as const;
 
-/** Keval's edited caption or change note, stored while the reel still waits for the answer. */
-export async function setReelText(dir: string, slug: string, field: keyof typeof TEXT_LIMITS, text: string): Promise<void> {
-  checkSlug(slug);
+function checkedText(slug: string, field: keyof typeof TEXT_LIMITS, text: string, name: string = field): string {
   const value = text.trim();
   const length = [...value].length;
-  if (length === 0) throw new Error(`${slug}: ${field} is empty`);
-  if (length > TEXT_LIMITS[field]) throw new Error(`${slug}: ${field} is ${length} characters, the limit is ${TEXT_LIMITS[field]}`);
+  if (length === 0) throw new ReelRefused(`${slug}: ${name} is empty`);
+  if (length > TEXT_LIMITS[field]) throw new ReelRefused(`${slug}: ${name} is ${length} characters, the limit is ${TEXT_LIMITS[field]}`);
+  return value;
+}
+
+/**
+ * An answer that could not be applied would otherwise vanish: the database takes one per version. The same reel is
+ * offered again as the next version, under the hash of the file that is on disk now.
+ */
+export async function reofferReel(dir: string, slug: string, version: number, problem: string, now: Date = new Date()): Promise<void> {
+  checkSlug(slug);
+  const sentence = checkedText(slug, "rebuildProblem", problem, "problem");
+  const entry = await readReel(dir, slug);
+  if (entry.status !== "ready") throw new Error(`${slug} is ${entry.status}, expected ready`);
+  const current = entry.version ?? 1;
+  if (current !== version) throw new Error(`${slug} is at version ${current}, expected ${version}`);
+  if (!entry.video) throw new Error(`${slug} has no video to offer again`);
+  await writeReel(dir, { ...entry, version: current + 1, videoHash: await sha256Of(entry.video), readyAt: now.toISOString(), rebuildProblem: sentence });
+}
+
+/** A reel that went out by hand. `posted` has no way out, so it is never offered, built or posted again. */
+export async function markReelPosted(dir: string, slug: string, note?: string, now: Date = new Date()): Promise<void> {
+  checkSlug(slug);
+  const postedNote = note === undefined ? undefined : checkedText(slug, "postedNote", note, "note");
+  const entry = await readReel(dir, slug);
+  if (entry.status !== "ready" && entry.status !== "approved") throw new Error(`${slug} is ${entry.status}, expected ready or approved`);
+  await writeReel(dir, { ...entry, status: "posted", postedAt: now.toISOString(), postedNote });
+}
+
+/** Keval's edited caption or change note, stored while the reel still waits for the answer. */
+export async function setReelText(dir: string, slug: string, field: "caption" | "changeNote", text: string): Promise<void> {
+  checkSlug(slug);
+  const value = checkedText(slug, field, text);
   const entry = await readReel(dir, slug);
   if (entry.status !== "ready") throw new Error(`${slug} is ${entry.status}, expected ready`);
   await writeReel(dir, { ...entry, [field]: value });

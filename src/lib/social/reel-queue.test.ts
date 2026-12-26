@@ -8,7 +8,7 @@ import path from "node:path";
 
 import { enqueueReel, listReelQueue } from "./x-queue";
 import { reelPreview } from "./reel-preview";
-import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, holdForAudit, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
+import { claimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, holdForAudit, markReelPosted, reofferReel, ReelRefused, STALE_BUILD_MS, type ReelBuild } from "./reel-queue";
 
 const queueDir = () => mkdtemp(path.join(tmpdir(), "sd-reelqueue-"));
 const story = (slug: string) => ({ vertical: "news", slug, title: `Title of ${slug}`, siteUrl: "https://sandboxdaily.online" });
@@ -532,4 +532,72 @@ test("a held audit records when it began and how often it has failed, and forget
   const after = await entryOf(dir, "a");
   assert.equal(after.auditPendingSince, undefined);
   assert.equal(after.auditTries, undefined);
+});
+
+test("approval is refused when the video on disk is not the one in the entry", async () => {
+  const dir = await queueDir();
+  const build = await readyReel(dir, "a");
+  await writeFile(build.video, "replaced by hand");
+
+  await assert.rejects(moveReel(dir, "a", "approved"), (err: Error) => err instanceof ReelRefused && /not the video/.test(err.message));
+  assert.equal((await entryOf(dir, "a")).status, "ready");
+});
+
+test("an unapplied answer offers the same reel again as the next version, with the hash of the file now", async () => {
+  const dir = await queueDir();
+  const build = await readyReel(dir, "a");
+  await writeFile(build.video, "replaced by hand");
+
+  await reofferReel(dir, "a", 1, "Your answer was not applied: x. Please answer again.", later(9_000));
+
+  const entry = await entryOf(dir, "a");
+  assert.equal(entry.status, "ready");
+  assert.equal(entry.version, 2);
+  assert.equal(entry.videoHash, createHash("sha256").update("replaced by hand").digest("hex"));
+  assert.equal(entry.rebuildProblem, "Your answer was not applied: x. Please answer again.");
+  assert.equal(entry.readyAt, later(9_000).toISOString());
+  assert.deepEqual([entry.video, entry.report, entry.caption, entry.credits], [build.video, build.report, build.caption, build.credits]);
+});
+
+test("only the ready version that was answered is offered again, with a sentence of 1 to 300 characters", async () => {
+  const dir = await queueDir();
+  await readyReel(dir, "a");
+
+  await assert.rejects(reofferReel(dir, "a", 2, "why"), /a is at version 1, expected 2/);
+  await assert.rejects(reofferReel(dir, "a", 1, "  "), /problem is empty/);
+  await assert.rejects(reofferReel(dir, "a", 1, "x".repeat(301)), /301 characters/);
+  for (const to of ["approved", "rejected", "posted"]) {
+    await writeFile(path.join(dir, "b.json"), JSON.stringify({ slug: "b", status: to, queuedAt: T0.toISOString(), version: 1 }));
+    await assert.rejects(reofferReel(dir, "b", 1, "why"), new RegExp(`b is ${to}`));
+  }
+  assert.equal((await entryOf(dir, "a")).version, 1);
+});
+
+for (const from of ["ready", "approved"]) {
+  test(`a ${from} reel can be marked posted by hand, and is never claimed again`, async () => {
+    const dir = await queueDir();
+    await readyReel(dir, "a");
+    if (from === "approved") await moveReel(dir, "a", "approved");
+
+    await markReelPosted(dir, "a", "Posted by hand", later(5_000));
+
+    const entry = await entryOf(dir, "a");
+    assert.equal(entry.status, "posted");
+    assert.equal(entry.postedAt, later(5_000).toISOString());
+    assert.equal(entry.postedNote, "Posted by hand");
+    assert.equal((await claimReel(dir, { isLive: live, pid: 100, now: later(6_000), pidAlive: alive })).claimed, null);
+    await assert.rejects(markReelPosted(dir, "a"), /a is posted/);
+    await assert.rejects(reofferReel(dir, "a", 1, "why"), /a is posted/);
+  });
+}
+
+test("no other reel can be marked posted, and a note is at most 300 characters", async () => {
+  const dir = await queueDir();
+  for (const status of ["pending", "building", "failed", "rejected", "post_failed", "made"]) {
+    await writeFile(path.join(dir, "b.json"), JSON.stringify({ slug: "b", status, queuedAt: T0.toISOString() }));
+    await assert.rejects(markReelPosted(dir, "b"), new RegExp(`b is ${status}`));
+  }
+  await readyReel(dir, "a");
+  await assert.rejects(markReelPosted(dir, "a", "x".repeat(301)), /301 characters/);
+  assert.equal((await entryOf(dir, "a")).status, "ready");
 });

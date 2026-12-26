@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { text } from "node:stream/consumers";
-import { claimReel, holdForAudit, unclaimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, type ReelBuild } from "../src/lib/social/reel-queue";
+import { claimReel, holdForAudit, unclaimReel, moveReel, reelBuildFailed, reelReady, requeueReel, restoreReel, setReelText, reofferReel, markReelPosted, ReelRefused, type ReelBuild } from "../src/lib/social/reel-queue";
 import { dueReels, dueXPosts, listReelQueue, listXQueue, markReel, markXPost, composeXPost, queuePublishedReel, queuePublishedStory, enqueueXPost, enqueueYouTubeStill } from "../src/lib/social/x-queue";
 import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
 
@@ -32,6 +32,11 @@ import { PUBLIC_SITE_URL } from "../src/lib/site/publisher";
  *   audit-pending <slug>                 hold as `building` until its spend has been checked
  *   restore <slug> [--credits=N] [--wan-used] <problem>   a failed rebuild is `ready` again with the video it replaced
  *   set-text <slug> <caption|changeNote> stores the text read from stdin on a `ready` reel
+ *   reoffer <slug> <version> <problem>    a `ready` reel whose answer was not applied is offered again as the next version
+ *   mark-posted <slug> [--note]          a `ready` or `approved` reel went out by hand; with --note the note is read from stdin
+ *
+ * A refusal under a queue rule exits 3, any other failure 1.
+ *
  *   build-failed <slug> [--final] <reason>   first time back to `pending`, second time (or --final) `failed`; prints the new state
  *
  * `made <slug> <videoPath>` is the old builder's ending and is kept for old entries.
@@ -105,6 +110,14 @@ async function reels(command: string | undefined, slug: string | undefined, rest
     await restoreReel(QUEUE, slug, problem, new Date(), spent);
     return;
   }
+  if (command === "reoffer" && slug && Number.isInteger(Number(rest[0])) && rest.length > 1) {
+    await reofferReel(QUEUE, slug, Number(rest[0]), rest.slice(1).join(" "));
+    return;
+  }
+  if (command === "mark-posted" && slug && (rest.length === 0 || (rest.length === 1 && to === "--note"))) {
+    await markReelPosted(QUEUE, slug, to === "--note" ? await text(process.stdin) : undefined);
+    return;
+  }
   if (command === "made" && slug && rest[0]) {
     await markReel(QUEUE, slug, { status: "made", video: rest[0] });
     return;
@@ -113,7 +126,7 @@ async function reels(command: string | undefined, slug: string | undefined, rest
     await markReel(QUEUE, slug, { status: "failed", error: rest.join(" ") });
     return;
   }
-  throw new Error(`usage: social-reels due | list | add <vertical> <slug> | claim --pid <pid> | ready <slug> <result.json> | build-failed <slug> <reason> | move <slug> <approved|rejected> | requeue <slug> <wan|change> | restore <slug> <problem> | set-text <slug> <caption|changeNote> (text on stdin) | made <slug> <videoPath> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
+  throw new Error(`usage: social-reels due | list | add <vertical> <slug> | claim --pid <pid> | ready <slug> <result.json> | build-failed <slug> <reason> | move <slug> <approved|rejected> | requeue <slug> <wan|change> | restore <slug> <problem> | set-text <slug> <caption|changeNote> (text on stdin) | reoffer <slug> <version> <problem> | mark-posted <slug> [--note] (note on stdin) | made <slug> <videoPath> | failed <slug> <reason> (got: ${process.argv.slice(2).join(" ") || "nothing"})`);
 }
 
 async function main(): Promise<void> {
@@ -148,5 +161,5 @@ async function main(): Promise<void> {
 
 main().catch((err: unknown) => {
   process.stderr.write(`${(err as Error).message}\n`);
-  process.exitCode = 1;
+  process.exitCode = err instanceof ReelRefused ? 3 : 1;
 });

@@ -43,6 +43,8 @@ export interface ReelQueueEntry {
   readyAt?: string;
   approvedAt?: string;
   postedAt?: string;
+  /** How a reel marked posted by hand went out. */
+  postedNote?: string;
   version?: number;
   reelDir?: string;
   /** sha256 of the video Keval is shown; posting checks it again. */
